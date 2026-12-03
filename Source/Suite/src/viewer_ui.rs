@@ -3457,12 +3457,14 @@ pub(crate) mod tests {
             SendMessageW(f.list, LVM_SETITEMSTATE, 3, &selection as *const _ as isize);
             let chosen = selected(&f).unwrap().id;
             let mut columns = Vec::new();
-            for width in [720, 1100, 1450, 720] {
+            let height = style::px(580, f.dpi);
+            for logical_width in [720, 1100, 1450, 720] {
+                let width = style::px(logical_width, f.dpi);
                 let mut outer = RECT {
                     left: 0,
                     top: 0,
                     right: width,
-                    bottom: 580,
+                    bottom: height,
                 };
                 AdjustWindowRectEx(&mut outer, GetWindowLongPtrW(hwnd, GWL_STYLE) as u32, 0, 0);
                 SetWindowPos(
@@ -3528,7 +3530,7 @@ pub(crate) mod tests {
                     tile.image.top > tile.focus.top && tile.image.bottom < tile.focus.bottom,
                     "The complete native image must fit vertically inside the selection frame"
                 );
-                preview(hwnd, width, 580);
+                preview(hwnd, width, height);
             }
             assert_eq!(
                 columns,

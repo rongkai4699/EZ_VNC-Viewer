@@ -43,12 +43,12 @@ Logs/
 *.dll
 *.dsm
 /Core/*
-!/VncServer/Core/winvnclang_zhtw.dll
-!/VncViewer/Core/vncviewer.exe
+!/Core/winvnclang_zhtw.dll
+!/Core/vncviewer.exe
 # Versioned native source archives
 *.zip
 *.tar.gz
-!/VncServer/Source/Suite/NativeCore/ServerWebResources.zip
-!/VncServer/Source/ThirdParty/UltraVNC-1.8.3.1-source.zip
-!/VncServer/Source/ThirdParty/UltraVNC-1.8.3.1-Suite-0.4.26-source.zip
-!/VncServer/Source/ThirdParty/NativeDependencies/*.tar.gz
+!/Source/Suite/NativeCore/ServerWebResources.zip
+!/Source/ThirdParty/UltraVNC-1.8.3.1-source.zip
+!/Source/ThirdParty/UltraVNC-1.8.3.1-Suite-0.4.26-source.zip
+!/Source/ThirdParty/NativeDependencies/*.tar.gz
