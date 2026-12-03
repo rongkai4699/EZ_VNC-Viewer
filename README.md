@@ -1,4 +1,4 @@
-# VncViewer
+# VNC123-Viewer
 
 Windows x64 的 VNC 連線管理器，隨附 VncMcp。
 

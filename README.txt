@@ -1,4 +1,4 @@
-VNC Viewer 0.4.26 — Windows x64 可攜測試版
+VNC123-Viewer 0.4.26 — Windows x64 可攜測試版
 
 Agent 控制（MCP）
 在同一個 Windows 登入工作階段中，將本資料夾的 VncMcp.exe 設為 Agent 的本機 stdio MCP 命令。
