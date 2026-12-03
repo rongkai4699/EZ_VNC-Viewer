@@ -1,3 +1,4 @@
+use crate::language::t;
 use crate::{app::*, profile_transfer};
 use std::{path::PathBuf, ptr::null, sync::mpsc};
 use windows_sys::Win32::{
@@ -10,7 +11,11 @@ impl Com {
     unsafe fn init() -> Result<Self, String> {
         let result = CoInitializeEx(null(), COINIT_APARTMENTTHREADED as u32);
         if result < 0 {
-            return Err("無法初始化檔案選擇視窗。".into());
+            return Err(t(
+                "無法初始化檔案選擇視窗。",
+                "Could not initialize the file picker.",
+            )
+            .into());
         }
         Ok(Self(true))
     }
@@ -27,7 +32,7 @@ impl Drop for Com {
 pub unsafe fn choose_files(parent: HWND) -> Result<Option<Vec<PathBuf>>, String> {
     let _com = Com::init()?;
     let filter = wide("VNC 連線設定 (*.vncx)\0*.vncx\0");
-    let title = wide("匯入 VNC 連線設定");
+    let title = wide(t("匯入 VNC 連線設定", "Import VNC connection profiles"));
     let mut buffer = vec![0u16; 262144];
     let mut dialog: OPENFILENAMEW = std::mem::zeroed();
     dialog.lStructSize = std::mem::size_of_val(&dialog) as u32;
@@ -49,7 +54,11 @@ pub unsafe fn choose_files(parent: HWND) -> Result<Option<Vec<PathBuf>>, String>
             return Ok(None);
         }
         return Err(if code == FNERR_BUFFERTOOSMALL {
-            "選取的檔案過多，請分批匯入。".into()
+            t(
+                "選取的檔案過多，請分批匯入。",
+                "Select fewer files and import in batches.",
+            )
+            .into()
         } else {
             format!("無法開啟匯入視窗（{code:#x}）。")
         });
@@ -65,7 +74,7 @@ fn parse_paths(buffer: &[u16]) -> Result<Vec<PathBuf>, String> {
         .map(OsString::from_wide)
         .collect::<Vec<_>>();
     let Some(first) = parts.first() else {
-        return Err("沒有選取連線設定檔。".into());
+        return Err(t("沒有選取連線設定檔。", "No connection profiles selected.").into());
     };
     if parts.len() == 1 {
         return Ok(vec![PathBuf::from(first)]);
@@ -80,7 +89,11 @@ fn parse_paths(buffer: &[u16]) -> Result<Vec<PathBuf>, String> {
                 Some(std::path::Component::Normal(_))
             )
         {
-            return Err("選取的設定檔路徑無效。".into());
+            return Err(t(
+                "選取的設定檔路徑無效。",
+                "The selected profile path is invalid.",
+            )
+            .into());
         }
         paths.push(folder.join(path));
     }
@@ -88,7 +101,10 @@ fn parse_paths(buffer: &[u16]) -> Result<Vec<PathBuf>, String> {
 }
 pub unsafe fn choose_folder(parent: HWND) -> Result<Option<PathBuf>, String> {
     let _com = Com::init()?;
-    let title = wide("選擇匯出 VNC 連線設定的資料夾");
+    let title = wide(t(
+        "選擇匯出 VNC 連線設定的資料夾",
+        "Choose a folder for exported VNC profiles",
+    ));
     let mut display = vec![0u16; 260];
     let info = BROWSEINFOW {
         hwndOwner: parent,
@@ -105,7 +121,11 @@ pub unsafe fn choose_folder(parent: HWND) -> Result<Option<PathBuf>, String> {
     let ok = SHGetPathFromIDListEx(item, path.as_mut_ptr(), path.len() as u32, 0);
     CoTaskMemFree(item as _);
     if ok == 0 {
-        return Err("請選擇本機或網路上的檔案資料夾。".into());
+        return Err(t(
+            "請選擇本機或網路上的檔案資料夾。",
+            "Choose a local or network folder.",
+        )
+        .into());
     }
     use std::{ffi::OsString, os::windows::ffi::OsStringExt};
     let end = path.iter().position(|ch| *ch == 0).unwrap_or(path.len());
@@ -130,7 +150,12 @@ impl Job {
             .spawn(move || {
                 let _ = send.send(run());
             })
-            .map_err(|_| "無法啟動匯入／匯出作業。")?;
+            .map_err(|_| {
+                t(
+                    "無法啟動匯入／匯出作業。",
+                    "Could not start the import or export.",
+                )
+            })?;
         Ok(Self { group, receive })
     }
     pub fn import(dir: PathBuf, group: String, files: Vec<PathBuf>) -> Result<Self, String> {
@@ -149,7 +174,11 @@ impl Job {
         match self.receive.try_recv() {
             Ok(result) => result.map(Some),
             Err(mpsc::TryRecvError::Empty) => Ok(None),
-            Err(mpsc::TryRecvError::Disconnected) => Err("匯入／匯出作業未回傳結果。".into()),
+            Err(mpsc::TryRecvError::Disconnected) => Err(t(
+                "匯入／匯出作業未回傳結果。",
+                "The import or export did not return a result.",
+            )
+            .into()),
         }
     }
 }

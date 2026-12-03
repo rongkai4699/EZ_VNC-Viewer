@@ -1,3 +1,4 @@
+use crate::language::t;
 use crate::{app::*, book::Entry, manager_style as style, native_ui as ui, security};
 use std::ptr::null_mut;
 use windows_sys::Win32::{Foundation::*, Graphics::Gdi::*, UI::WindowsAndMessaging::*};
@@ -42,13 +43,13 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                 e.password.clone(),
             ];
             let labels = [
-                "名稱",
-                "主機 IP／名稱",
-                "VNC 埠",
-                "群組",
-                "中繼主機",
-                "中繼埠",
-                "VNC 密碼",
+                t("名稱", "Name"),
+                t("主機 IP／名稱", "Host or IP"),
+                t("VNC 埠", "VNC port"),
+                t("群組", "Group"),
+                t("中繼主機", "Proxy host"),
+                t("中繼埠", "Proxy port"),
+                t("VNC 密碼", "VNC password"),
             ];
             for i in 0..7 {
                 let y = 20 + i as i32 * 42;
@@ -74,7 +75,7 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                         d.fields[i],
                         CB_ADDSTRING,
                         0,
-                        wide(crate::book::HOME).as_ptr() as isize,
+                        wide(t(crate::book::HOME, "Home")).as_ptr() as isize,
                     );
                     let mut selected = 0;
                     for (index, group) in d.groups.iter().enumerate() {
@@ -94,7 +95,14 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                 }
             }
             SendMessageW(d.fields[6], 197, 255, 0);
-            ui::label(hwnd, "畫面傳輸", 20, 318, 210, d.font);
+            ui::label(
+                hwnd,
+                t("畫面傳輸", "Display transport"),
+                20,
+                318,
+                210,
+                d.font,
+            );
             d.quality = ui::control(
                 hwnd,
                 "COMBOBOX",
@@ -110,12 +118,15 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                 QUALITY_FIELD,
                 d.font,
             );
-            for caption in ["標準", "低頻寬模式（停用音訊）"] {
+            for caption in [
+                t("標準", "Standard"),
+                t("低頻寬模式（停用音訊）", "Low bandwidth (audio off)"),
+            ] {
                 SendMessageW(d.quality, CB_ADDSTRING, 0, wide(caption).as_ptr() as isize);
             }
             SendMessageW(d.quality, CB_SETCURSEL, usize::from(e.low_bandwidth), 0);
-            ui::button(hwnd, "儲存", 300, 382, 100, SAVE, d.font);
-            ui::button(hwnd, "取消", 420, 382, 100, CANCEL, d.font);
+            ui::button(hwnd, t("儲存", "Save"), 300, 382, 100, SAVE, d.font);
+            ui::button(hwnd, t("取消", "Cancel"), 420, 382, 100, CANCEL, d.font);
             style::children(hwnd);
             0
         }
@@ -161,7 +172,7 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                         d.result = Some(entry);
                         DestroyWindow(hwnd);
                     }
-                    Err(error) => ui::message("連線設定", &error),
+                    Err(error) => ui::message(t("連線設定", "Connection settings"), &error),
                 };
                 0
             }
@@ -201,7 +212,7 @@ pub fn edit(
         ui::enable(parent, false);
         let hwnd = ui::window(
             "VncSuiteEntry",
-            "VNC 連線設定",
+            t("VNC 連線設定", "VNC connection settings"),
             540,
             434,
             parent,

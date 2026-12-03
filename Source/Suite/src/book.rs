@@ -1,3 +1,4 @@
+use crate::language::t;
 use crate::{app::*, security};
 use serde::{Deserialize, Serialize};
 use std::{
@@ -180,9 +181,14 @@ impl Book {
         let mut included = std::collections::HashSet::from([group.to_owned()]);
         // Choices are in parent-before-child order; IDs are unrelated to labels.
         for choice in self.group_choices() {
-            if included.contains(&choice.parent) { included.insert(choice.id); }
+            if included.contains(&choice.parent) {
+                included.insert(choice.id);
+            }
         }
-        self.all_entries().into_iter().filter(|entry| included.contains(&entry.group)).collect()
+        self.all_entries()
+            .into_iter()
+            .filter(|entry| included.contains(&entry.group))
+            .collect()
     }
     pub fn group_choices(&self) -> Vec<GroupChoice> {
         let mut children: std::collections::BTreeMap<String, Vec<GroupChoice>> = Default::default();
@@ -240,13 +246,21 @@ impl Book {
 pub fn validate_group(name: &str) -> Result<(), String> {
     let name = name.trim();
     if name.is_empty() {
-        return Err("請輸入群組名稱。".into());
+        return Err(t("請輸入群組名稱。", "Enter a group name.").into());
     }
     if name == HOME {
-        return Err("「首頁」為固定根節點，請使用其他群組名稱。".into());
+        return Err(t(
+            "「首頁」為固定根節點，請使用其他群組名稱。",
+            "Home is reserved. Choose another group name.",
+        )
+        .into());
     }
     if name.chars().count() > 80 || name.chars().any(char::is_control) {
-        return Err("群組名稱須在 80 個字元以內，且不能包含控制字元。".into());
+        return Err(t(
+            "群組名稱須在 80 個字元以內，且不能包含控制字元。",
+            "Group names must be 80 characters or fewer and cannot contain control characters.",
+        )
+        .into());
     }
     Ok(())
 }
@@ -258,14 +272,18 @@ pub fn create_group(dir: &Path, parent: &str, name: &str) -> Result<String, Stri
     let name = name.trim();
     update(dir, |book| {
         if !parent.is_empty() && !book.groups.iter().any(|id| id == parent) {
-            return Err("上層群組已不存在，請重新選擇。".into());
+            return Err(t(
+                "上層群組已不存在，請重新選擇。",
+                "The parent group no longer exists. Select another group.",
+            )
+            .into());
         }
         if book
             .group_nodes
             .values()
             .any(|g| g.parent == parent && g.name.to_lowercase() == name.to_lowercase())
         {
-            return Err("此群組名稱已存在。".into());
+            return Err(t("此群組名稱已存在。", "That group name already exists.").into());
         }
         let id = if parent.is_empty()
             && !book
@@ -293,7 +311,7 @@ pub fn rename_group(dir: &Path, old: &str, name: &str) -> Result<(), String> {
 }
 pub fn rename_group_id(dir: &Path, old: &str, name: &str) -> Result<String, String> {
     if old.is_empty() || old == HOME {
-        return Err("首頁不能編輯或刪除。".into());
+        return Err(t("首頁不能編輯或刪除。", "Home cannot be edited or deleted.").into());
     }
     validate_group(name)?;
     let name = name.trim();
@@ -302,16 +320,16 @@ pub fn rename_group_id(dir: &Path, old: &str, name: &str) -> Result<String, Stri
             .groups
             .iter()
             .position(|g| g == old)
-            .ok_or("此群組已不存在。")?;
+            .ok_or(t("此群組已不存在。", "That group no longer exists."))?;
         let node = book
             .group_nodes
             .get(old)
             .cloned()
-            .ok_or("此群組已不存在。")?;
+            .ok_or(t("此群組已不存在。", "That group no longer exists."))?;
         if book.group_nodes.iter().any(|(id, g)| {
             id != old && g.parent == node.parent && g.name.to_lowercase() == name.to_lowercase()
         }) {
-            return Err("此群組名稱已存在。".into());
+            return Err(t("此群組名稱已存在。", "That group name already exists.").into());
         }
         let id = if node.parent.is_empty()
             && old == node.name
@@ -348,7 +366,7 @@ pub fn rename_group_id(dir: &Path, old: &str, name: &str) -> Result<String, Stri
 }
 pub fn delete_group(dir: &Path, name: &str) -> Result<(), String> {
     if name.is_empty() || name == HOME {
-        return Err("首頁不能編輯或刪除。".into());
+        return Err(t("首頁不能編輯或刪除。", "Home cannot be edited or deleted.").into());
     }
     update(dir, |book| {
         let mut removed: std::collections::HashSet<String> =
@@ -379,7 +397,11 @@ pub fn move_entries(dir: &Path, ids: &[String], group: &str) -> Result<usize, St
     let ids: std::collections::HashSet<_> = ids.iter().map(String::as_str).collect();
     update(dir, |book| {
         if !group.is_empty() && !book.groups.iter().any(|g| g == group) {
-            return Err("目標群組已不存在，請重新選擇群組。".into());
+            return Err(t(
+                "目標群組已不存在，請重新選擇群組。",
+                "The target group no longer exists. Select another group.",
+            )
+            .into());
         }
         let mut changed = 0;
         // Read the latest records under the address-book lock. Never replace

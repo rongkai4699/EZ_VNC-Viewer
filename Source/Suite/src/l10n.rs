@@ -1,6 +1,9 @@
 //! Display-only Traditional Chinese text; never rewrites saved/config/protocol data.
 use std::borrow::Cow;
 pub fn message(text: &str) -> Cow<'_, str> {
+    if crate::language::current() == crate::language::Language::English {
+        return Cow::Borrowed(text);
+    }
     let translated = match text {
         "VNC Viewer" => "VNC 檢視器",
         "VNC Server" => "VNC 伺服器",

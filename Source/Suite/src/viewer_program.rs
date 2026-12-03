@@ -6,15 +6,15 @@ mod audio;
 mod book;
 mod connection_success;
 mod entry_ui;
-mod group_ui;
 mod gallery_cache;
+mod group_ui;
 mod l10n;
+mod language;
 mod logging;
 mod manager_style;
 mod native_ui;
 mod profile_clipboard;
 mod profile_transfer;
-mod transfer_ui;
 mod quick_connect;
 mod rfb;
 mod security;
@@ -23,14 +23,16 @@ mod single_instance;
 mod sso;
 mod thumbnails;
 mod tickets;
-mod viewer_ui;
+mod transfer_ui;
 mod viewer_log;
 mod viewer_preferences;
+mod viewer_ui;
 mod wire;
 fn main() {
     let args = std::env::args().skip(1).collect::<Vec<_>>();
     let result = (|| -> Result<(), String> {
         let spec = app::AppSpec::load(&args)?;
+        crate::language::initialize(&spec.dir);
         if app::is_ad_viewer()
             && args.iter().any(|arg| {
                 [

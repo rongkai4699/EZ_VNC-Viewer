@@ -1,3 +1,4 @@
+use crate::language::t;
 use crate::{app::*, book, manager_style as style, native_ui as ui};
 use std::{path::PathBuf, ptr::null_mut};
 use windows_sys::Win32::UI::Controls::{EM_SETLIMITTEXT, EM_SETSEL};
@@ -31,11 +32,11 @@ unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) 
         WM_CREATE => {
             d.font = ui::font_named(17, false, "Microsoft JhengHei UI");
             style::dialog(hwnd, d.font);
-            ui::label(hwnd, "群組名稱", 20, 24, 85, d.font);
+            ui::label(hwnd, t("群組名稱", "Group name"), 20, 24, 85, d.font);
             d.field = ui::edit(hwnd, &d.name, 110, 20, 230, 100, false, d.font);
             SendMessageW(d.field, EM_SETLIMITTEXT, 80, 0);
-            ui::button(hwnd, "儲存", 130, 76, 100, 1, d.font);
-            ui::button(hwnd, "取消", 240, 76, 100, 2, d.font);
+            ui::button(hwnd, t("儲存", "Save"), 130, 76, 100, 1, d.font);
+            ui::button(hwnd, t("取消", "Cancel"), 240, 76, 100, 2, d.font);
             style::children(hwnd);
             0
         }
@@ -51,7 +52,7 @@ unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) 
                         d.result = Some(id);
                         DestroyWindow(hwnd);
                     }
-                    Err(error) => ui::message("群組設定", &error),
+                    Err(error) => ui::message(t("群組設定", "Group settings"), &error),
                 }
                 0
             }
@@ -103,11 +104,11 @@ pub fn edit(
         let hwnd = ui::window(
             "VncSuiteGroup",
             if dialog.original.is_some() {
-                "編輯群組"
+                t("編輯群組", "Edit group")
             } else if !dialog.parent_group.is_empty() {
-                "新增子群組"
+                t("新增子群組", "New subgroup")
             } else {
-                "新增群組"
+                t("新增群組", "New group")
             },
             360,
             130,

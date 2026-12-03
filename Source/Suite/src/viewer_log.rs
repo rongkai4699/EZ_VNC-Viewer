@@ -1,4 +1,5 @@
 //! Modeless log list; bounded disk reads stay off the manager's UI thread.
+use crate::language::t;
 use crate::{app::*, logging, manager_style as style, native_ui as ui};
 use std::{
     collections::{HashMap, HashSet},
@@ -178,7 +179,7 @@ impl Reader {
                     }
                 }
             })
-            .map_err(|_| "無法啟動日誌讀取。".to_owned())?;
+            .map_err(|_| t("無法啟動日誌讀取。", "Could not start the log reader.").to_owned())?;
         Ok(Self { updates, stop })
     }
     fn take(&self) -> Option<Result<Vec<Row>, String>> {
@@ -231,14 +232,17 @@ impl Window {
         ui::register(CLASS, Some(proc))?;
         let hwnd = ui::owned_resizable_window(
             CLASS,
-            "日誌",
+            t("日誌", "Logs"),
             style::px(900, form.dpi),
             style::px(480, form.dpi),
             parent,
             &mut *form as *mut _ as _,
         );
         if hwnd.is_null() {
-            return Err(win_error("無法開啟日誌視窗"));
+            return Err(win_error(t(
+                "無法開啟日誌視窗",
+                "Could not open the log window",
+            )));
         }
         let window = Self { hwnd, form };
         if !cfg!(test) {
@@ -260,6 +264,33 @@ impl Window {
             null_mut()
         }
     }
+    pub unsafe fn update_language(&self) {
+        if self.is_open() {
+            ui::set(self.hwnd, t("日誌", "Logs"));
+            ui::set(self.form.close, t("關閉", "Close"));
+            let header = SendMessageW(self.form.list, LVM_GETHEADER, 0, 0) as HWND;
+            for (index, label) in [t("時間", "Time"), t("訊息", "Message")]
+                .into_iter()
+                .enumerate()
+            {
+                let mut label = wide(label);
+                let column = LVCOLUMNW {
+                    mask: LVCF_TEXT,
+                    pszText: label.as_mut_ptr(),
+                    ..std::mem::zeroed()
+                };
+                SendMessageW(
+                    self.form.list,
+                    LVM_SETCOLUMNW,
+                    index,
+                    &column as *const _ as isize,
+                );
+            }
+            InvalidateRect(header, std::ptr::null(), 1);
+            ui::set(self.form.status, &row_caption(self.form.rows.len()));
+        }
+    }
+
     pub fn activate(&self) -> bool {
         if !self.is_open() {
             return false;
@@ -407,12 +438,18 @@ unsafe fn layout(hwnd: HWND, form: &Form) {
         (rect.right - p(215)).max(p(300)) as isize,
     );
 }
-unsafe fn display(form: &mut Form, rows: Vec<Row>) {
-    let caption = if rows.is_empty() {
-        "尚無日誌".into()
+fn row_caption(count: usize) -> String {
+    if count == 0 {
+        t("尚無日誌", "No log entries").into()
+    } else if crate::language::current() == crate::language::Language::English {
+        format!("{count} recent entries (maximum {MAX_ROWS})")
     } else {
-        format!("最近 {} 筆紀錄（最多 {MAX_ROWS} 筆）", rows.len())
-    };
+        format!("最近 {count} 筆紀錄（最多 {MAX_ROWS} 筆）")
+    }
+}
+
+unsafe fn display(form: &mut Form, rows: Vec<Row>) {
+    let caption = row_caption(rows.len());
     if ui::value(form.status) != caption {
         ui::set(form.status, &caption);
     }
@@ -540,7 +577,10 @@ unsafe extern "system" fn header_proc(
                 SetBkMode(dc, TRANSPARENT as i32);
                 SetTextColor(dc, style::TEXT);
                 SelectObject(dc, form.font);
-                for (index, title) in ["時間", "訊息"].into_iter().enumerate() {
+                for (index, title) in [t("時間", "Time"), t("訊息", "Message")]
+                    .into_iter()
+                    .enumerate()
+                {
                     let mut rect: RECT = std::mem::zeroed();
                     if SendMessageW(hwnd, HDM_GETITEMRECT, index, &mut rect as *mut _ as isize) != 0
                     {
@@ -611,7 +651,10 @@ unsafe extern "system" fn proc(hwnd: HWND, message: u32, w: WPARAM, l: LPARAM) -
             SendMessageW(form.list, LVM_SETBKCOLOR, 0, style::SURFACE as isize);
             SendMessageW(form.list, LVM_SETTEXTBKCOLOR, 0, style::SURFACE as isize);
             SendMessageW(form.list, LVM_SETTEXTCOLOR, 0, style::TEXT as isize);
-            for (index, text) in ["時間", "訊息"].into_iter().enumerate() {
+            for (index, text) in [t("時間", "Time"), t("訊息", "Message")]
+                .into_iter()
+                .enumerate()
+            {
                 let mut text = wide(text);
                 let column = LVCOLUMNW {
                     mask: LVCF_TEXT | LVCF_WIDTH,
@@ -626,8 +669,19 @@ unsafe extern "system" fn proc(hwnd: HWND, message: u32, w: WPARAM, l: LPARAM) -
                     &column as *const _ as isize,
                 );
             }
-            form.status = ui::control(hwnd, "STATIC", "載入中…", 0, 0, 0, 1, 1, 0, form.font);
-            form.close = ui::button(hwnd, "關閉", 0, 0, 80, CLOSE, form.font);
+            form.status = ui::control(
+                hwnd,
+                "STATIC",
+                t("載入中…", "Loading…"),
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                form.font,
+            );
+            form.close = ui::button(hwnd, t("關閉", "Close"), 0, 0, 80, CLOSE, form.font);
             style::children(hwnd);
             let header = SendMessageW(form.list, LVM_GETHEADER, 0, 0) as HWND;
             SetWindowSubclass(header, Some(header_proc), 1, form as *const Form as usize);

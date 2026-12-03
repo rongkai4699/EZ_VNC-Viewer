@@ -1,8 +1,9 @@
+use crate::language::t;
 use crate::{
     account_details_ui,
     app::*,
     book::{self, Entry},
-    entry_ui, group_ui, manager_style as style, native_ui as ui,
+    entry_ui, group_ui, language, manager_style as style, native_ui as ui,
     profile_clipboard::Clipboard,
     quick_connect, security, sso, thumbnails, transfer_ui,
 };
@@ -49,6 +50,7 @@ struct Form {
     sso_pending: bool,
     list: HWND,
     search: HWND,
+    language_selector: HWND,
     entries: Vec<Entry>,
     images: HIMAGELIST,
     stamps: Vec<Option<u64>>,
@@ -90,6 +92,7 @@ impl Form {
             sso_pending: false,
             list: null_mut(),
             search: null_mut(),
+            language_selector: null_mut(),
             entries: Vec::new(),
             images: 0,
             stamps: Vec::new(),
@@ -137,8 +140,12 @@ impl Drop for Form {
         }
     }
 }
+const LANGUAGE_WIDTH: i32 = 132;
+
 fn manager_layout(width: i32, height: i32, dpi: u32) -> style::Layout {
     let mut layout = style::Layout::new(width, height, dpi);
+    layout.search_frame.right -= style::px(LANGUAGE_WIDTH, dpi);
+    layout.search.right -= style::px(LANGUAGE_WIDTH, dpi);
     if is_ad_viewer() {
         let space = style::px(150, dpi);
         layout.search_frame.right -= space;
@@ -154,9 +161,9 @@ unsafe fn account_caption(f: &Form) {
             .as_ref()
             .map(|user| user.name.as_str())
             .unwrap_or(if f.sso_pending {
-                "登入中…"
+                t("登入中…", "Signing in…")
             } else {
-                "登入"
+                t("登入", "Sign in")
             }),
     );
     InvalidateRect(f.account, std::ptr::null(), 1);
@@ -195,12 +202,15 @@ unsafe fn poll_sso(f: &mut Form) {
             sso::Event::ManualRequired => {
                 close_account_panel(f);
                 f.login_user = None;
-                f.spec.log("SSO: sign-in or renewal timed out; manual sign-in available");
+                f.spec
+                    .log("SSO: sign-in or renewal timed out; manual sign-in available");
             }
             sso::Event::Unavailable => {
                 close_account_panel(f);
                 f.login_user = None;
-                f.spec.log("SSO: login component unavailable; check inxssov4.js and WebView2 Runtime");
+                f.spec.log(
+                    "SSO: login component unavailable; check inxssov4.js and WebView2 Runtime",
+                );
             }
         }
         account_caption(f);
@@ -232,6 +242,15 @@ unsafe fn layout_client(hwnd: HWND, f: &Form, width: i32, height: i32) {
         place(*button, rect);
     }
     place(f.search, &l.search);
+    let p = |n| style::px(n, f.dpi);
+    MoveWindow(
+        f.language_selector,
+        width - p(LANGUAGE_WIDTH),
+        p(8),
+        p(124),
+        p(136),
+        1,
+    );
     place(f.tree, &l.tree);
     place(f.list, &l.gallery);
     if !f.account.is_null() {
@@ -239,7 +258,7 @@ unsafe fn layout_client(hwnd: HWND, f: &Form, width: i32, height: i32) {
             f.account,
             &RECT {
                 left: l.search_frame.right + style::px(6, f.dpi),
-                right: width - style::px(8, f.dpi),
+                right: width - p(LANGUAGE_WIDTH + 6),
                 top: l.search_frame.top,
                 bottom: l.search_frame.bottom,
             },
@@ -356,7 +375,7 @@ unsafe fn sync_groups(f: &mut Form, book: &book::Book) {
     f.tree_groups = choices.iter().map(|g| g.id.clone()).collect();
     f.tree_choices = choices;
     f.tree_items.clear();
-    f.tree_root = insert_group(f.tree, TVI_ROOT, book::HOME, 0);
+    f.tree_root = insert_group(f.tree, TVI_ROOT, t(book::HOME, "Home"), 0);
     let mut handles = std::collections::HashMap::new();
     handles.insert(String::new(), f.tree_root);
     let mut selected = f.tree_root;
@@ -406,33 +425,58 @@ unsafe fn tree_row(tree: HWND, point: POINT) -> HTREEITEM {
 }
 unsafe fn create_group_menu(group: &str, can_paste: bool) -> HMENU {
     let menu = CreatePopupMenu();
-    AppendMenuW(menu, MF_STRING, ADD, wide("新增連線").as_ptr());
+    AppendMenuW(
+        menu,
+        MF_STRING,
+        ADD,
+        wide(t("新增連線", "New connection")).as_ptr(),
+    );
     AppendMenuW(menu, MF_SEPARATOR, 0, std::ptr::null());
     AppendMenuW(
         menu,
         MF_STRING,
         GROUP_ADD,
         wide(if group.is_empty() {
-            "新增群組"
+            t("新增群組", "New group")
         } else {
-            "新增子群組"
+            t("新增子群組", "New subgroup")
         })
         .as_ptr(),
     );
     if !group.is_empty() {
-        AppendMenuW(menu, MF_STRING, GROUP_EDIT, wide("編輯群組").as_ptr());
-        AppendMenuW(menu, MF_STRING, GROUP_DELETE, wide("刪除群組").as_ptr());
+        AppendMenuW(
+            menu,
+            MF_STRING,
+            GROUP_EDIT,
+            wide(t("編輯群組", "Edit group")).as_ptr(),
+        );
+        AppendMenuW(
+            menu,
+            MF_STRING,
+            GROUP_DELETE,
+            wide(t("刪除群組", "Delete group")).as_ptr(),
+        );
     }
     AppendMenuW(menu, MF_SEPARATOR, 0, std::ptr::null());
     AppendMenuW(
         menu,
         MF_STRING | if can_paste { MF_ENABLED } else { MF_GRAYED },
         PASTE,
-        wide("貼上\tCtrl+V").as_ptr(),
+        wide(t("貼上\tCtrl+V", "Paste\tCtrl+V")).as_ptr(),
     );
     AppendMenuW(menu, MF_SEPARATOR, 0, std::ptr::null());
-    AppendMenuW(menu, MF_STRING, IMPORT, wide("匯入連線…").as_ptr());
-    AppendMenuW(menu, MF_STRING, EXPORT, wide("匯出連線…").as_ptr());
+    AppendMenuW(
+        menu,
+        MF_STRING,
+        IMPORT,
+        wide(t("匯入連線…", "Import connections…")).as_ptr(),
+    );
+    AppendMenuW(
+        menu,
+        MF_STRING,
+        EXPORT,
+        wide(t("匯出連線…", "Export connections…")).as_ptr(),
+    );
     style::dark_menu(menu);
     menu
 }
@@ -460,9 +504,9 @@ unsafe fn group_menu(hwnd: HWND, f: &mut Form, point: POINT) {
 unsafe fn create_gallery_menu(count: usize, can_paste: bool) -> HMENU {
     let menu = CreatePopupMenu();
     for (id, label, enabled) in [
-        (ADD, "新增", true),
-        (EDIT, "編輯", count == 1),
-        (DELETE, "刪除\tDelete", count > 0),
+        (ADD, t("新增", "Add"), true),
+        (EDIT, t("編輯", "Edit"), count == 1),
+        (DELETE, t("刪除\tDelete", "Delete\tDelete"), count > 0),
     ] {
         AppendMenuW(
             menu,
@@ -473,9 +517,9 @@ unsafe fn create_gallery_menu(count: usize, can_paste: bool) -> HMENU {
     }
     AppendMenuW(menu, MF_SEPARATOR, 0, std::ptr::null());
     for (id, label, enabled) in [
-        (CUT, "剪下\tCtrl+X", count > 0),
-        (COPY, "複製\tCtrl+C", count > 0),
-        (PASTE, "貼上\tCtrl+V", can_paste),
+        (CUT, t("剪下\tCtrl+X", "Cut\tCtrl+X"), count > 0),
+        (COPY, t("複製\tCtrl+C", "Copy\tCtrl+C"), count > 0),
+        (PASTE, t("貼上\tCtrl+V", "Paste\tCtrl+V"), can_paste),
     ] {
         AppendMenuW(
             menu,
@@ -709,7 +753,7 @@ unsafe fn finish_drag(hwnd: HWND, f: &mut Form, screen: POINT) {
     if let Some(drag) = clear_drag(hwnd, f) {
         if let Some(group) = target {
             if let Err(error) = book::move_entries(&f.spec.dir, &drag.ids, &group) {
-                ui::message("移動連線", &error);
+                ui::message(t("移動連線", "Move connection"), &error);
             }
         }
         render(f);
@@ -826,7 +870,7 @@ unsafe extern "system" fn search_proc(
                 SelectObject(dc, SendMessageW(hwnd, WM_GETFONT, 0, 0) as HFONT);
                 DrawTextW(
                     dc,
-                    wide(quick_connect::CUE).as_ptr(),
+                    wide(t(quick_connect::CUE, "Server IP search")).as_ptr(),
                     -1,
                     &mut rect,
                     DT_LEFT | DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX,
@@ -1119,17 +1163,25 @@ unsafe fn poll_transfer_with(f: &mut Form, notify: impl FnOnce(&str, &str)) {
                 select_ids(f, &ids);
             }
             notify(
-                "匯入完成",
-                &format!("已匯入 {} 筆 VNC 連線設定。", ids.len()),
+                t("匯入完成", "Import complete"),
+                &if crate::language::current() == crate::language::Language::English {
+                    format!("Imported {} VNC connection profiles.", ids.len())
+                } else {
+                    format!("已匯入 {} 筆 VNC 連線設定。", ids.len())
+                },
             );
         }
         Ok(Some(transfer_ui::Completed::Exported(count))) => {
             notify(
-                "匯出完成",
-                &format!("已匯出 {count} 筆 VNC 連線設定，每筆一個 .vncx 檔案。"),
+                t("匯出完成", "Export complete"),
+                &if crate::language::current() == crate::language::Language::English {
+                    format!("Exported {count} VNC connection profiles as .vncx files.")
+                } else {
+                    format!("已匯出 {count} 筆 VNC 連線設定，每筆一個 .vncx 檔案。")
+                },
             );
         }
-        Err(error) => notify("匯入／匯出", &error),
+        Err(error) => notify(t("匯入／匯出", "Import / Export"), &error),
         _ => {}
     }
 }
@@ -1184,11 +1236,11 @@ unsafe fn command(hwnd: HWND, f: &mut Form, id: usize) {
                 let ids = selected_ids(f);
                 if !ids.is_empty() {
                     let question = if let Some(entry) = selected(f) {
-                        format!("刪除「{}」？", entry.name)
+                        if crate::language::current() == crate::language::Language::English { format!("Delete \"{}\"?", entry.name) } else { format!("刪除「{}」？", entry.name) }
                     } else {
-                        format!("刪除選取的 {} 個連線？", ids.len())
+                        if crate::language::current() == crate::language::Language::English { format!("Delete the {} selected connections?", ids.len()) } else { format!("刪除選取的 {} 個連線？", ids.len()) }
                     };
-                    if ui::ask("刪除連線", &question) {
+                    if ui::ask(t("刪除連線", "Delete connection"), &question) {
                         for entry in book::delete_entries(&f.spec.dir, &ids)? {
                             thumbnails::remove(&f.spec.dir, &entry);
                         }
@@ -1235,7 +1287,7 @@ unsafe fn command(hwnd: HWND, f: &mut Form, id: usize) {
                 let enabled = !f.show_all;
                 crate::viewer_preferences::save_show_all(&f.spec.dir, enabled)?;
                 f.show_all = enabled;
-                ui::set(f.buttons[4], if enabled { "隱藏所有" } else { "顯示所有" });
+                ui::set(f.buttons[4], if enabled { t("隱藏所有", "Hide all") } else { t("顯示所有", "Show all") });
                 InvalidateRect(f.buttons[4], std::ptr::null(), 1);
             }
             GROUP_ADD | GROUP_EDIT => {
@@ -1256,7 +1308,7 @@ unsafe fn command(hwnd: HWND, f: &mut Form, id: usize) {
             GROUP_DELETE => {
                 if !f.group.is_empty()
                     && ui::ask(
-                        "刪除群組",
+                        t("刪除群組", "Delete group"),
                         &format!(
                             "刪除「{}」及所有子群組？\n這些群組內的連線會移回首頁，連線與已存密碼會保留。",
                             book::read(&f.spec.dir)?.group_label(&f.group)
@@ -1357,7 +1409,7 @@ unsafe fn tree_draw(f: &Form, draw: &NMTVCUSTOMDRAW) -> LRESULT {
     }
     let item = draw.nmcd.dwItemSpec as HTREEITEM;
     let label = if item == f.tree_root {
-        book::HOME
+        t(book::HOME, "Home")
     } else {
         let index = draw.nmcd.lItemlParam as usize;
         let Some(group) = index
@@ -1448,6 +1500,47 @@ unsafe fn tree_draw(f: &Form, draw: &NMTVCUSTOMDRAW) -> LRESULT {
     RestoreDC(dc, saved);
     CDRF_SKIPDEFAULT as isize
 }
+fn toolbar_labels(show_all: bool) -> [&'static str; 6] {
+    [
+        t("新增", "Add"),
+        t("編輯", "Edit"),
+        t("刪除", "Delete"),
+        t("連線", "Connect"),
+        if show_all {
+            t("隱藏所有", "Hide all")
+        } else {
+            t("顯示所有", "Show all")
+        },
+        t("日誌", "Logs"),
+    ]
+}
+
+unsafe fn update_language(hwnd: HWND, f: &mut Form) {
+    for (button, label) in f.buttons.into_iter().zip(toolbar_labels(f.show_all)) {
+        ui::set(button, label);
+    }
+    let cue = wide(t(quick_connect::CUE, "Server IP search"));
+    SendMessageW(f.search, EM_SETCUEBANNER, 0, cue.as_ptr() as isize);
+    if f.tree_root != 0 {
+        let mut caption = wide(t(book::HOME, "Home"));
+        let item = TVITEMW {
+            mask: TVIF_TEXT,
+            hItem: f.tree_root,
+            pszText: caption.as_mut_ptr(),
+            ..std::mem::zeroed()
+        };
+        SendMessageW(f.tree, TVM_SETITEMW, 0, &item as *const _ as isize);
+    }
+    if !f.account.is_null() {
+        account_caption(f);
+    }
+    if let Some(ref log_window) = f.log_window {
+        log_window.update_language();
+    }
+    InvalidateRect(f.tree, std::ptr::null(), 0);
+    InvalidateRect(hwnd, std::ptr::null(), 1);
+}
+
 unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     if msg == WM_NCCREATE {
         SetWindowLongPtrW(
@@ -1468,16 +1561,10 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
             f.font = ui::font_named(style::px(17, f.dpi), false, "Microsoft JhengHei UI");
             f.surface = CreateSolidBrush(style::INPUT);
             style::window(hwnd);
-            for (i, (id, text)) in [
-                (ADD, "新增"),
-                (EDIT, "編輯"),
-                (DELETE, "刪除"),
-                (CONNECT, "連線"),
-                (SHOW_ALL, if f.show_all { "隱藏所有" } else { "顯示所有" }),
-                (LOG, "日誌"),
-            ]
-            .into_iter()
-            .enumerate()
+            for (i, (id, text)) in [ADD, EDIT, DELETE, CONNECT, SHOW_ALL, LOG]
+                .into_iter()
+                .zip(toolbar_labels(f.show_all))
+                .enumerate()
             {
                 f.buttons[i] = ui::control(
                     hwnd,
@@ -1497,7 +1584,7 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                 f.account = ui::control(
                     hwnd,
                     "BUTTON",
-                    "登入",
+                    t("登入", "Sign in"),
                     WS_TABSTOP | BS_OWNERDRAW as u32,
                     0,
                     0,
@@ -1508,6 +1595,19 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                 );
                 SetWindowSubclass(f.account, Some(button_proc), 1, 0);
             }
+            f.language_selector = ui::control(
+                hwnd,
+                "COMBOBOX",
+                "",
+                WS_TABSTOP | CBS_DROPDOWNLIST as u32,
+                0,
+                0,
+                1,
+                1,
+                language::SELECTOR_ID,
+                f.font,
+            );
+            language::initialize_selector(f.language_selector);
             f.search = ui::control(
                 hwnd,
                 "EDIT",
@@ -1525,7 +1625,7 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                 f.search,
                 EM_SETCUEBANNER,
                 0,
-                wide(quick_connect::CUE).as_ptr() as isize,
+                wide(t(quick_connect::CUE, "Server IP search")).as_ptr() as isize,
             );
             f.tree = ui::control(
                 hwnd,
@@ -1579,12 +1679,13 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                 (((style::px(196, f.dpi) as u32) << 16) | style::px(280, f.dpi) as u32) as isize,
             );
             // Keep sibling controls from repainting over the account modal.
-            for control in f
-                .buttons
-                .iter()
-                .copied()
-                .chain([f.account, f.search, f.tree, f.list])
-            {
+            for control in f.buttons.iter().copied().chain([
+                f.account,
+                f.search,
+                f.tree,
+                f.list,
+                f.language_selector,
+            ]) {
                 if !control.is_null() {
                     let flags = GetWindowLongPtrW(control, GWL_STYLE) as u32;
                     SetWindowLongPtrW(control, GWL_STYLE, (flags | WS_CLIPSIBLINGS) as isize);
@@ -1705,6 +1806,20 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
         }
         WM_COMMAND => {
             let id = w & 0xffff;
+            if id == language::SELECTOR_ID && (w >> 16) as u32 == CBN_SELCHANGE {
+                match language::change_selection(&f.spec.dir, f.language_selector) {
+                    Ok(true) => update_language(hwnd, f),
+                    Ok(false) => {}
+                    Err(error) => ui::message(
+                        "VNC Viewer",
+                        &format!(
+                            "{} {error}",
+                            t("無法儲存語言設定。", "Could not save the display language.")
+                        ),
+                    ),
+                }
+                return 0;
+            }
             if id == IDCANCEL as usize {
                 if clear_drag(hwnd, f).is_some() || f.clipboard.cancel_cut() {
                     render(f);
@@ -1947,7 +2062,11 @@ pub fn run(spec: AppSpec) -> Result<(), String> {
         let search = form.search;
         let form_pointer = &*form as *const Form;
         ui::pump_with_filter(hwnd, move |message| {
-            if (*form_pointer).log_window.as_ref().is_some_and(|window| window.filter(message)) {
+            if (*form_pointer)
+                .log_window
+                .as_ref()
+                .is_some_and(|window| window.filter(message))
+            {
                 return true;
             }
             if let Some(panel) = &(*form_pointer).account_panel {
@@ -1975,23 +2094,57 @@ pub(crate) mod tests {
         std::fs::create_dir_all(dir.join("Logs")).unwrap();
         let path = dir.join("Logs/service.log");
         std::fs::write(&path, "[1795400000] 已啟動\n[1795400001] 已連線\n").unwrap();
-        let spec = AppSpec { dir: dir.clone(), exe: dir.join("VncViewer.exe"), role: "V".into(), name: "LogFixture".into(), title: style::TITLE.into(), custom_name: false, config: serde_json::json!({"Role":"V"}) };
+        let spec = AppSpec {
+            dir: dir.clone(),
+            exe: dir.join("VncViewer.exe"),
+            role: "V".into(),
+            name: "LogFixture".into(),
+            title: style::TITLE.into(),
+            custom_name: false,
+            config: serde_json::json!({"Role":"V"}),
+        };
         unsafe {
-            InitCommonControlsEx(&INITCOMMONCONTROLSEX { dwSize: std::mem::size_of::<INITCOMMONCONTROLSEX>() as u32, dwICC: ICC_LISTVIEW_CLASSES | ICC_TREEVIEW_CLASSES });
+            InitCommonControlsEx(&INITCOMMONCONTROLSEX {
+                dwSize: std::mem::size_of::<INITCOMMONCONTROLSEX>() as u32,
+                dwICC: ICC_LISTVIEW_CLASSES | ICC_TREEVIEW_CLASSES,
+            });
             ui::register("VncManagerLogFixture", Some(proc)).unwrap();
             let mut form = Form::new(spec);
-            let hwnd = ui::resizable_window("VncManagerLogFixture", style::TITLE, 1100, 580, &mut *form as *mut _ as _);
+            let hwnd = ui::resizable_window(
+                "VncManagerLogFixture",
+                style::TITLE,
+                1100,
+                580,
+                &mut *form as *mut _ as _,
+            );
             SendMessageW(hwnd, WM_COMMAND, LOG, 0);
             let log = form.log_window.as_ref().unwrap().handle();
             assert!(!log.is_null());
             assert_eq!(ui::value(log), "日誌");
             assert_eq!(GetWindow(log, GW_OWNER), hwnd);
-            assert_ne!(IsWindowEnabled(hwnd), 0, "Log list must not disable the manager");
+            assert_ne!(
+                IsWindowEnabled(hwnd),
+                0,
+                "Log list must not disable the manager"
+            );
             SendMessageW(hwnd, WM_COMMAND, LOG, 0);
             assert_eq!(form.log_window.as_ref().unwrap().handle(), log);
-            let list = FindWindowExW(log, null_mut(), wide("SysListView32").as_ptr(), std::ptr::null());
+            let list = FindWindowExW(
+                log,
+                null_mut(),
+                wide("SysListView32").as_ptr(),
+                std::ptr::null(),
+            );
             assert!(!list.is_null());
-            assert_eq!(SendMessageW(SendMessageW(list, LVM_GETHEADER, 0, 0) as HWND, HDM_GETITEMCOUNT, 0, 0), 2);
+            assert_eq!(
+                SendMessageW(
+                    SendMessageW(list, LVM_GETHEADER, 0, 0) as HWND,
+                    HDM_GETITEMCOUNT,
+                    0,
+                    0
+                ),
+                2
+            );
             let wait_rows = |count| {
                 let until = std::time::Instant::now() + std::time::Duration::from_secs(5);
                 while SendMessageW(list, LVM_GETITEMCOUNT, 0, 0) != count {
@@ -2001,13 +2154,29 @@ pub(crate) mod tests {
                 }
             };
             wait_rows(2);
-            let selection = LVITEMW { stateMask: LVIS_SELECTED, state: LVIS_SELECTED, ..std::mem::zeroed() };
+            let selection = LVITEMW {
+                stateMask: LVIS_SELECTED,
+                state: LVIS_SELECTED,
+                ..std::mem::zeroed()
+            };
             SendMessageW(list, LVM_SETITEMSTATE, 1, &selection as *const _ as isize);
-            std::fs::write(&path, "[1795400000] 已啟動\n[1795400001] 已連線\n[1795400002] 已斷線\n").unwrap();
+            std::fs::write(
+                &path,
+                "[1795400000] 已啟動\n[1795400001] 已連線\n[1795400002] 已斷線\n",
+            )
+            .unwrap();
             wait_rows(3);
-            assert_eq!(SendMessageW(list, LVM_GETNEXTITEM, usize::MAX, LVNI_SELECTED as isize), 2);
+            assert_eq!(
+                SendMessageW(list, LVM_GETNEXTITEM, usize::MAX, LVNI_SELECTED as isize),
+                2
+            );
             let mut text = vec![0u16; 256];
-            let mut item = LVITEMW { iSubItem: 1, pszText: text.as_mut_ptr(), cchTextMax: text.len() as i32, ..std::mem::zeroed() };
+            let mut item = LVITEMW {
+                iSubItem: 1,
+                pszText: text.as_mut_ptr(),
+                cchTextMax: text.len() as i32,
+                ..std::mem::zeroed()
+            };
             let length = SendMessageW(list, LVM_GETITEMTEXTW, 0, &mut item as *mut _ as isize);
             assert_eq!(String::from_utf16_lossy(&text[..length as usize]), "已斷線");
             let mut client: RECT = std::mem::zeroed();
@@ -2019,7 +2188,15 @@ pub(crate) mod tests {
                 let source = folder.join(format!("manager-{}.bmp", client.right));
                 std::fs::rename(source, folder.join("viewer-log.bmp")).unwrap();
             }
-            SetWindowPos(log, null_mut(), 0, 0, 700, 400, SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
+            SetWindowPos(
+                log,
+                null_mut(),
+                0,
+                0,
+                700,
+                400,
+                SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE,
+            );
             GetClientRect(log, &mut client);
             let mut bounds: RECT = std::mem::zeroed();
             GetWindowRect(list, &mut bounds);
@@ -2034,28 +2211,73 @@ pub(crate) mod tests {
             assert_eq!(IsWindow(reopened), 0);
             assert!(form.log_window.is_none());
         }
-        assert_eq!(std::fs::read_to_string(&path).unwrap(), "[1795400000] 已啟動\n[1795400001] 已連線\n[1795400002] 已斷線\n");
-        assert!(dir.canonicalize().unwrap().starts_with(std::env::temp_dir().canonicalize().unwrap()));
+        assert_eq!(
+            std::fs::read_to_string(&path).unwrap(),
+            "[1795400000] 已啟動\n[1795400001] 已連線\n[1795400002] 已斷線\n"
+        );
+        assert!(dir
+            .canonicalize()
+            .unwrap()
+            .starts_with(std::env::temp_dir().canonicalize().unwrap()));
         std::fs::remove_dir_all(dir).unwrap();
     }
     #[test]
     fn recursive_toggle_defaults_on_follows_each_group_and_survives_restart() {
-        let dir = std::env::temp_dir().join(format!("vnc-recursive-view-{}", security::random_key()));
+        let dir =
+            std::env::temp_dir().join(format!("vnc-recursive-view-{}", security::random_key()));
         let parent = book::create_group(&dir, "", "園區").unwrap();
         let child = book::create_group(&dir, &parent, "機房").unwrap();
         let grandchild = book::create_group(&dir, &child, "區域").unwrap();
         let sibling = book::create_group(&dir, "", "其他").unwrap();
-        for (index, (id, group)) in [("h", ""), ("p", &parent), ("c", &child), ("g", &grandchild), ("s", &sibling)].into_iter().enumerate() {
-            book::save(&dir, Entry { id: id.into(), name: id.into(), host: format!("192.0.2.{}", index + 1), port: 5900, password: "????".into(), group: group.into(), ..Entry::default() }).unwrap();
+        for (index, (id, group)) in [
+            ("h", ""),
+            ("p", &parent),
+            ("c", &child),
+            ("g", &grandchild),
+            ("s", &sibling),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            book::save(
+                &dir,
+                Entry {
+                    id: id.into(),
+                    name: id.into(),
+                    host: format!("192.0.2.{}", index + 1),
+                    port: 5900,
+                    password: "????".into(),
+                    group: group.into(),
+                    ..Entry::default()
+                },
+            )
+            .unwrap();
         }
         let before = std::fs::read(dir.join("Data/connections.json")).unwrap();
-        let spec = AppSpec { dir: dir.clone(), exe: dir.join("VncViewer.exe"), role: "V".into(), name: "RecursiveFixture".into(), title: style::TITLE.into(), custom_name: false, config: serde_json::json!({"Role":"V"}) };
+        let spec = AppSpec {
+            dir: dir.clone(),
+            exe: dir.join("VncViewer.exe"),
+            role: "V".into(),
+            name: "RecursiveFixture".into(),
+            title: style::TITLE.into(),
+            custom_name: false,
+            config: serde_json::json!({"Role":"V"}),
+        };
         unsafe {
-            InitCommonControlsEx(&INITCOMMONCONTROLSEX { dwSize: std::mem::size_of::<INITCOMMONCONTROLSEX>() as u32, dwICC: ICC_LISTVIEW_CLASSES | ICC_TREEVIEW_CLASSES });
+            InitCommonControlsEx(&INITCOMMONCONTROLSEX {
+                dwSize: std::mem::size_of::<INITCOMMONCONTROLSEX>() as u32,
+                dwICC: ICC_LISTVIEW_CLASSES | ICC_TREEVIEW_CLASSES,
+            });
             ui::register("VncRecursiveViewFixture", Some(proc)).unwrap();
             let mut form = Form::new(spec.clone());
             assert!(form.show_all, "First launch must include descendants");
-            let hwnd = ui::resizable_window("VncRecursiveViewFixture", style::TITLE, 1100, 580, &mut *form as *mut _ as _);
+            let hwnd = ui::resizable_window(
+                "VncRecursiveViewFixture",
+                style::TITLE,
+                1100,
+                580,
+                &mut *form as *mut _ as _,
+            );
             assert!(!hwnd.is_null());
             assert_eq!(ui::value(form.buttons[4]), "隱藏所有");
             assert_eq!(GetDlgCtrlID(form.buttons[4]), SHOW_ALL as i32);
@@ -2069,12 +2291,23 @@ pub(crate) mod tests {
             let mut client: RECT = std::mem::zeroed();
             GetClientRect(hwnd, &mut client);
             preview(hwnd, client.right, client.bottom);
-            for (group, expected) in [(&parent, vec!["c", "g", "p"]), (&child, vec!["c", "g"]), (&grandchild, vec!["g"]), (&sibling, vec!["s"])] {
+            for (group, expected) in [
+                (&parent, vec!["c", "g", "p"]),
+                (&child, vec!["c", "g"]),
+                (&grandchild, vec!["g"]),
+                (&sibling, vec!["s"]),
+            ] {
                 let (item, _) = tree_point(&form, group);
                 SendMessageW(form.tree, TVM_SELECTITEM, TVGN_CARET as usize, item);
                 SendMessageW(hwnd, WM_TIMER, 1, 0);
                 assert!(form.show_all);
-                assert_eq!(form.entries.iter().map(|entry| entry.id.as_str()).collect::<Vec<_>>(), expected);
+                assert_eq!(
+                    form.entries
+                        .iter()
+                        .map(|entry| entry.id.as_str())
+                        .collect::<Vec<_>>(),
+                    expected
+                );
                 assert_eq!(form.new_entry().group, *group);
             }
             let (item, _) = tree_point(&form, &parent);
@@ -2091,7 +2324,10 @@ pub(crate) mod tests {
             SendMessageW(form.buttons[4], BM_CLICK, 0, 0);
             assert!(form.show_all && form.entries.len() == 2);
             ui::set(form.search, "192.0.2.5");
-            assert_eq!(form.entries[0].id, "s", "IP search must retain cross-group results");
+            assert_eq!(
+                form.entries[0].id, "s",
+                "IP search must retain cross-group results"
+            );
             SendMessageW(form.buttons[4], BM_CLICK, 0, 0);
             assert_eq!(ui::value(form.search), "192.0.2.5");
             assert_eq!(form.group, child);
@@ -2101,7 +2337,13 @@ pub(crate) mod tests {
             drop(form);
             // Restart reads the stored enabled state before the first gallery render.
             let mut form = Form::new(spec.clone());
-            let hwnd = ui::resizable_window("VncRecursiveViewFixture", style::TITLE, 1100, 580, &mut *form as *mut _ as _);
+            let hwnd = ui::resizable_window(
+                "VncRecursiveViewFixture",
+                style::TITLE,
+                1100,
+                580,
+                &mut *form as *mut _ as _,
+            );
             assert!(form.show_all && form.entries.len() == 5);
             assert_eq!(ui::value(form.buttons[4]), "隱藏所有");
             SendMessageW(form.buttons[4], BM_CLICK, 0, 0);
@@ -2109,13 +2351,26 @@ pub(crate) mod tests {
             DestroyWindow(hwnd);
             drop(form);
             let mut form = Form::new(spec);
-            let hwnd = ui::resizable_window("VncRecursiveViewFixture", style::TITLE, 1100, 580, &mut *form as *mut _ as _);
+            let hwnd = ui::resizable_window(
+                "VncRecursiveViewFixture",
+                style::TITLE,
+                1100,
+                580,
+                &mut *form as *mut _ as _,
+            );
             assert!(!form.show_all && form.entries.len() == 1);
             assert_eq!(ui::value(form.buttons[4]), "顯示所有");
             DestroyWindow(hwnd);
         }
-        assert_eq!(std::fs::read(dir.join("Data/connections.json")).unwrap(), before, "Changing display mode must not modify saved connections");
-        assert!(dir.canonicalize().unwrap().starts_with(std::env::temp_dir().canonicalize().unwrap()));
+        assert_eq!(
+            std::fs::read(dir.join("Data/connections.json")).unwrap(),
+            before,
+            "Changing display mode must not modify saved connections"
+        );
+        assert!(dir
+            .canonicalize()
+            .unwrap()
+            .starts_with(std::env::temp_dir().canonicalize().unwrap()));
         std::fs::remove_dir_all(dir).unwrap();
     }
     fn preview_fixture(color: u8) -> Vec<u8> {

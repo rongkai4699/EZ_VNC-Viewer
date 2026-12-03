@@ -1,3 +1,4 @@
+use crate::language::t;
 use crate::{
     book::{Book, Entry},
     security,
@@ -24,10 +25,12 @@ pub fn resolve(
     selected: Option<&str>,
     input: &str,
 ) -> Result<Target, String> {
-    let ip = input
-        .trim()
-        .parse::<Ipv4Addr>()
-        .map_err(|_| "請輸入完整、有效的 IPv4 位址。")?;
+    let ip = input.trim().parse::<Ipv4Addr>().map_err(|_| {
+        t(
+            "請輸入完整、有效的 IPv4 位址。",
+            "Enter a complete, valid IPv4 address.",
+        )
+    })?;
     let mut matches: Vec<_> = book
         .entries
         .iter()
@@ -56,7 +59,12 @@ pub fn direct_entry(input: &str, port: u16) -> Result<Entry, String> {
     let host = input
         .trim()
         .parse::<Ipv4Addr>()
-        .map_err(|_| "請輸入完整、有效的 IPv4 位址。")?
+        .map_err(|_| {
+            t(
+                "請輸入完整、有效的 IPv4 位址。",
+                "Enter a complete, valid IPv4 address.",
+            )
+        })?
         .to_string();
     let entry = Entry {
         id: format!("direct-{}", security::random_key()),

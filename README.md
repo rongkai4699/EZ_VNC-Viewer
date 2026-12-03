@@ -1,3 +1,10 @@
+<div align="right">
+<details>
+<summary>Language · 繁體中文</summary>
+<a href="README.md">繁體中文</a> · <a href="README.en.md">English</a>
+</details>
+</div>
+
 # VNC123-Viewer
 
 Windows x64 的 VNC 連線管理器。可整理主機、快速搜尋 IP，並在同一個介面預覽和開啟連線。
@@ -7,6 +14,8 @@ Windows x64 的 VNC 連線管理器。可整理主機、快速搜尋 IP，並在
 ![Viewer 連線管理器顯示群組樹、搜尋列與三筆示範連線](docs/screenshots/main-window.jpg)
 
 *畫面使用三筆示範連線，卡片是尚未連線的預設縮圖。*
+
+表單右上角可選擇 **繁體中文** 或 **English**。預設為繁體中文，切換後會自動儲存並在下次開啟時套用。升級時可保留 `Data/ui-language.txt` 以沿用設定。 語言選單會套用到 Viewer 管理介面，遠端連線視窗的 UltraVNC 核心使用自己的語言資源。
 
 ## 功能
 
