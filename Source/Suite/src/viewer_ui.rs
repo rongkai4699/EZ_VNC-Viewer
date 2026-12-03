@@ -25,6 +25,7 @@ const PASTE: usize = 109;
 const QUICK_CONNECT: usize = 110;
 const ACCOUNT: usize = 111;
 const SIGN_OUT: usize = 112;
+const ABOUT: usize = 113;
 const GROUP_ADD: usize = 301;
 const GROUP_EDIT: usize = 302;
 const GROUP_DELETE: usize = 303;
@@ -51,6 +52,7 @@ struct Form {
     list: HWND,
     search: HWND,
     language_selector: HWND,
+    about: HWND,
     entries: Vec<Entry>,
     images: HIMAGELIST,
     stamps: Vec<Option<u64>>,
@@ -93,6 +95,7 @@ impl Form {
             list: null_mut(),
             search: null_mut(),
             language_selector: null_mut(),
+            about: null_mut(),
             entries: Vec::new(),
             images: 0,
             stamps: Vec::new(),
@@ -140,14 +143,19 @@ impl Drop for Form {
         }
     }
 }
-const LANGUAGE_WIDTH: i32 = 132;
+const HEADER_RIGHT_WIDTH: i32 = 208;
+const ACCOUNT_WIDTH: i32 = 150;
+
+fn minimum_width() -> i32 {
+    800 + if is_ad_viewer() { ACCOUNT_WIDTH } else { 0 }
+}
 
 fn manager_layout(width: i32, height: i32, dpi: u32) -> style::Layout {
     let mut layout = style::Layout::new(width, height, dpi);
-    layout.search_frame.right -= style::px(LANGUAGE_WIDTH, dpi);
-    layout.search.right -= style::px(LANGUAGE_WIDTH, dpi);
+    layout.search_frame.right -= style::px(HEADER_RIGHT_WIDTH, dpi);
+    layout.search.right -= style::px(HEADER_RIGHT_WIDTH, dpi);
     if is_ad_viewer() {
-        let space = style::px(150, dpi);
+        let space = style::px(ACCOUNT_WIDTH, dpi);
         layout.search_frame.right -= space;
         layout.search.right -= space;
     }
@@ -245,12 +253,13 @@ unsafe fn layout_client(hwnd: HWND, f: &Form, width: i32, height: i32) {
     let p = |n| style::px(n, f.dpi);
     MoveWindow(
         f.language_selector,
-        width - p(LANGUAGE_WIDTH),
+        width - p(HEADER_RIGHT_WIDTH),
         p(8),
         p(124),
         p(136),
         1,
     );
+    MoveWindow(f.about, width - p(80), p(8), p(72), p(36), 1);
     place(f.tree, &l.tree);
     place(f.list, &l.gallery);
     if !f.account.is_null() {
@@ -258,7 +267,7 @@ unsafe fn layout_client(hwnd: HWND, f: &Form, width: i32, height: i32) {
             f.account,
             &RECT {
                 left: l.search_frame.right + style::px(6, f.dpi),
-                right: width - p(LANGUAGE_WIDTH + 6),
+                right: width - p(HEADER_RIGHT_WIDTH + 6),
                 top: l.search_frame.top,
                 bottom: l.search_frame.bottom,
             },
@@ -1519,6 +1528,8 @@ unsafe fn update_language(hwnd: HWND, f: &mut Form) {
     for (button, label) in f.buttons.into_iter().zip(toolbar_labels(f.show_all)) {
         ui::set(button, label);
     }
+    ui::set(f.about, t("關於", "About"));
+    InvalidateRect(f.about, std::ptr::null(), 1);
     let cue = wide(t(quick_connect::CUE, "Server IP search"));
     SendMessageW(f.search, EM_SETCUEBANNER, 0, cue.as_ptr() as isize);
     if f.tree_root != 0 {
@@ -1608,6 +1619,19 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                 f.font,
             );
             language::initialize_selector(f.language_selector);
+            f.about = ui::control(
+                hwnd,
+                "BUTTON",
+                t("關於", "About"),
+                WS_TABSTOP | BS_OWNERDRAW as u32,
+                0,
+                0,
+                1,
+                1,
+                ABOUT,
+                f.font,
+            );
+            SetWindowSubclass(f.about, Some(button_proc), 1, 0);
             f.search = ui::control(
                 hwnd,
                 "EDIT",
@@ -1737,7 +1761,7 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
             let mut rect = RECT {
                 left: 0,
                 top: 0,
-                right: style::px(720, f.dpi),
+                right: style::px(minimum_width(), f.dpi),
                 bottom: style::px(400, f.dpi),
             };
             AdjustWindowRectEx(&mut rect, GetWindowLongPtrW(hwnd, GWL_STYLE) as u32, 0, 0);
@@ -1773,7 +1797,10 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                 style::draw_menu(item, f.font, f.dpi);
                 return 1;
             }
-            if f.buttons.contains(&item.hwndItem) || item.hwndItem == f.account {
+            if f.buttons.contains(&item.hwndItem)
+                || item.hwndItem == f.account
+                || item.hwndItem == f.about
+            {
                 let mut point: POINT = std::mem::zeroed();
                 let mut rect: RECT = std::mem::zeroed();
                 GetCursorPos(&mut point);
@@ -1818,6 +1845,10 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                         ),
                     ),
                 }
+                return 0;
+            }
+            if id == ABOUT && (w >> 16) as u32 == BN_CLICKED {
+                ui::show_about(hwnd, style::TITLE);
                 return 0;
             }
             if id == IDCANCEL as usize {
@@ -2675,14 +2706,14 @@ pub(crate) mod tests {
             if is_ad_viewer() {
                 assert_eq!(ui::value(form.account), "登入");
                 for dpi in [96, 144, 192] {
-                    for width in [720, 1100, 1600] {
+                    for width in [minimum_width(), 1100, 1600] {
                         let layout =
                             manager_layout(style::px(width, dpi), style::px(580, dpi), dpi);
                         assert!(layout.search.right > layout.search.left);
                         assert!(layout.buttons.last().unwrap().right < layout.search_frame.left);
                         assert_eq!(
                             style::px(width, dpi) - style::px(8, dpi) - layout.search_frame.right,
-                            style::px(150, dpi)
+                            style::px(HEADER_RIGHT_WIDTH, dpi) + style::px(ACCOUNT_WIDTH, dpi)
                         );
                     }
                 }

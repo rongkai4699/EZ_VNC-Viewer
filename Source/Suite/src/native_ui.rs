@@ -19,6 +19,24 @@ pub fn message(title: &str, value: &str) {
         );
     }
 }
+pub unsafe fn show_about(owner: HWND, product: &str) {
+    use crate::language::t;
+
+    let title = format!("{} {product}", t("關於", "About"));
+    let details = format!(
+        "{product}\n{} {}\n{} s46991555\n{} GPL-3.0-only\n\nhttps://github.com/s46991555/{product}",
+        t("版本：", "Version:"),
+        env!("CARGO_PKG_VERSION"),
+        t("原始專案作者：", "Original author:"),
+        t("授權：", "License:"),
+    );
+    MessageBoxW(
+        owner,
+        wide(&details).as_ptr(),
+        wide(&title).as_ptr(),
+        MB_OK | MB_ICONINFORMATION,
+    );
+}
 pub fn ask(title: &str, value: &str) -> bool {
     let title = crate::l10n::message(title);
     unsafe {
