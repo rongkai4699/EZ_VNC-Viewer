@@ -249,8 +249,8 @@ Server 憑證一律自動接受；保存的指紋僅作資訊紀錄，不限制�
 音訊失敗會寫入 Log，畫面與控制可繼續使用；沒有預設播放裝置時也不會中斷 VNC。
 
 第三方相容
-UltraVNC／RealVNC 維持畫面及控制，不使用其專有聲音擴充。
-RealVNC 需允許標準 VNC 驗證與直接 TCP；專有雲端、私有驗證及所有版本組合不保證相容。
+UltraVNC Server 與提供相容標準 RFB 及驗證的 VNC Server 可使用基本畫面和控制；系統音訊需搭配 VNC123-Server。
+以 VNC123-Viewer 連接 RealVNC Server 須使用相容的直接 TCP 連線及 VncAuth，並受該 Server 的版本、授權和加密政策限制。
 第三方畫面加密取決於對方與原生 VNC 核心，傳統 VNC 外網連線請搭配 VPN 或加密通道。
 
 保留 VNC123-Viewer.exe、config.json、Core、Licenses。Logs 文字記錄每檔最多 5 MiB，含目前檔保留 5 份。

@@ -7,7 +7,7 @@
 
 # VNC123-Viewer
 
-Windows x64 的 VNC 連線管理器。可整理主機、快速搜尋 IP，並在同一個介面預覽和開啟連線。
+Windows x64 的 VNC 連線管理器，遠端視窗採用修改版 UltraVNC 1.8.3.1 Viewer 核心，可連線到提供相容 RFB 和驗證方式的 VNC Server。搭配 VNC123-Server 時可接收遠端 Windows 的系統播放聲音。
 
 **[下載 Windows x64](https://github.com/s46991555/VNC123-Viewer/releases/latest/download/VNC123-Viewer-win-x64.zip)** · [Releases 與 SHA-256](https://github.com/s46991555/VNC123-Viewer/releases) · [建置狀態](https://github.com/s46991555/VNC123-Viewer/actions/workflows/release.yml)
 
@@ -23,6 +23,27 @@ Windows x64 的 VNC 連線管理器。可整理主機、快速搜尋 IP，並在
 - 支援 `.vncx` 連線檔匯入與匯出。
 - 與 VNC123-Server 配對時，驗證後可自動接收系統音訊。
 - 隨附可選用的 `VncMcp.exe`。每次遠端連線由操作者在 Viewer 視窗手動授權 MCP 控制。
+
+## VNC Server 相容性
+
+VNC123-Viewer 以 **UltraVNC 1.8.3.1** 為遠端連線核心。下表列出常見 Server 的基本畫面及鍵盤滑鼠控制所需條件。第三方實際相容性依版本和部署設定而定。 [UltraVNC 上游原始碼](https://github.com/ultravnc/UltraVNC/commit/92bb19b9eb01b043bf84172dfa493cd7b9341076) · [RFB 協定](https://datatracker.ietf.org/doc/html/rfc6143)
+
+| 目標 VNC Server | 連線條件 | VNC123 系統音訊 |
+| --- | --- | --- |
+| VNC123-Server | 使用 Server 的 VNC 埠與密碼。支援直接連線或經 Gateway／Agent 中轉。 | Server 啟用音訊時自動播放。 |
+| UltraVNC Server | 提供 Viewer 可協商的 VNC 驗證。整合測試涵蓋 UltraVNC 桌面及控制。 | — |
+| TightVNC Server | 提供標準 RFB 與相容的密碼驗證。 [TightVNC 相容性說明](https://www.tightvnc.com/intro.php) | — |
+| TigerVNC Server（Xvnc） | 提供標準 RFB 與 `VncAuth`。僅允許特定 TLS 或其他驗證方式時，須以兩端實際可協商的功能為準。 [TigerVNC Xvnc 文件](https://tigervnc.org/doc/Xvnc.html) | — |
+| RealVNC Server | 需開放直接 TCP 連線及相容的 `VncAuth`；可用性依版本、授權與加密政策而定。RealVNC 雲端連線需使用該產品的用戶端。 [RealVNC Server 設定參考](https://help.realvnc.com/hc/en-us/articles/360002251297-RealVNC-Server-Parameter-Reference) | — |
+
+剪貼簿與檔案傳輸等延伸功能依連線兩端的協商結果提供。TightVNC、TigerVNC 與 RealVNC 的條件來自上游文件，各版本組合需以實際部署驗證。
+
+## 系統音訊
+
+用 **VNC123-Viewer 連到啟用音訊的 [VNC123-Server](https://github.com/s46991555/VNC123-Server)**。VNC 驗證成功後，Viewer 自動接收並播放遠端 Windows 的系統聲音，連線設定只需填桌面埠。
+
+- 直接連線使用桌面 TCP 埠（預設 `5900`）。Viewer 還須能連到 Server 的音訊 TCP 埠（預設 `5910`），埠號由 Server 自動告知。
+- 經 Gateway／Agent／UltraVNC Mode I Repeater 時，Viewer 會經同一個 Gateway 入口另開音訊連線，Repeater 需能連到目標的桌面和音訊埠。
 
 ## 快速使用
 

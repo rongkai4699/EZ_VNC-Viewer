@@ -7,7 +7,7 @@
 
 # VNC123-Viewer
 
-A Windows x64 VNC connection manager with device groups, IP search, thumbnails, and remote desktop connections.
+A Windows x64 VNC connection manager with a modified UltraVNC 1.8.3.1 Viewer engine. It connects to VNC servers with compatible RFB and authentication settings and can play remote Windows system audio when paired with VNC123-Server.
 
 **[Download Windows x64](https://github.com/s46991555/VNC123-Viewer/releases/latest/download/VNC123-Viewer-win-x64.zip)** · [Releases and SHA-256](https://github.com/s46991555/VNC123-Viewer/releases) · [Build status](https://github.com/s46991555/VNC123-Viewer/actions/workflows/release.yml)
 
@@ -21,6 +21,27 @@ Choose **繁體中文** or **English** from the top-right menu. Traditional Chin
 - Import and export `.vncx` connection profiles.
 - Receive system audio after authenticating with VNC123-Server.
 - Optionally use the included `VncMcp.exe`. The operator grants MCP control in the Viewer window for each remote connection.
+
+## VNC server compatibility
+
+VNC123-Viewer uses **UltraVNC 1.8.3.1** as its remote desktop engine. The table lists the conditions for basic screen sharing and keyboard and mouse control with common VNC servers. Third-party compatibility depends on version and deployment settings. [UltraVNC upstream source](https://github.com/ultravnc/UltraVNC/commit/92bb19b9eb01b043bf84172dfa493cd7b9341076) · [RFB protocol](https://datatracker.ietf.org/doc/html/rfc6143)
+
+| Target VNC server | Connection requirements | VNC123 system audio |
+| --- | --- | --- |
+| VNC123-Server | Use the Server's VNC port and password. Connect directly or through Gateway and Agent. | Plays automatically when Server audio is enabled. |
+| UltraVNC Server | Offer VNC authentication that the viewer can negotiate. Integration tests cover basic UltraVNC desktop and control. | — |
+| TightVNC Server | Offer standard RFB and compatible password authentication. [TightVNC interoperability](https://www.tightvnc.com/intro.php) | — |
+| TigerVNC Server (Xvnc) | Offer standard RFB and `VncAuth`. A deployment that requires another security type depends on what both endpoints can negotiate. [TigerVNC Xvnc manual](https://tigervnc.org/doc/Xvnc.html) | — |
+| RealVNC Server | Requires direct TCP and compatible `VncAuth`. Availability depends on version, licensing, and encryption policy. RealVNC cloud connections require its own client. [RealVNC Server parameters](https://help.realvnc.com/hc/en-us/articles/360002251297-RealVNC-Server-Parameter-Reference) | — |
+
+Extensions such as clipboard and file transfer depend on what both endpoints negotiate. Conditions for TightVNC, TigerVNC, and RealVNC come from their upstream documentation. Verify the particular version and configuration used in your deployment.
+
+## System audio
+
+Connect **VNC123-Viewer to [VNC123-Server](https://github.com/s46991555/VNC123-Server) with audio enabled**. After successful VNC authentication, Viewer automatically plays the remote Windows system sound. The connection profile needs the desktop port.
+
+- On a direct connection, use the desktop TCP port (default `5900`). Viewer also needs access to the Server's audio TCP port (default `5910`), which Server advertises automatically.
+- Through Gateway, Agent, and UltraVNC Mode I Repeater, Viewer opens the audio connection through the same Gateway entry point. The Repeater needs access to both target ports.
 
 ## Quick start
 
