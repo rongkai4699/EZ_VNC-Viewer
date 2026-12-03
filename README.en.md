@@ -9,7 +9,9 @@
 
 A Windows x64 VNC connection manager with a modified UltraVNC 1.8.3.1 Viewer engine. It connects to VNC servers with compatible RFB and authentication settings and can play remote Windows system audio when paired with EZ_VNC-Server.
 
-**[Download Windows x64](https://github.com/rongkai4699/EZ_VNC-Viewer/releases/latest/download/EZ_VNC-Viewer-win-x64.zip)** · [Releases and SHA-256](https://github.com/rongkai4699/EZ_VNC-Viewer/releases) · [Build status](https://github.com/rongkai4699/EZ_VNC-Viewer/actions/workflows/release.yml)
+**[Download Windows setup](https://github.com/rongkai4699/EZ_VNC-Viewer/releases/latest/download/EZ_VNC-Viewer-Setup-win-x64.exe)** · [Portable ZIP](https://github.com/rongkai4699/EZ_VNC-Viewer/releases/latest/download/EZ_VNC-Viewer-win-x64.zip) · [Releases and SHA-256](https://github.com/rongkai4699/EZ_VNC-Viewer/releases) · [Build status](https://github.com/rongkai4699/EZ_VNC-Viewer/actions/workflows/release.yml)
+
+Setup installs Viewer for the current Windows user and adds a Start menu shortcut. Reinstalling or uninstalling preserves connection data and language preferences.
 
 ![EZ_VNC-Viewer window with the English language option selected](docs/screenshots/main-window.en.jpg)
 

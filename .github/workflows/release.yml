@@ -24,6 +24,11 @@ jobs:
         run: rustup default stable-x86_64-pc-windows-msvc
       - name: Build, test and package
         run: python scripts/build_release.py
+      - name: Build and test the Windows installer
+        run: |
+          python scripts/build_installer.py EZ_VNC-Viewer
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/test_installer.py EZ_VNC-Viewer
       - uses: actions/upload-artifact@v7
         with:
           name: EZ_VNC-Viewer-win-x64
@@ -56,6 +61,6 @@ jobs:
           fi
           release_is_draft="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)"
           if [ "$release_is_draft" = "true" ]; then
-            gh release upload "$RELEASE_TAG" ./*.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
+            gh release upload "$RELEASE_TAG" ./*.zip ./*-Setup-win-x64.exe SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
             gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false
           fi

@@ -9,7 +9,9 @@
 
 Windows x64 的 VNC 連線管理器，遠端視窗採用修改版 UltraVNC 1.8.3.1 Viewer 核心，可連線到提供相容 RFB 和驗證方式的 VNC Server。搭配 EZ_VNC-Server 時可接收遠端 Windows 的系統播放聲音。
 
-**[下載 Windows x64](https://github.com/rongkai4699/EZ_VNC-Viewer/releases/latest/download/EZ_VNC-Viewer-win-x64.zip)** · [Releases 與 SHA-256](https://github.com/rongkai4699/EZ_VNC-Viewer/releases) · [建置狀態](https://github.com/rongkai4699/EZ_VNC-Viewer/actions/workflows/release.yml)
+**[下載 Windows 安裝檔](https://github.com/rongkai4699/EZ_VNC-Viewer/releases/latest/download/EZ_VNC-Viewer-Setup-win-x64.exe)** · [便攜 ZIP](https://github.com/rongkai4699/EZ_VNC-Viewer/releases/latest/download/EZ_VNC-Viewer-win-x64.zip) · [Releases 與 SHA-256](https://github.com/rongkai4699/EZ_VNC-Viewer/releases) · [建置狀態](https://github.com/rongkai4699/EZ_VNC-Viewer/actions/workflows/release.yml)
+
+安裝檔只為目前使用者安裝，並加入開始功能表捷徑。覆蓋安裝或解除安裝會保留連線資料與語言設定。
 
 ![Viewer 連線管理器顯示群組樹、搜尋列與三筆示範連線](docs/screenshots/main-window.jpg)
 
