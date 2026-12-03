@@ -1,0 +1,24 @@
+// Generated into the existing launcher and desktop Windows resources.
+#define WS_POPUP        0x80000000L
+#define WS_CAPTION      0x00C00000L
+#define WS_SYSMENU      0x00080000L
+#define WS_TABSTOP      0x00010000L
+#define DS_SETFONT      0x0040L
+#define DS_MODALFRAME   0x0080L
+#define DS_CENTER       0x0800L
+#define ES_AUTOHSCROLL  0x0080L
+#define ES_READONLY     0x0800L
+#define BS_OWNERDRAW    0x000BL
+
+101 DIALOGEX 0, 0, 250, 132
+STYLE WS_POPUP | WS_CAPTION | WS_SYSMENU | DS_MODALFRAME | DS_CENTER | DS_SETFONT
+CAPTION ""
+FONT 10, "Segoe UI"
+BEGIN
+    LTEXT    "", 1001, 14, 12, 222, 20
+    LTEXT    "", 1002, 14, 37, 222, 12
+    LTEXT    "", 1003, 14, 51, 222, 12
+    LTEXT    "", 1004, 14, 65, 222, 12
+    EDITTEXT     1005, 14, 83, 222, 16, ES_READONLY | ES_AUTOHSCROLL
+    CONTROL  "", 1, "Button", WS_TABSTOP | BS_OWNERDRAW, 182, 106, 54, 18
+END

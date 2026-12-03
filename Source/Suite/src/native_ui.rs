@@ -1,3 +1,5 @@
+mod about;
+
 use crate::app::*;
 use std::ptr::{null, null_mut};
 
@@ -20,22 +22,39 @@ pub fn message(title: &str, value: &str) {
     }
 }
 pub unsafe fn show_about(owner: HWND, product: &str) {
-    use crate::language::t;
+    use crate::{language::t, manager_style as style};
+    use windows_sys::Win32::UI::HiDpi::GetDpiForWindow;
 
-    let title = format!("{} {product}", t("關於", "About"));
-    let details = format!(
-        "{product}\n{} {}\n{} rongkai (rongkai4699)\n{} GPL-3.0-only\n\nhttps://github.com/rongkai4699/{product}",
-        t("版本：", "Version:"),
-        env!("CARGO_PKG_VERSION"),
-        t("原始專案作者：", "Original author:"),
-        t("授權：", "License:"),
-    );
-    MessageBoxW(
+    if !about::show(
         owner,
-        wide(&details).as_ptr(),
-        wide(&title).as_ptr(),
-        MB_OK | MB_ICONINFORMATION,
-    );
+        product,
+        about::Theme {
+            background: style::BACKGROUND,
+            input: style::INPUT,
+            text: style::TEXT,
+            frame: style::window,
+            button: |item, font| {
+                use windows_sys::Win32::UI::Controls::*;
+                style::button(
+                    item.hDC,
+                    &item.rcItem,
+                    &value(item.hwndItem),
+                    font,
+                    GetDpiForWindow(item.hwndItem).max(96),
+                    false,
+                    false,
+                    item.itemState & ODS_SELECTED != 0,
+                    item.itemState & ODS_FOCUS != 0,
+                    item.itemState & ODS_DISABLED != 0,
+                );
+            },
+        },
+    ) {
+        message(
+            t("關於", "About"),
+            t("無法開啟關於視窗。", "Could not open the About dialog."),
+        );
+    }
 }
 pub fn ask(title: &str, value: &str) -> bool {
     let title = crate::l10n::message(title);

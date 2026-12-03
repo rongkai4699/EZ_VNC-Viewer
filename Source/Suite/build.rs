@@ -23,6 +23,7 @@ fn main() {
     println!("cargo:rustc-link-arg=/MANIFEST:EMBED");
     println!("cargo:rustc-link-arg=/MANIFESTINPUT:{}\\app.manifest", dir);
     println!("cargo:rerun-if-changed=app.manifest");
+    println!("cargo:rerun-if-changed=assets/about.rc");
     println!("cargo:rerun-if-env-changed=VNC_RC");
     let output = PathBuf::from(env::var_os("OUT_DIR").unwrap());
     let version = env::var("CARGO_PKG_VERSION").unwrap();
@@ -65,7 +66,7 @@ fn main() {
             "VncMcp" => ("VNC Viewer MCP", binary),
             _ => unreachable!(),
         };
-        let rc = format!(
+        let mut rc = format!(
             r#"LANGUAGE 0, 0
 1 ICON "{}"
 1 VERSIONINFO
@@ -99,6 +100,7 @@ END
             version,
             original_name
         );
+        rc.push_str(include_str!("assets/about.rc"));
         fs::write(&source, rc).unwrap();
         let status = Command::new(resource_compiler())
             .arg("/nologo")
