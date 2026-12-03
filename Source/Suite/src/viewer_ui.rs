@@ -38,10 +38,6 @@ struct DragState {
     ids: Vec<String>,
     target: Option<String>,
 }
-struct TreeSearch {
-    expanded_before_search: HashSet<String>,
-    hidden_selection: Option<String>,
-}
 struct Form {
     spec: AppSpec,
     font: HFONT,
@@ -67,7 +63,7 @@ struct Form {
     tree_groups: Vec<String>,
     tree_choices: Vec<book::GroupChoice>,
     tree_items: Vec<HTREEITEM>,
-    tree_search: Option<TreeSearch>,
+    tree_search_expansion: Option<HashSet<String>>,
     group: String,
     show_all: bool,
     syncing_tree: bool,
@@ -111,7 +107,7 @@ impl Form {
             tree_groups: Vec::new(),
             tree_choices: Vec::new(),
             tree_items: Vec::new(),
-            tree_search: None,
+            tree_search_expansion: None,
             group: String::new(),
             show_all,
             syncing_tree: false,
@@ -377,17 +373,38 @@ unsafe fn expanded_groups(f: &Form) -> HashSet<String> {
         .collect()
 }
 
+unsafe fn select_active_group(f: &mut Form) {
+    // Keep the active group for operations such as import even while its row is hidden.
+    let selected = if f.group.is_empty() {
+        f.tree_root
+    } else {
+        f.tree_groups
+            .iter()
+            .zip(&f.tree_items)
+            .find_map(|(id, &item)| (id == &f.group).then_some(item))
+            .unwrap_or(0)
+    };
+    if SendMessageW(f.tree, TVM_GETNEXTITEM, TVGN_CARET as usize, 0) == selected {
+        return;
+    }
+    let syncing = f.syncing_tree;
+    f.syncing_tree = true;
+    if selected != 0 {
+        SendMessageW(f.tree, TVM_ENSUREVISIBLE, 0, selected);
+    }
+    SendMessageW(f.tree, TVM_SELECTITEM, TVGN_CARET as usize, selected);
+    f.syncing_tree = syncing;
+}
+
 unsafe fn sync_groups(f: &mut Form, book: &book::Book, matches: Option<&[Entry]>) {
     let mut choices = book.group_choices();
-    let search_changed = matches.is_some() != f.tree_search.is_some();
-    let mut restore_expansion = None;
-    let previous_group = f.group.clone();
+    if !f.group.is_empty() && !choices.iter().any(|group| group.id == f.group) {
+        f.group.clear();
+    }
+    let search_changed = matches.is_some() != f.tree_search_expansion.is_some();
     if let Some(entries) = matches {
-        if f.tree_search.is_none() {
-            f.tree_search = Some(TreeSearch {
-                expanded_before_search: expanded_groups(f),
-                hidden_selection: None,
-            });
+        if search_changed {
+            f.tree_search_expansion = Some(expanded_groups(f));
         }
         let mut visible: HashSet<_> = entries.iter().map(|entry| entry.group.clone()).collect();
         // Choices are parent-first. A reverse pass propagates matches to every ancestor.
@@ -397,41 +414,20 @@ unsafe fn sync_groups(f: &mut Form, book: &book::Book, matches: Option<&[Entry]>
             }
         }
         choices.retain(|group| visible.contains(&group.id));
-        if let Some(state) = &mut f.tree_search {
-            if !f.group.is_empty() {
-                state.hidden_selection = None;
-                if !visible.contains(&f.group) {
-                    state.hidden_selection = Some(std::mem::take(&mut f.group));
-                }
-            } else if state
-                .hidden_selection
-                .as_ref()
-                .is_some_and(|id| visible.contains(id))
-            {
-                f.group = state.hidden_selection.take().unwrap_or_default();
-            }
-        }
-    } else if let Some(state) = f.tree_search.take() {
-        if let Some(group) = state.hidden_selection {
-            f.group = group;
-        }
-        restore_expansion = Some(state.expanded_before_search);
     }
-    if !f.group.is_empty() && !choices.iter().any(|group| group.id == f.group) {
-        f.group.clear();
-    }
-    if f.tree_root != 0 && f.tree_choices == choices && !search_changed && f.group == previous_group {
+    if f.tree_root != 0 && f.tree_choices == choices && !search_changed {
+        if matches.is_some() {
+            select_active_group(f);
+        }
         return;
     }
     let expanded = if matches.is_some() {
         HashSet::new()
     } else {
-        restore_expansion.unwrap_or_else(|| expanded_groups(f))
+        f.tree_search_expansion
+            .take()
+            .unwrap_or_else(|| expanded_groups(f))
     };
-    let selection_hidden = f
-        .tree_search
-        .as_ref()
-        .is_some_and(|state| state.hidden_selection.is_some());
     f.syncing_tree = true;
     SendMessageW(f.tree, WM_SETREDRAW, 0, 0);
     SendMessageW(f.tree, TVM_DELETEITEM, 0, TVI_ROOT);
@@ -441,25 +437,18 @@ unsafe fn sync_groups(f: &mut Form, book: &book::Book, matches: Option<&[Entry]>
     f.tree_root = insert_group(f.tree, TVI_ROOT, t(book::HOME, "Home"), 0);
     let mut handles = std::collections::HashMap::new();
     handles.insert(String::new(), f.tree_root);
-    let mut selected = if selection_hidden { 0 } else { f.tree_root };
     for (index, group) in f.tree_choices.iter().enumerate() {
         let parent = *handles.get(&group.parent).unwrap_or(&f.tree_root);
         let item = insert_group(f.tree, parent, &group.name, index + 1);
         handles.insert(group.id.clone(), item);
         f.tree_items.push(item);
-        if group.id == f.group {
-            selected = item;
-        }
     }
     for (id, item) in &handles {
         if matches.is_some() || id.is_empty() || expanded.contains(id) {
             SendMessageW(f.tree, TVM_EXPAND, TVE_EXPAND as usize, *item);
         }
     }
-    if selected != 0 {
-        SendMessageW(f.tree, TVM_ENSUREVISIBLE, 0, selected);
-    }
-    SendMessageW(f.tree, TVM_SELECTITEM, TVGN_CARET as usize, selected);
+    select_active_group(f);
     SendMessageW(f.tree, WM_SETREDRAW, 1, 0);
     InvalidateRect(f.tree, std::ptr::null(), 0);
     f.syncing_tree = false;
@@ -1965,9 +1954,6 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
             if header.hwndFrom == f.tree && !f.syncing_tree {
                 if header.code == TVN_SELCHANGEDW {
                     let item = &*(l as *const NMTREEVIEWW);
-                    if let Some(state) = &mut f.tree_search {
-                        state.hidden_selection = None;
-                    }
                     f.group = if item.itemNew.lParam > 0 {
                         f.tree_groups
                             .get(item.itemNew.lParam as usize - 1)
@@ -2079,6 +2065,9 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
             0
         }
         WM_CONTEXTMENU if w as HWND == f.tree && l == -1 => {
+            if SendMessageW(f.tree, TVM_GETNEXTITEM, TVGN_CARET as usize, 0) == 0 {
+                return 0;
+            }
             let mut rect: RECT = std::mem::zeroed();
             GetWindowRect(f.tree, &mut rect);
             group_menu(
@@ -3074,6 +3063,7 @@ pub(crate) mod tests {
             assert_eq!(SendMessageW(f.tree, TVM_GETCOUNT, 0, 0), 5);
             ui::set(f.search, "198.51.100.");
             assert_eq!(f.tree_groups, ["備用", unrelated.as_str()]);
+            assert_eq!(f.group, "來源");
             assert_eq!(SendMessageW(f.tree, TVM_GETCOUNT, 0, 0), 3);
             assert_eq!(SendMessageW(f.tree, TVM_GETNEXTITEM, TVGN_CARET as usize, 0), 0);
             ui::set(f.search, "192.0.2.10");
