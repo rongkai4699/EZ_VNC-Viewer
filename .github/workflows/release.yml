@@ -26,7 +26,7 @@ jobs:
         run: python scripts/build_release.py
       - uses: actions/upload-artifact@v7
         with:
-          name: VncViewer-win-x64
+          name: VNC123-Viewer-win-x64
           path: Release/packages/
           if-no-files-found: error
 
@@ -41,7 +41,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: VncViewer-win-x64
+          name: VNC123-Viewer-win-x64
           path: packages
       - name: Verify and publish the release
         working-directory: packages

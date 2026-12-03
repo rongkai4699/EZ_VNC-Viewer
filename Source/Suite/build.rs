@@ -44,12 +44,12 @@ fn main() {
         println!("cargo:rerun-if-changed={}", icon.display());
         let source = output.join(format!("{binary}.rc"));
         let compiled = output.join(format!("{binary}.res"));
-        let description = if binary == "VncADViewer" {
-            "VNC AD Viewer".into()
-        } else if binary == "VncMcp" {
-            "VNC Viewer MCP".into()
-        } else {
-            format!("VNC {}", if role == "viewer" { "Viewer" } else { "Server" })
+        let (description, original_name) = match binary {
+            "VncServer" => ("VNC123-Server", "VNC123-Server"),
+            "VncViewer" => ("VNC123-Viewer", "VNC123-Viewer"),
+            "VncADViewer" => ("VNC AD Viewer", binary),
+            "VncMcp" => ("VNC Viewer MCP", binary),
+            _ => unreachable!(),
         };
         let rc = format!(
             r#"LANGUAGE 0, 0
@@ -66,7 +66,7 @@ BEGIN
   BEGIN
    VALUE "FileDescription", "{}\0"
    VALUE "FileVersion", "{}\0"
-   VALUE "ProductName", "VNC Desktop Suite\0"
+   VALUE "ProductName", "VNC123 Desktop Suite\0"
    VALUE "ProductVersion", "{}\0"
    VALUE "OriginalFilename", "{}.exe\0"
   END
@@ -83,7 +83,7 @@ END
             description,
             file_version,
             version,
-            binary
+            original_name
         );
         fs::write(&source, rc).unwrap();
         let status = Command::new(resource_compiler())

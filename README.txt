@@ -85,7 +85,7 @@ Data/connections.before-subgroups.json 作為舊格式備份；請使用新版�
 沿用 0.4.16 原生核心。既有連線、密碼、群組與縮圖繼續保留。
 
 0.4.16 加入原創紫羅蘭色 VNC 螢幕／游標圖示。
-圖示內嵌於 VncViewer.exe，管理器、視窗標題列與工作列可直接使用。
+圖示內嵌於 VNC123-Viewer.exe，管理器、視窗標題列與工作列可直接使用。
 原生連線視窗也使用同款圖示，未啟用狀態使用灰紫版本。
 內含 16／20／24／32／48／64／128／256 像素圖示，無須額外攜帶圖示檔。
 請保留相符的 Core 資料夾；連線、密碼與設定繼續沿用。
@@ -113,7 +113,7 @@ Data/connections.before-subgroups.json 作為舊格式備份；請使用新版�
 預設名稱就是 IP，這次成功登入的密碼會一併明碼保存，後續可直接連線。
 驗證失敗、取消或尚未收到遠端畫面時不建立；保存後即開始更新縮圖。
 同一 IP／埠號已被其他視窗保存時，不重複建立，也不覆蓋既有名稱、群組或設定。
-請同時更新 VncViewer.exe 與 Core/vncviewer.exe，兩者需使用相符的 0.4.11 版本。
+請同時更新 VNC123-Viewer.exe 與 Core/vncviewer.exe，兩者需使用相符的 0.4.11 版本。
 本版取代 0.4.10「未保存 IP 不自動加入清單」的行為。
 
 0.4.10 搜尋框改為「VNC Server IP 搜尋」。
@@ -165,7 +165,7 @@ Data/connections.before-subgroups.json 作為舊格式備份；請使用新版�
 收到畫面後自動切換；若初始更新遺漏，最多補送三次完整畫面請求，不會自動斷線重連。
 首張畫面到達後再做一次完整刷新，處理 Server 擷取桌面剛啟動時尚未穩定的情況。
 保留自動拉滿視窗，改用穩定的記憶體畫面緩衝區；尚未完成初始化的緩衝區不會覆蓋縮圖。
-請同時更新 VncViewer.exe 與 Core/vncviewer.exe，保留既有 Data、config.json。
+請同時更新 VNC123-Viewer.exe 與 Core/vncviewer.exe，保留既有 Data、config.json。
 
 0.4.4 管理器左側加入群組樹狀清單，固定根節點為「首頁」，顯示全部連線。
 右鍵可新增連線或新增群組；一般群組另可編輯名稱、刪除，首頁不能編輯或刪除。
@@ -211,7 +211,7 @@ RealVNC 的檔案傳輸擴充不保證相容，未支援時維持畫面與控制
 升級請保留原本的 config.json 與 Data，保留既有清單及信任資料。
 
 快速使用
-攜帶整個資料夾，開啟 VncViewer.exe，新增名稱、目標 Host、VNC 連接埠及密碼，再按連線即可自動登入。
+攜帶整個資料夾，開啟 VNC123-Viewer.exe，新增名稱、目標 Host、VNC 連接埠及密碼，再按連線即可自動登入。
 Viewer 內建音訊接收，會在 VNC 登入後自動判斷並接收聲音，不需音訊金鑰、音訊開關、音訊埠或憑證提示。
 第三方 Server 或停用音訊的自製 Server 會正常顯示畫面並提供控制，不會因不支援音訊而彈出錯誤。
 
@@ -253,7 +253,7 @@ UltraVNC／RealVNC 維持畫面及控制，不使用其專有聲音擴充。
 RealVNC 需允許標準 VNC 驗證與直接 TCP；專有雲端、私有驗證及所有版本組合不保證相容。
 第三方畫面加密取決於對方與原生 VNC 核心，傳統 VNC 外網連線請搭配 VPN 或加密通道。
 
-保留 VncViewer.exe、config.json、Core、Licenses。Logs 文字記錄每檔最多 5 MiB，含目前檔保留 5 份。
+保留 VNC123-Viewer.exe、config.json、Core、Licenses。Logs 文字記錄每檔最多 5 MiB，含目前檔保留 5 份。
 保留的畫面只有每筆連線最後一張縮圖，沒有音訊錄音。完整原始畫面僅在匯出縮圖時暫存，處理後清理。
 Rust 原始碼位於 Source/Suite。Release 附 VNC-Suite-Native-Source.zip，包含原生核心與第三方原始碼。
 跨機實際聲音、RealVNC 版本搭配及 UI 操作仍需實機驗收。

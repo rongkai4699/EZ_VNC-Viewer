@@ -9,7 +9,7 @@
 
 Windows x64 的 VNC 連線管理器。可整理主機、快速搜尋 IP，並在同一個介面預覽和開啟連線。
 
-**[下載 Windows x64](https://github.com/s46991555/VNC123-Viewer/releases/latest/download/VncViewer-win-x64.zip)** · [Releases 與 SHA-256](https://github.com/s46991555/VNC123-Viewer/releases) · [建置狀態](https://github.com/s46991555/VNC123-Viewer/actions/workflows/release.yml)
+**[下載 Windows x64](https://github.com/s46991555/VNC123-Viewer/releases/latest/download/VNC123-Viewer-win-x64.zip)** · [Releases 與 SHA-256](https://github.com/s46991555/VNC123-Viewer/releases) · [建置狀態](https://github.com/s46991555/VNC123-Viewer/actions/workflows/release.yml)
 
 ![Viewer 連線管理器顯示群組樹、搜尋列與三筆示範連線](docs/screenshots/main-window.jpg)
 
@@ -27,7 +27,7 @@ Windows x64 的 VNC 連線管理器。可整理主機、快速搜尋 IP，並在
 ## 快速使用
 
 1. 解壓縮完整資料夾，將 `config.example.json` 複製為 `config.json`。
-2. 執行 `VncViewer.exe`，按「新增」，填入已獲授權的 VNC Server IP 或主機名稱，以及連線埠。直接連線時常用埠為 `5900`。
+2. 執行 `VNC123-Viewer.exe`，按「新增」，填入已獲授權的 VNC Server IP 或主機名稱，以及連線埠。直接連線時常用埠為 `5900`。
 3. 在清單選擇連線，再按「連線」。經由 Gateway 或 Repeater 連線時，可在連線設定填入對應的中繼位址與埠。
 
 使用 MCP 時，將 `VncMcp.exe` 設為同一 Windows 登入工作階段中的本機 stdio MCP 命令，連線後在 Viewer 視窗的標題列選單選擇「允許 Agent 控制（MCP）」。控制方式、審核與撤銷操作見 [README.txt](README.txt)。

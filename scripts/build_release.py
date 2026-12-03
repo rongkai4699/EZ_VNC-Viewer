@@ -122,8 +122,9 @@ def package(destination, official_path, cargo, env):
 
     with (ZipFile(official_path) if official_path else nullcontext()) as official:
         product = PRODUCT
-        with ZipFile(destination / f"{product}-win-x64.zip", "w", ZIP_DEFLATED) as archive:
-            prefix = product + "/"
+        package_name = f"VNC123-{product.removeprefix('Vnc')}"
+        with ZipFile(destination / f"{package_name}-win-x64.zip", "w", ZIP_DEFLATED) as archive:
+            prefix = package_name + "/"
             base = ROOT
             desktop = product in ("VncServer", "VncViewer")
             readme = "README.txt" if desktop else "USAGE.md"
@@ -131,7 +132,7 @@ def package(destination, official_path, cargo, env):
                 archive.write(path, prefix + ("README.md" if path.name == "USAGE.md" else path.name))
             archive.write(ROOT / "README.md", prefix + "DEPLOYMENT.md")
             if desktop:
-                archive.write(suite_bins / f"{product}.exe", prefix + f"{product}.exe")
+                archive.write(suite_bins / f"{product}.exe", prefix + f"{package_name}.exe")
                 if product == "VncViewer":
                     archive.write(suite_bins / "VncMcp.exe", prefix + "VncMcp.exe")
                     archive.write(viewer_core, prefix + "Core/vncviewer.exe")

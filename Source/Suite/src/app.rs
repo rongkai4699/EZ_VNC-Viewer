@@ -54,8 +54,8 @@ impl AppSpec {
             .ok_or("config.json 缺少 Role")?
             .to_string();
         let (name, title) = match role.as_str() {
-            "S" => ("VncServerAudio", "VNC Server"),
-            "V" => ("VncViewerUnused", "VNC Viewer"),
+            "S" => ("VncServerAudio", "VNC123-Server"),
+            "V" => ("VncViewerUnused", "VNC123-Viewer"),
 
             _ => return Err("Role must be S (Server) or V (Viewer)".into()),
         };
