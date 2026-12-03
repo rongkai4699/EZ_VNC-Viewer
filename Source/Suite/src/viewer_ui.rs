@@ -239,7 +239,7 @@ unsafe fn layout_client(hwnd: HWND, f: &Form, width: i32, height: i32) {
             f.account,
             &RECT {
                 left: l.search_frame.right + style::px(6, f.dpi),
-                right: client.right - style::px(8, f.dpi),
+                right: width - style::px(8, f.dpi),
                 top: l.search_frame.top,
                 bottom: l.search_frame.bottom,
             },
