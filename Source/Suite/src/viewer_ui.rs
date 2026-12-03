@@ -7,7 +7,7 @@ use crate::{
     profile_clipboard::Clipboard,
     quick_connect, security, sso, thumbnails, transfer_ui,
 };
-use std::{os::windows::process::CommandExt, ptr::null_mut, sync::mpsc};
+use std::{collections::HashSet, os::windows::process::CommandExt, ptr::null_mut, sync::mpsc};
 use windows_sys::Win32::{
     Foundation::*,
     Graphics::Gdi::*,
@@ -38,6 +38,10 @@ struct DragState {
     ids: Vec<String>,
     target: Option<String>,
 }
+struct TreeSearch {
+    expanded_before_search: HashSet<String>,
+    hidden_selection: Option<String>,
+}
 struct Form {
     spec: AppSpec,
     font: HFONT,
@@ -63,6 +67,7 @@ struct Form {
     tree_groups: Vec<String>,
     tree_choices: Vec<book::GroupChoice>,
     tree_items: Vec<HTREEITEM>,
+    tree_search: Option<TreeSearch>,
     group: String,
     show_all: bool,
     syncing_tree: bool,
@@ -106,6 +111,7 @@ impl Form {
             tree_groups: Vec::new(),
             tree_choices: Vec::new(),
             tree_items: Vec::new(),
+            tree_search: None,
             group: String::new(),
             show_all,
             syncing_tree: false,
@@ -354,30 +360,78 @@ unsafe fn insert_group(tree: HWND, parent: HTREEITEM, name: &str, index: usize) 
     };
     SendMessageW(tree, TVM_INSERTITEMW, 0, &insert as *const _ as isize)
 }
-unsafe fn sync_groups(f: &mut Form, book: &book::Book) {
-    let choices = book.group_choices();
-    if !choices.iter().any(|g| g.id == f.group) {
-        f.group.clear();
-    }
-    if f.tree_root != 0 && f.tree_choices == choices {
-        return;
-    }
-    let mut expanded = std::collections::HashSet::new();
-    for (index, item) in f.tree_items.iter().enumerate() {
-        if SendMessageW(
-            f.tree,
-            TVM_GETITEMSTATE,
-            *item as usize,
-            TVIS_EXPANDED as isize,
-        ) as u32
-            & TVIS_EXPANDED
-            != 0
-        {
-            if let Some(id) = f.tree_groups.get(index) {
-                expanded.insert(id.clone());
+unsafe fn expanded_groups(f: &Form) -> HashSet<String> {
+    f.tree_groups
+        .iter()
+        .zip(&f.tree_items)
+        .filter(|(_, item)| {
+            SendMessageW(
+                f.tree,
+                TVM_GETITEMSTATE,
+                **item as usize,
+                TVIS_EXPANDED as isize,
+            ) as u32 & TVIS_EXPANDED
+                != 0
+        })
+        .map(|(id, _)| id.clone())
+        .collect()
+}
+
+unsafe fn sync_groups(f: &mut Form, book: &book::Book, matches: Option<&[Entry]>) {
+    let mut choices = book.group_choices();
+    let search_changed = matches.is_some() != f.tree_search.is_some();
+    let mut restore_expansion = None;
+    let previous_group = f.group.clone();
+    if let Some(entries) = matches {
+        if f.tree_search.is_none() {
+            f.tree_search = Some(TreeSearch {
+                expanded_before_search: expanded_groups(f),
+                hidden_selection: None,
+            });
+        }
+        let mut visible: HashSet<_> = entries.iter().map(|entry| entry.group.clone()).collect();
+        // Choices are parent-first. A reverse pass propagates matches to every ancestor.
+        for group in choices.iter().rev() {
+            if visible.contains(&group.id) {
+                visible.insert(group.parent.clone());
             }
         }
+        choices.retain(|group| visible.contains(&group.id));
+        if let Some(state) = &mut f.tree_search {
+            if !f.group.is_empty() {
+                state.hidden_selection = None;
+                if !visible.contains(&f.group) {
+                    state.hidden_selection = Some(std::mem::take(&mut f.group));
+                }
+            } else if state
+                .hidden_selection
+                .as_ref()
+                .is_some_and(|id| visible.contains(id))
+            {
+                f.group = state.hidden_selection.take().unwrap_or_default();
+            }
+        }
+    } else if let Some(state) = f.tree_search.take() {
+        if let Some(group) = state.hidden_selection {
+            f.group = group;
+        }
+        restore_expansion = Some(state.expanded_before_search);
     }
+    if !f.group.is_empty() && !choices.iter().any(|group| group.id == f.group) {
+        f.group.clear();
+    }
+    if f.tree_root != 0 && f.tree_choices == choices && !search_changed && f.group == previous_group {
+        return;
+    }
+    let expanded = if matches.is_some() {
+        HashSet::new()
+    } else {
+        restore_expansion.unwrap_or_else(|| expanded_groups(f))
+    };
+    let selection_hidden = f
+        .tree_search
+        .as_ref()
+        .is_some_and(|state| state.hidden_selection.is_some());
     f.syncing_tree = true;
     SendMessageW(f.tree, WM_SETREDRAW, 0, 0);
     SendMessageW(f.tree, TVM_DELETEITEM, 0, TVI_ROOT);
@@ -387,7 +441,7 @@ unsafe fn sync_groups(f: &mut Form, book: &book::Book) {
     f.tree_root = insert_group(f.tree, TVI_ROOT, t(book::HOME, "Home"), 0);
     let mut handles = std::collections::HashMap::new();
     handles.insert(String::new(), f.tree_root);
-    let mut selected = f.tree_root;
+    let mut selected = if selection_hidden { 0 } else { f.tree_root };
     for (index, group) in f.tree_choices.iter().enumerate() {
         let parent = *handles.get(&group.parent).unwrap_or(&f.tree_root);
         let item = insert_group(f.tree, parent, &group.name, index + 1);
@@ -398,11 +452,13 @@ unsafe fn sync_groups(f: &mut Form, book: &book::Book) {
         }
     }
     for (id, item) in &handles {
-        if id.is_empty() || expanded.contains(id) {
+        if matches.is_some() || id.is_empty() || expanded.contains(id) {
             SendMessageW(f.tree, TVM_EXPAND, TVE_EXPAND as usize, *item);
         }
     }
-    SendMessageW(f.tree, TVM_ENSUREVISIBLE, 0, selected);
+    if selected != 0 {
+        SendMessageW(f.tree, TVM_ENSUREVISIBLE, 0, selected);
+    }
     SendMessageW(f.tree, TVM_SELECTITEM, TVGN_CARET as usize, selected);
     SendMessageW(f.tree, WM_SETREDRAW, 1, 0);
     InvalidateRect(f.tree, std::ptr::null(), 0);
@@ -946,13 +1002,17 @@ unsafe fn render(f: &mut Form) {
             return;
         }
     };
-    sync_groups(f, &book);
     let search = ui::value(f.search);
-    let entries = if f.show_all && search.trim().is_empty() {
-        book.subtree_entries(&f.group)
-    } else {
-        quick_connect::visible(&book, &f.group, &search)
-    };
+    let matches =
+        (!search.trim().is_empty()).then(|| quick_connect::visible(&book, &f.group, &search));
+    sync_groups(f, &book, matches.as_deref());
+    let entries = matches.unwrap_or_else(|| {
+        if f.show_all {
+            book.subtree_entries(&f.group)
+        } else {
+            book.visible(&f.group, "")
+        }
+    });
     let rebuild = f.images == 0
         || f.entries.len() != entries.len()
         || f.entries.iter().zip(&entries).any(|(a, b)| {
@@ -1905,6 +1965,9 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
             if header.hwndFrom == f.tree && !f.syncing_tree {
                 if header.code == TVN_SELCHANGEDW {
                     let item = &*(l as *const NMTREEVIEWW);
+                    if let Some(state) = &mut f.tree_search {
+                        state.hidden_selection = None;
+                    }
                     f.group = if item.itemNew.lParam > 0 {
                         f.tree_groups
                             .get(item.itemNew.lParam as usize - 1)
@@ -2939,13 +3002,16 @@ pub(crate) mod tests {
     #[test]
     fn native_ip_search_filters_live_and_enter_routes_saved_or_direct_without_saving() {
         let dir = std::env::temp_dir().join(format!("vnc-ip-search-{}", security::random_key()));
-        for group in ["來源", "目標"] {
+        for group in ["來源", "目標", "備用", "空群組"] {
             book::add_group(&dir, group).unwrap();
         }
+        let matching = book::create_group(&dir, "目標", "機房").unwrap();
+        let nested = book::create_group(&dir, &matching, "隔離區").unwrap();
+        let unrelated = book::create_group(&dir, "備用", "機房").unwrap();
         for (id, host, group, port) in [
             ("a", "192.0.2.10", "來源", 5902),
-            ("b", "192.0.2.10", "目標", 5910),
-            ("c", "198.51.100.1", "目標", 5900),
+            ("b", "192.0.2.10", nested.as_str(), 5910),
+            ("c", "198.51.100.1", unrelated.as_str(), 5900),
         ] {
             book::save(
                 &dir,
@@ -2989,6 +3055,8 @@ pub(crate) mod tests {
             );
             assert!(!hwnd.is_null());
             let (source, _) = tree_point(&f, "來源");
+            let (backup, _) = tree_point(&f, "備用");
+            SendMessageW(f.tree, TVM_EXPAND, TVE_EXPAND as usize, backup);
             SendMessageW(f.tree, TVM_SELECTITEM, TVGN_CARET as usize, source);
             render(&mut f);
             assert_eq!(f.entries.len(), 1);
@@ -2998,7 +3066,18 @@ pub(crate) mod tests {
                 2,
                 "EN_CHANGE must filter immediately across groups"
             );
+            assert_eq!(
+                f.tree_groups.iter().map(String::as_str).collect::<HashSet<_>>(),
+                HashSet::from(["來源", "目標", matching.as_str(), nested.as_str()]),
+            );
+            assert!(expanded_groups(&f).contains(&matching));
+            assert_eq!(SendMessageW(f.tree, TVM_GETCOUNT, 0, 0), 5);
+            ui::set(f.search, "198.51.100.");
+            assert_eq!(f.tree_groups, ["備用", unrelated.as_str()]);
+            assert_eq!(SendMessageW(f.tree, TVM_GETCOUNT, 0, 0), 3);
+            assert_eq!(SendMessageW(f.tree, TVM_GETNEXTITEM, TVGN_CARET as usize, 0), 0);
             ui::set(f.search, "192.0.2.10");
+            assert_eq!(f.group, "來源");
             select_ids(&f, &["b".into()]);
             let book = book::read(&dir).unwrap();
             let target = quick_connect::resolve(
@@ -3022,8 +3101,12 @@ pub(crate) mod tests {
             );
             ui::set(f.search, "");
             assert_eq!(f.entries.len(), 1);
+            assert_eq!(SendMessageW(f.tree, TVM_GETCOUNT, 0, 0), 8);
+            assert!(expanded_groups(&f).contains("備用"));
+            assert!(!expanded_groups(&f).contains("目標"));
             ui::set(f.search, "203.0.113.9");
             assert!(f.entries.is_empty());
+            assert_eq!(SendMessageW(f.tree, TVM_GETCOUNT, 0, 0), 1);
             let target =
                 quick_connect::resolve(&book, &f.group, None, &ui::value(f.search)).unwrap();
             assert_eq!(
@@ -3052,6 +3135,15 @@ pub(crate) mod tests {
                 0,
                 "Held Enter must not launch duplicate sessions"
             );
+            ui::set(f.search, "   ");
+            assert_eq!(f.group, "來源");
+            assert_eq!(SendMessageW(f.tree, TVM_GETCOUNT, 0, 0), 8);
+            ui::set(f.search, "198.51.100.");
+            let (match_group, _) = tree_point(&f, &unrelated);
+            SendMessageW(f.tree, TVM_SELECTITEM, TVGN_CARET as usize, match_group);
+            ui::set(f.search, "");
+            assert_eq!(f.group, unrelated);
+            assert_eq!(f.entries[0].id, "c");
             assert_eq!(
                 std::fs::read(dir.join("Data/connections.json")).unwrap(),
                 before
