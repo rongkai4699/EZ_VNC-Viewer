@@ -24,7 +24,7 @@ pub unsafe fn show_about(owner: HWND, product: &str) {
 
     let title = format!("{} {product}", t("關於", "About"));
     let details = format!(
-        "{product}\n{} {}\n{} rongkai (s46991555)\n{} GPL-3.0-only\n\nhttps://github.com/s46991555/{product}",
+        "{product}\n{} {}\n{} rongkai (rongkai4699)\n{} GPL-3.0-only\n\nhttps://github.com/rongkai4699/{product}",
         t("版本：", "Version:"),
         env!("CARGO_PKG_VERSION"),
         t("原始專案作者：", "Original author:"),

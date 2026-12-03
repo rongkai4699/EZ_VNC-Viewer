@@ -9,7 +9,7 @@
 
 Windows x64 的 VNC 連線管理器，遠端視窗採用修改版 UltraVNC 1.8.3.1 Viewer 核心，可連線到提供相容 RFB 和驗證方式的 VNC Server。搭配 EZ_VNC-Server 時可接收遠端 Windows 的系統播放聲音。
 
-**[下載 Windows x64](https://github.com/s46991555/EZ_VNC-Viewer/releases/latest/download/EZ_VNC-Viewer-win-x64.zip)** · [Releases 與 SHA-256](https://github.com/s46991555/EZ_VNC-Viewer/releases) · [建置狀態](https://github.com/s46991555/EZ_VNC-Viewer/actions/workflows/release.yml)
+**[下載 Windows x64](https://github.com/rongkai4699/EZ_VNC-Viewer/releases/latest/download/EZ_VNC-Viewer-win-x64.zip)** · [Releases 與 SHA-256](https://github.com/rongkai4699/EZ_VNC-Viewer/releases) · [建置狀態](https://github.com/rongkai4699/EZ_VNC-Viewer/actions/workflows/release.yml)
 
 ![Viewer 連線管理器顯示群組樹、搜尋列與三筆示範連線](docs/screenshots/main-window.jpg)
 
@@ -40,7 +40,7 @@ EZ_VNC-Viewer 以 **UltraVNC 1.8.3.1** 為遠端連線核心。下表列出常�
 
 ## 系統音訊
 
-用 **EZ_VNC-Viewer 連到啟用音訊的 [EZ_VNC-Server](https://github.com/s46991555/EZ_VNC-Server)**。VNC 驗證成功後，Viewer 自動接收並播放遠端 Windows 的系統聲音，連線設定只需填桌面埠。
+用 **EZ_VNC-Viewer 連到啟用音訊的 [EZ_VNC-Server](https://github.com/rongkai4699/EZ_VNC-Server)**。VNC 驗證成功後，Viewer 自動接收並播放遠端 Windows 的系統聲音，連線設定只需填桌面埠。
 
 - 直接連線使用桌面 TCP 埠（預設 `5900`）。Viewer 還須能連到 Server 的音訊 TCP 埠（預設 `5910`），埠號由 Server 自動告知。
 - 經 Gateway／Agent／UltraVNC Mode I Repeater 時，Viewer 會經同一個 Gateway 入口另開音訊連線，Repeater 需能連到目標的桌面和音訊埠。
@@ -69,10 +69,10 @@ python scripts/build_release.py
 
 ## 相關專案
 
-[EZ_VNC-Server](https://github.com/s46991555/EZ_VNC-Server) · [EZ_VNC-Gateway](https://github.com/s46991555/EZ_VNC-Gateway) · [EZ_VNC-Agent](https://github.com/s46991555/EZ_VNC-Agent)
+[EZ_VNC-Server](https://github.com/rongkai4699/EZ_VNC-Server) · [EZ_VNC-Gateway](https://github.com/rongkai4699/EZ_VNC-Gateway) · [EZ_VNC-Agent](https://github.com/rongkai4699/EZ_VNC-Agent)
 
 ## 授權與作者
 
-EZ_VNC 自有程式碼採用 **GNU General Public License v3.0（GPL-3.0-only）**，允許商業使用、修改與再散布。散布時須依 GPL v3 保留版權及授權聲明，並依條款提供對應原始碼。原始專案作者署名為 **rongkai** (`s46991555`)。第三方元件依各自的授權條款提供。 [授權全文](LICENSE) · [作者與第三方聲明](NOTICE)
+EZ_VNC 自有程式碼採用 **GNU General Public License v3.0（GPL-3.0-only）**，允許商業使用、修改與再散布。散布時須依 GPL v3 保留版權及授權聲明，並依條款提供對應原始碼。原始專案作者署名為 **rongkai** (`rongkai4699`)。第三方元件依各自的授權條款提供。 [授權全文](LICENSE) · [作者與第三方聲明](NOTICE)
 
 Windows 下載套件包含 `LICENSE`、`NOTICE` 與 `SOURCE-CODE.txt`。GitHub Release 提供對應版本的原始碼下載與隨附原生元件的來源檔案。 UltraVNC 及其衍生核心保留上游 GPL v3 條款。其他相依套件的授權列在下載套件的 `Licenses/` 中。
