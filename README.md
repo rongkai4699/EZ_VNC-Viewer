@@ -10,7 +10,7 @@ Windows x64 的 VNC 連線管理器，隨附 VncMcp。
 python scripts/build_release.py
 ~~~
 
-程式會執行測試，將 VncViewer-win-x64.zip、SHA256SUMS.txt 及適用的原生來源封存寫入 Release/packages/。GitHub Actions 提供手動執行，推送 v* 標籤也會自動建置。完成後可在該次執行的 Artifacts 下載。
+程式會執行測試，將 VncViewer-win-x64.zip、SHA256SUMS.txt 及適用的原生來源封存寫入 Release/packages/。Windows x64 壓縮檔和校驗清單可從 [GitHub Releases](https://github.com/s46991555/VNC123-Viewer/releases/latest) 下載。推送 v* 標籤時，GitHub Actions 會測試、建置並發佈 Release。手動建置的產物可從該次 Actions 的 Artifacts 下載。
 
 共用桌面核心的程式碼位於 Source/Suite，原生核心授權及來源位於 Source/ThirdParty。
 
