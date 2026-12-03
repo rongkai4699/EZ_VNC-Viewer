@@ -218,12 +218,16 @@ unsafe fn place(hwnd: HWND, rect: &RECT) {
     );
 }
 unsafe fn layout(hwnd: HWND, f: &Form) {
+    let mut client: RECT = std::mem::zeroed();
+    GetClientRect(hwnd, &mut client);
+    layout_client(hwnd, f, client.right, client.bottom);
+}
+
+unsafe fn layout_client(hwnd: HWND, f: &Form, width: i32, height: i32) {
     if f.list.is_null() {
         return;
     }
-    let mut client: RECT = std::mem::zeroed();
-    GetClientRect(hwnd, &mut client);
-    let l = manager_layout(client.right, client.bottom, f.dpi);
+    let l = manager_layout(width, height, f.dpi);
     for (button, rect) in f.buttons.iter().zip(&l.buttons) {
         place(*button, rect);
     }
@@ -3476,6 +3480,9 @@ pub(crate) mod tests {
                     outer.bottom - outer.top,
                     SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE,
                 );
+                // A runner's display can cap the outer window width. Exercise the
+                // same child-control layout at the requested client dimensions.
+                layout_client(hwnd, &f, width, height);
                 let positions = (0..f.entries.len())
                     .map(|index| {
                         let mut point: POINT = std::mem::zeroed();
