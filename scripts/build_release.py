@@ -118,7 +118,7 @@ def release_source(product):
             native_sources += f"/tag/{os.environ['GITHUB_REF_NAME']}"
         return (
             f"{product} is licensed under GPL-3.0-only. See LICENSE and NOTICE.\n"
-            f"Corresponding VNC123 source: {url}/archive/{revision}.zip\n"
+            f"Corresponding EZ_VNC source: {url}/archive/{revision}.zip\n"
             f"Native component sources, when included: {native_sources}\n"
             "See the notices in Licenses/ for bundled components.\n"
         )
@@ -144,7 +144,7 @@ def package(destination, official_path, cargo, env):
 
     with (ZipFile(official_path) if official_path else nullcontext()) as official:
         product = PRODUCT
-        package_name = f"VNC123-{product.removeprefix('Vnc')}"
+        package_name = f"EZ_VNC-{product.removeprefix('Vnc')}"
         with ZipFile(destination / f"{package_name}-win-x64.zip", "w", ZIP_DEFLATED) as archive:
             prefix = package_name + "/"
             for file in ("LICENSE", "NOTICE"):

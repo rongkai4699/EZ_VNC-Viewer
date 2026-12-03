@@ -5,7 +5,7 @@ use windows_sys::Win32::{
     UI::{Controls::*, Shell::*, WindowsAndMessaging::*},
 };
 
-pub const TITLE: &str = "VNC123-Viewer";
+pub const TITLE: &str = "EZ_VNC-Viewer";
 pub const BACKGROUND: COLORREF = 0x001a1411;
 pub const SURFACE: COLORREF = 0x00241c17;
 pub const SIDEBAR: COLORREF = 0x001f1814;

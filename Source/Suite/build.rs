@@ -31,9 +31,9 @@ fn main() {
     for (role, binary) in [("viewer", "VncViewer"), ("viewer", "VncMcp")] {
         if matches!(binary, "VncServer" | "VncViewer") {
             let name = if role == "server" {
-                "VNC123-Server"
+                "EZ_VNC-Server"
             } else {
-                "VNC123-Viewer"
+                "EZ_VNC-Viewer"
             };
             let workspace_template =
                 PathBuf::from(&dir).join(format!("../../../{name}/config.example.json"));
@@ -59,8 +59,8 @@ fn main() {
         let source = output.join(format!("{binary}.rc"));
         let compiled = output.join(format!("{binary}.res"));
         let (description, original_name) = match binary {
-            "VncServer" => ("VNC123-Server", "VNC123-Server"),
-            "VncViewer" => ("VNC123-Viewer", "VNC123-Viewer"),
+            "VncServer" => ("EZ_VNC-Server", "EZ_VNC-Server"),
+            "VncViewer" => ("EZ_VNC-Viewer", "EZ_VNC-Viewer"),
             "VncADViewer" => ("VNC AD Viewer", binary),
             "VncMcp" => ("VNC Viewer MCP", binary),
             _ => unreachable!(),
@@ -80,7 +80,7 @@ BEGIN
   BEGIN
    VALUE "FileDescription", "{}\0"
    VALUE "FileVersion", "{}\0"
-   VALUE "ProductName", "VNC123 Desktop Suite\0"
+   VALUE "ProductName", "EZ_VNC Desktop Suite\0"
    VALUE "ProductVersion", "{}\0"
    VALUE "OriginalFilename", "{}.exe\0"
   END

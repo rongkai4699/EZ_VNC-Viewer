@@ -5,11 +5,11 @@
 </details>
 </div>
 
-# VNC123-Viewer
+# EZ_VNC-Viewer
 
-Windows x64 的 VNC 連線管理器，遠端視窗採用修改版 UltraVNC 1.8.3.1 Viewer 核心，可連線到提供相容 RFB 和驗證方式的 VNC Server。搭配 VNC123-Server 時可接收遠端 Windows 的系統播放聲音。
+Windows x64 的 VNC 連線管理器，遠端視窗採用修改版 UltraVNC 1.8.3.1 Viewer 核心，可連線到提供相容 RFB 和驗證方式的 VNC Server。搭配 EZ_VNC-Server 時可接收遠端 Windows 的系統播放聲音。
 
-**[下載 Windows x64](https://github.com/s46991555/VNC123-Viewer/releases/latest/download/VNC123-Viewer-win-x64.zip)** · [Releases 與 SHA-256](https://github.com/s46991555/VNC123-Viewer/releases) · [建置狀態](https://github.com/s46991555/VNC123-Viewer/actions/workflows/release.yml)
+**[下載 Windows x64](https://github.com/s46991555/EZ_VNC-Viewer/releases/latest/download/EZ_VNC-Viewer-win-x64.zip)** · [Releases 與 SHA-256](https://github.com/s46991555/EZ_VNC-Viewer/releases) · [建置狀態](https://github.com/s46991555/EZ_VNC-Viewer/actions/workflows/release.yml)
 
 ![Viewer 連線管理器顯示群組樹、搜尋列與三筆示範連線](docs/screenshots/main-window.jpg)
 
@@ -21,16 +21,16 @@ Windows x64 的 VNC 連線管理器，遠端視窗採用修改版 UltraVNC 1.8.3
 
 - 儲存連線並以群組整理，可依 IP 即時搜尋，從縮圖清單開啟主機。
 - 支援 `.vncx` 連線檔匯入與匯出。
-- 與 VNC123-Server 配對時，驗證後可自動接收系統音訊。
+- 與 EZ_VNC-Server 配對時，驗證後可自動接收系統音訊。
 - 隨附可選用的 `VncMcp.exe`。每次遠端連線由操作者在 Viewer 視窗手動授權 MCP 控制。
 
 ## VNC Server 相容性
 
-VNC123-Viewer 以 **UltraVNC 1.8.3.1** 為遠端連線核心。下表列出常見 Server 的基本畫面及鍵盤滑鼠控制所需條件。第三方實際相容性依版本和部署設定而定。 [UltraVNC 上游原始碼](https://github.com/ultravnc/UltraVNC/commit/92bb19b9eb01b043bf84172dfa493cd7b9341076) · [RFB 協定](https://datatracker.ietf.org/doc/html/rfc6143)
+EZ_VNC-Viewer 以 **UltraVNC 1.8.3.1** 為遠端連線核心。下表列出常見 Server 的基本畫面及鍵盤滑鼠控制所需條件。第三方實際相容性依版本和部署設定而定。 [UltraVNC 上游原始碼](https://github.com/ultravnc/UltraVNC/commit/92bb19b9eb01b043bf84172dfa493cd7b9341076) · [RFB 協定](https://datatracker.ietf.org/doc/html/rfc6143)
 
-| 目標 VNC Server | 連線條件 | VNC123 系統音訊 |
+| 目標 VNC Server | 連線條件 | EZ_VNC 系統音訊 |
 | --- | --- | --- |
-| VNC123-Server | 使用 Server 的 VNC 埠與密碼。支援直接連線或經 Gateway／Agent 中轉。 | Server 啟用音訊時自動播放。 |
+| EZ_VNC-Server | 使用 Server 的 VNC 埠與密碼。支援直接連線或經 Gateway／Agent 中轉。 | Server 啟用音訊時自動播放。 |
 | UltraVNC Server | 提供 Viewer 可協商的 VNC 驗證。整合測試涵蓋 UltraVNC 桌面及控制。 | — |
 | TightVNC Server | 提供標準 RFB 與相容的密碼驗證。 [TightVNC 相容性說明](https://www.tightvnc.com/intro.php) | — |
 | TigerVNC Server（Xvnc） | 提供標準 RFB 與 `VncAuth`。僅允許特定 TLS 或其他驗證方式時，須以兩端實際可協商的功能為準。 [TigerVNC Xvnc 文件](https://tigervnc.org/doc/Xvnc.html) | — |
@@ -40,15 +40,15 @@ VNC123-Viewer 以 **UltraVNC 1.8.3.1** 為遠端連線核心。下表列出常�
 
 ## 系統音訊
 
-用 **VNC123-Viewer 連到啟用音訊的 [VNC123-Server](https://github.com/s46991555/VNC123-Server)**。VNC 驗證成功後，Viewer 自動接收並播放遠端 Windows 的系統聲音，連線設定只需填桌面埠。
+用 **EZ_VNC-Viewer 連到啟用音訊的 [EZ_VNC-Server](https://github.com/s46991555/EZ_VNC-Server)**。VNC 驗證成功後，Viewer 自動接收並播放遠端 Windows 的系統聲音，連線設定只需填桌面埠。
 
 - 直接連線使用桌面 TCP 埠（預設 `5900`）。Viewer 還須能連到 Server 的音訊 TCP 埠（預設 `5910`），埠號由 Server 自動告知。
 - 經 Gateway／Agent／UltraVNC Mode I Repeater 時，Viewer 會經同一個 Gateway 入口另開音訊連線，Repeater 需能連到目標的桌面和音訊埠。
 
 ## 快速使用
 
-1. 解壓縮 ZIP 並執行 `VNC123-Viewer.exe`，首次開啟會自動建立 `config.json`。
-2. 執行 `VNC123-Viewer.exe`，按「新增」，填入已獲授權的 VNC Server IP 或主機名稱，以及連線埠。直接連線時常用埠為 `5900`。
+1. 解壓縮 ZIP 並執行 `EZ_VNC-Viewer.exe`，首次開啟會自動建立 `config.json`。
+2. 執行 `EZ_VNC-Viewer.exe`，按「新增」，填入已獲授權的 VNC Server IP 或主機名稱，以及連線埠。直接連線時常用埠為 `5900`。
 3. 在清單選擇連線，再按「連線」。經由 Gateway 或 Repeater 連線時，可在連線設定填入對應的中繼位址與埠。
 
 使用 MCP 時，將 `VncMcp.exe` 設為同一 Windows 登入工作階段中的本機 stdio MCP 命令，連線後在 Viewer 視窗的標題列選單選擇「允許 Agent 控制（MCP）」。控制方式、審核與撤銷操作見 [README.txt](README.txt)。
@@ -69,10 +69,10 @@ python scripts/build_release.py
 
 ## 相關專案
 
-[VNC123-Server](https://github.com/s46991555/VNC123-Server) · [VNC123-Gateway](https://github.com/s46991555/VNC123-Gateway) · [VNC123-Agent](https://github.com/s46991555/VNC123-Agent)
+[EZ_VNC-Server](https://github.com/s46991555/EZ_VNC-Server) · [EZ_VNC-Gateway](https://github.com/s46991555/EZ_VNC-Gateway) · [EZ_VNC-Agent](https://github.com/s46991555/EZ_VNC-Agent)
 
 ## 授權與作者
 
-VNC123 自有程式碼採用 **GNU General Public License v3.0（GPL-3.0-only）**，允許商業使用、修改與再散布。散布時須依 GPL v3 保留版權及授權聲明，並依條款提供對應原始碼。原始專案作者署名為 **s46991555**。第三方元件依各自的授權條款提供。 [授權全文](LICENSE) · [作者與第三方聲明](NOTICE)
+EZ_VNC 自有程式碼採用 **GNU General Public License v3.0（GPL-3.0-only）**，允許商業使用、修改與再散布。散布時須依 GPL v3 保留版權及授權聲明，並依條款提供對應原始碼。原始專案作者署名為 **s46991555**。第三方元件依各自的授權條款提供。 [授權全文](LICENSE) · [作者與第三方聲明](NOTICE)
 
 Windows 下載套件包含 `LICENSE`、`NOTICE` 與 `SOURCE-CODE.txt`。GitHub Release 提供對應版本的原始碼下載與隨附原生元件的來源檔案。 UltraVNC 及其衍生核心保留上游 GPL v3 條款。其他相依套件的授權列在下載套件的 `Licenses/` 中。
