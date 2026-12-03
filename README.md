@@ -26,7 +26,7 @@ Windows x64 的 VNC 連線管理器。可整理主機、快速搜尋 IP，並在
 
 ## 快速使用
 
-1. 解壓縮完整資料夾，將 `config.example.json` 複製為 `config.json`。
+1. 解壓縮 ZIP 並執行 `VNC123-Viewer.exe`，首次開啟會自動建立 `config.json`。
 2. 執行 `VNC123-Viewer.exe`，按「新增」，填入已獲授權的 VNC Server IP 或主機名稱，以及連線埠。直接連線時常用埠為 `5900`。
 3. 在清單選擇連線，再按「連線」。經由 Gateway 或 Repeater 連線時，可在連線設定填入對應的中繼位址與埠。
 

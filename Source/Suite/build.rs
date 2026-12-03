@@ -28,10 +28,24 @@ fn main() {
     let version = env::var("CARGO_PKG_VERSION").unwrap();
     let components: Vec<_> = version.split('.').collect();
     let numeric = format!("{},{},{},0", components[0], components[1], components[2]);
-    for (role, binary) in [
-        ("viewer", "VncViewer"),
-        ("viewer", "VncMcp"),
-    ] {
+    for (role, binary) in [("viewer", "VncViewer"), ("viewer", "VncMcp")] {
+        if matches!(binary, "VncServer" | "VncViewer") {
+            let name = if role == "server" {
+                "VNC123-Server"
+            } else {
+                "VNC123-Viewer"
+            };
+            let workspace_template =
+                PathBuf::from(&dir).join(format!("../../../{name}/config.example.json"));
+            let template = if workspace_template.is_file() {
+                workspace_template
+            } else {
+                PathBuf::from(&dir).join("../../config.example.json")
+            };
+            println!("cargo:rerun-if-changed={}", template.display());
+            fs::copy(&template, output.join(format!("default-{role}.json")))
+                .unwrap_or_else(|error| panic!("Could not embed {}: {error}", template.display()));
+        }
         let (file_version, file_numeric) = if role == "server" {
             (
                 format!("{version}.1"),

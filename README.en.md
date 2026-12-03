@@ -24,7 +24,7 @@ Choose **繁體中文** or **English** from the top-right menu. Traditional Chin
 
 ## Quick start
 
-1. Extract the full ZIP and copy `config.example.json` to `config.json`.
+1. Extract the ZIP and open `VNC123-Viewer.exe`. The first launch creates `config.json` automatically.
 2. Open `VNC123-Viewer.exe` and choose **Add**. Enter the authorized VNC Server address and port, usually `5900` for a direct connection.
 3. Select a profile and choose **Connect**. For a Gateway or Repeater connection, enter the relevant proxy address and port in the profile.
 

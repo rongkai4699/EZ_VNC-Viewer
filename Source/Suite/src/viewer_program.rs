@@ -4,6 +4,7 @@ mod ad_protocol;
 mod app;
 mod audio;
 mod book;
+mod config_file;
 mod connection_success;
 mod entry_ui;
 mod gallery_cache;
@@ -28,10 +29,24 @@ mod viewer_log;
 mod viewer_preferences;
 mod viewer_ui;
 mod wire;
+fn default_config() -> Result<serde_json::Value, String> {
+    serde_json::from_str(include_str!(concat!(
+        env!("OUT_DIR"),
+        "/default-viewer.json"
+    )))
+    .map_err(|error| error.to_string())
+}
 fn main() {
     let args = std::env::args().skip(1).collect::<Vec<_>>();
     let result = (|| -> Result<(), String> {
-        let spec = app::AppSpec::load(&args)?;
+        let interactive = !args.iter().any(|arg| {
+            matches!(
+                arg.as_str(),
+                "--direct-ip" | "--session" | "--audio-probe" | "--native-probe"
+            )
+        });
+        let initializer = interactive.then_some(default_config as config_file::InitialConfig);
+        let spec = app::AppSpec::load(&args, initializer)?;
         crate::language::initialize(&spec.dir);
         if app::is_ad_viewer()
             && args.iter().any(|arg| {
@@ -70,7 +85,7 @@ fn main() {
         viewer_ui::run(spec)
     })();
     if let Err(error) = result {
-        if let Ok(spec) = app::AppSpec::load(&args) {
+        if let Ok(spec) = app::AppSpec::load(&args, None) {
             spec.log(&error);
         }
         if !args.iter().any(|a| a == "--audio-probe") {
