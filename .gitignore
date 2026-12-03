@@ -1,0 +1,54 @@
+# Build products and local tool output
+/Release/
+**/target/
+**/bin/
+**/obj/
+**/TestRuns/
+**/__pycache__/
+**/publish*/
+/Source/NativeBuild/
+/Source/UltraVNC/
+.vs/
+.venv/
+*.pdb
+*.log
+
+# Deployment settings, identities, profiles and logs
+config.json
+env.json
+.env
+.env.*
+Data/
+Logs/
+*.pfx
+*.pem
+*.key
+*.crt
+*.der
+*.vncx
+*.ini
+/Repeater/
+/connect-C.cmd
+/Viewer/
+/Licenses/
+# Old in-place deployment helpers and snapshots
+/Source/package_agent.py
+/Source/package_streaming.py
+/Source/preserved-hashes.json
+/DevelopmentSource.zip
+/Source/Launcher/tests/VALIDATION.json
+/inxssov4.js
+# Verified native runtime inputs
+*.exe
+*.dll
+*.dsm
+/Core/*
+!/VncServer/Core/winvnclang_zhtw.dll
+!/VncViewer/Core/vncviewer.exe
+# Versioned native source archives
+*.zip
+*.tar.gz
+!/VncServer/Source/Suite/NativeCore/ServerWebResources.zip
+!/VncServer/Source/ThirdParty/UltraVNC-1.8.3.1-source.zip
+!/VncServer/Source/ThirdParty/UltraVNC-1.8.3.1-Suite-0.4.26-source.zip
+!/VncServer/Source/ThirdParty/NativeDependencies/*.tar.gz

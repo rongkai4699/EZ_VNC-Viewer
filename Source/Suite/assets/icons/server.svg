@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>VNC Server</title>
+<polygon points="12,12 226,12 244,30 244,244 12,244" fill="#38271a"/>
+<polygon points="12,12 226,12 244,30 244,47 12,47" fill="#b57336"/>
+<polyline points="12,48 244,48" fill="none" stroke="#ecc493" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="40,63 212,63 212,153 40,153 40,63" fill="none" stroke="#fffaf3" stroke-width="10" stroke-linejoin="round"/>
+<rect x="45" y="177" width="162" height="20" fill="#fffaf3"/>
+<rect x="56" y="183" width="8" height="8" fill="#b57336"/>
+<rect x="76" y="184" width="111" height="6" fill="#38271a"/>
+<rect x="45" y="207" width="162" height="20" fill="#fffaf3"/>
+<rect x="56" y="213" width="8" height="8" fill="#b57336"/>
+<rect x="76" y="214" width="111" height="6" fill="#38271a"/>
+<polyline points="65,79 79,122 94,79" fill="none" stroke="#fffaf3" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="108,122 108,79 137,122 137,79" fill="none" stroke="#fffaf3" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="188,79 156,79 156,122 188,122" fill="none" stroke="#fffaf3" stroke-width="9" stroke-linejoin="round"/>
+</svg>

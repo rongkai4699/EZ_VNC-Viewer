@@ -1,0 +1,7 @@
+{
+  "binary_version": "1.8.3.1",
+  "binary_url": "https://uvnc.eu/download/1800/UltraVNC_1831.zip",
+  "binary_sha256": "ccd520c1057d1983b1ce023dc42609d5a5d3439892500538a5adbb1e750aaf2d",
+  "version_bump_source_commit": "92bb19b9eb01b043bf84172dfa493cd7b9341076",
+  "source_url": "https://github.com/ultravnc/UltraVNC/tree/92bb19b9eb01b043bf84172dfa493cd7b9341076"
+}

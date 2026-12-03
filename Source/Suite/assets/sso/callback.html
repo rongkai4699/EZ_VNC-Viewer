@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>公司 SSO 登入</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{background:#191c22;color:#eee;font:16px 'Microsoft JhengHei UI',sans-serif}html,body{width:100%;height:100%;margin:0;box-sizing:border-box}body{display:grid;place-items:center;padding:24px}p{margin:0}a{color:#9fbaff}</style>
+<script src="/bridge.js"></script><script src="/inxssov4.js"></script>
+<script>
+$(function () {
+    InxSSO.getUserInfo(function () {
+        document.getElementById("status").textContent = "登入成功，可以關閉此視窗。";
+        fetch("/complete?attempt=" + encodeURIComponent(new URL(location.href).searchParams.get("attempt")), {method: "POST"});
+    }, true, null);
+});
+</script></head><body><p id="status">正在連接公司 SSO…</p></body></html>

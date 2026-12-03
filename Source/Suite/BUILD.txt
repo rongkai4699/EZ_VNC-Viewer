@@ -1,0 +1,6 @@
+Build and package from the repository root with python scripts/build_release.py.
+
+Run cargo test --locked from Source/Suite for the Rust tests. Native core source and
+provenance are in Source/ThirdParty and Source/Suite/NativeCore. To rebuild the native
+reference inputs from Source/Suite, run python tools/build_native.py. Compare the
+result to the recorded provenance before replacing the tracked Core binary.

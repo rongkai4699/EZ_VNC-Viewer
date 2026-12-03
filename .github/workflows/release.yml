@@ -1,0 +1,31 @@
+name: Windows x64 Release build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Set up Rust
+        run: rustup default stable-x86_64-pc-windows-msvc
+      - name: Build, test and package
+        run: python scripts/build_release.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: VncViewer-win-x64
+          path: Release/packages/
+          if-no-files-found: error

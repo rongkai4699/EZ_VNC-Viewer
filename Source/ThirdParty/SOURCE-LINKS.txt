@@ -1,0 +1,31 @@
+Third-party sources and binary provenance
+
+UltraVNC release: https://uvnc.com/downloads/ultravnc/174-ultravnc-1-8-3-1.html
+Official binary ZIP: https://uvnc.eu/download/1800/UltraVNC_1831.zip
+Binary ZIP SHA256: ccd520c1057d1983b1ce023dc42609d5a5d3439892500538a5adbb1e750aaf2d
+Upstream repository: https://github.com/ultravnc/UltraVNC
+Version 1.8.3.1 source commit: 92bb19b9eb01b043bf84172dfa493cd7b9341076
+Source archive: https://github.com/ultravnc/UltraVNC/archive/92bb19b9eb01b043bf84172dfa493cd7b9341076.zip
+Local source snapshot: ../Source/ThirdParty/UltraVNC-1.8.3.1-source.zip (from repository root)
+The source snapshot is the upstream version-bump commit; no claim of reproducible binary equivalence is made.
+Server binary and supplied DLL/DSM files remain unmodified official binaries.
+New Server language module: Core/winvnclang_zhtw.dll
+Server language module SHA256: a190985276147f2f95793470faa8995cd8be380ffaa91134a1cbd2d08651929b
+Resource source: Suite/NativeCore/ServerZhTW.rc and zh-TW-server-resources.json.
+The language module preserves original web assets byte for byte. Their cached source
+payload and SHA256 manifest are in Suite/NativeCore/ServerWebResources.zip.
+noVNC web assets: MPL-2.0, https://github.com/novnc/noVNC ; see NoVNC-MPL-2.0.txt.
+Viewer binary is modified and rebuilt. Modified source: UltraVNC-1.8.3.1-Suite-0.4.26-source.zip
+Modified source SHA256: d68dcb153d551c9358f6d8f7dd3742241f7b430ba6c3aa493ccfddcb92bfc239
+Viewer binary SHA256: a7475889d6448bba796c1e561215072855b5be3b418c70c12a70a9ff9321ba02
+Patch and build instructions: Suite/NativeCore and Suite/tools/build_native.py in the source bundle.
+Native dependency sources: ThirdParty/NativeDependencies. Notices: NATIVE-DEPENDENCIES.txt.
+
+Rust controller / audio source: Source/Suite (shared by Server and Viewer)
+Cargo.lock pins Rust dependency versions. Dependencies: https://crates.io/
+WASAPI: https://github.com/HEnquist/wasapi-rs
+rustls: https://github.com/rustls/rustls
+ring: https://github.com/briansmith/ring
+License texts for resolved Rust packages: RUST-DEPENDENCIES.txt
+
+Keep these notices and provide the applicable source when redistributing the packages.

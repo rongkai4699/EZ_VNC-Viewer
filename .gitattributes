@@ -1,0 +1,11 @@
+* text=auto
+*.cmd text eol=crlf
+*.patch -text whitespace=-trailing-space,-space-before-tab
+/Source/Suite/NativeCore/ServerZhTW.rc -text whitespace=-trailing-space,-space-before-tab
+/Source/ThirdParty/*.txt -text whitespace=-trailing-space,-space-before-tab
+*.exe binary
+*.dll binary
+*.ico binary
+*.png binary
+*.zip binary
+*.tar.gz binary

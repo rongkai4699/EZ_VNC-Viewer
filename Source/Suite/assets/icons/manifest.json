@@ -1,0 +1,24 @@
+{
+  "sizes": [
+    16,
+    20,
+    24,
+    32,
+    48,
+    64,
+    128,
+    256
+  ],
+  "design": "Original VNC monitor; Viewer cursor / Server host rack",
+  "viewer_palette": [
+    "#925ee8",
+    "#ba9bee",
+    "#261a3b"
+  ],
+  "server_palette": [
+    "#b57336",
+    "#ecc493",
+    "#38271a"
+  ],
+  "source": "tools/generate_icons.py and editable SVG files"
+}

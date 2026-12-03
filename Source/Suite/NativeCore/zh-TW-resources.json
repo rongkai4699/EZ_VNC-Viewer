@@ -1,0 +1,2614 @@
+{
+  "popup:IDR_TRAYMENU:1": {
+    "source": "t",
+    "translation": "t"
+  },
+  "control:IDR_TRAYMENU:ID_NEWCONN:1": {
+    "source": "New connection",
+    "translation": "新建連線"
+  },
+  "control:IDR_TRAYMENU:IDC_OPTIONBUTTON:1": {
+    "source": "Connection options",
+    "translation": "連線選項"
+  },
+  "control:IDR_TRAYMENU:IDD_APP_ABOUT:1": {
+    "source": "&About UltraVNC Viewer...",
+    "translation": "關於 UltraVNC Viewer(&A)..."
+  },
+  "control:IDR_TRAYMENU:ID_LISTEN_MODE:1": {
+    "source": "Toggle Listen Mode (On/Off)",
+    "translation": "切換監聽模式 (開/關)"
+  },
+  "control:IDR_TRAYMENU:ID_CLOSEAPP:1": {
+    "source": "Close Tray icon",
+    "translation": "關閉托盤圖示"
+  },
+  "popup:IDR_tbMENU:1": {
+    "source": "Right click menu for FullScreenCaption",
+    "translation": "全屏標題右鍵選單"
+  },
+  "control:IDR_tbMENU:IDC_NULL:1": {
+    "source": "Restore",
+    "translation": "還原"
+  },
+  "control:IDR_tbMENU:IDC_NULL:2": {
+    "source": "Minimize",
+    "translation": "最小化"
+  },
+  "control:IDR_tbMENU:IDC_NULL:3": {
+    "source": "Close",
+    "translation": "關閉"
+  },
+  "caption:IDD_OPTIONDIALOG": {
+    "source": "UltraVNC Viewer - Connection Settings",
+    "translation": "UltraVNC 檢視器 - 連線設定"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_AUTODETECT:1": {
+    "source": "Auto-select best settings",
+    "translation": "自動選擇最佳設定"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_ZRLERADIO:1": {
+    "source": "ZRLE",
+    "translation": "ZRLE 壓縮"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_TIGHTRADIO:1": {
+    "source": "Tight",
+    "translation": "Tight 壓縮"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_ZLIBRADIO:1": {
+    "source": "Zlib (+xor)",
+    "translation": "Zlib 壓縮（含 XOR）"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_ZLIBHEXRADIO:1": {
+    "source": "ZlibHex",
+    "translation": "ZlibHex 壓縮"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_HEXTILERADIO:1": {
+    "source": "Hextile",
+    "translation": "Hextile 壓縮"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_RRERADIO:1": {
+    "source": "RRE",
+    "translation": "RRE 壓縮"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_CORRERADIO:1": {
+    "source": "CoRRE",
+    "translation": "CoRRE 壓縮"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_RAWRADIO:1": {
+    "source": "Raw",
+    "translation": "原始像素（Raw）"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_ULTRA:1": {
+    "source": "Ultra",
+    "translation": "Ultra 壓縮"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_ZYWRLERADIO:1": {
+    "source": "ZYWRLE",
+    "translation": "ZYWRLE 壓縮"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_ULTRA2:1": {
+    "source": "u2",
+    "translation": "u2"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_XZRADIO:1": {
+    "source": "XZ",
+    "translation": "XZ"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_XZYWRADIO:1": {
+    "source": "XZYW",
+    "translation": "XZYW 壓縮"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_FULLCOLORS_RADIO:1": {
+    "source": "Full colors",
+    "translation": "全綵色"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_256COLORS_RADIO:1": {
+    "source": "256 colors",
+    "translation": "256 色"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_64COLORS_RADIO:1": {
+    "source": "64 colors",
+    "translation": "64 色"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_8COLORS_RADIO:1": {
+    "source": "8 colors",
+    "translation": "8 色"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_8GREYCOLORS_RADIO:1": {
+    "source": "8 dark colors",
+    "translation": "8 暗色"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_4GREYCOLORS_RADIO:1": {
+    "source": "4 grey colors",
+    "translation": "4 灰度色"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_2GREYCOLORS_RADIO:1": {
+    "source": "Black && White",
+    "translation": "黑白"
+  },
+  "control:IDD_OPTIONDIALOG:ID_SESSION_SET_CRECT:1": {
+    "source": "Use CopyRect encoding",
+    "translation": "使用 CopyRect 編碼"
+  },
+  "control:IDD_OPTIONDIALOG:ID_SESSION_SET_CACHE:1": {
+    "source": "Use Cache encoding",
+    "translation": "使用快取編碼"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_ALLOW_COMPRESSLEVEL:1": {
+    "source": "Zip/Tight compression",
+    "translation": "Zip/Tight 壓縮"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_ALLOW_JPEG:1": {
+    "source": "JPEG (Tight) - Quality",
+    "translation": "JPEG (Tight) - 質量"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_PREEMPTIVEUPDATES:1": {
+    "source": "Preemptive updates",
+    "translation": "預取更新"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_SHARED:1": {
+    "source": "Share the Server",
+    "translation": "共享伺服器"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_BELLDEICONIFY:1": {
+    "source": "Deiconify on Bell",
+    "translation": "響鈴時恢復視窗"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_DISABLECLIPBOARD:1": {
+    "source": "Disable clipboard transfer",
+    "translation": "禁用剪貼簿傳輸"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_CHECK1:1": {
+    "source": "Do not display the sponsor advertisement",
+    "translation": "不顯示贊助商廣告"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_EMULATECHECK:1": {
+    "source": "Emulate 3 buttons (with 2-button click)",
+    "translation": "模擬3鍵（2鍵點選）"
+  },
+  "control:IDD_OPTIONDIALOG:ID_SESSION_SWAPMOUSE:1": {
+    "source": "Swap mouse buttons 2 and 3",
+    "translation": "交換滑鼠按鈕2和3"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_JAPKEYBOARD:1": {
+    "source": "Japanese keyboard",
+    "translation": "日語鍵盤"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_CSHAPE_ENABLE_RADIO:1": {
+    "source": "Track remote cursor locally",
+    "translation": "本機追蹤遠端游標"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_CSHAPE_DISABLE_RADIO:1": {
+    "source": "Let remote server deal with mouse cursor",
+    "translation": "讓伺服器處理滑鼠游標"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_CSHAPE_IGNORE_RADIO:1": {
+    "source": "Don't show remote cursor",
+    "translation": "不顯示遠端游標"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_SHOWTOOLBAR:1": {
+    "source": "Show Buttons Bar (\"\"Toolbar\"\")",
+    "translation": "Show Buttons Bar (\"\"工具欄\"\")"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_VIEWONLY:1": {
+    "source": "View only (inputs ignored)",
+    "translation": "僅檢視（忽略輸入）"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_FULLSCREEN:1": {
+    "source": "Full-screen mode",
+    "translation": "全屏模式"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_SAVEPOS:1": {
+    "source": "Save Position",
+    "translation": "儲存位置"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_SAVESIZE:1": {
+    "source": "Save Size",
+    "translation": "儲存大小"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_STATIC:1": {
+    "source": "Viewer size:",
+    "translation": "檢視器大小:"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_SCALING:1": {
+    "source": "Auto",
+    "translation": "自動"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_STATIC:2": {
+    "source": "Server Screen Scale by",
+    "translation": "伺服器螢幕縮放"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_DIRECTX:1": {
+    "source": "Scale to window",
+    "translation": "縮放到視窗"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_STATIC:3": {
+    "source": "reconnection attempts",
+    "translation": "重新連線次數"
+  },
+  "control:IDD_OPTIONDIALOG:IDOK:1": {
+    "source": "OK",
+    "translation": "確定"
+  },
+  "control:IDD_OPTIONDIALOG:IDCANCEL:1": {
+    "source": "Cancel",
+    "translation": "取消"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_STATIC:4": {
+    "source": "Format and Encoding",
+    "translation": "格式和編碼"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_STATIC:5": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_OPTIONDIALOG:IDC_STATIC:6": {
+    "source": "Misc",
+    "translation": "雜項"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_STATIC:7": {
+    "source": "Mouse and Keyboard",
+    "translation": "滑鼠和鍵盤"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_STATIC:8": {
+    "source": "Mouse event throttle (milliseconds)",
+    "translation": "滑鼠事件節流（毫秒）"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_STATIC:9": {
+    "source": "Display",
+    "translation": "顯示"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_STATIC:10": {
+    "source": "%",
+    "translation": "%"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_STATIC:11": {
+    "source": "1  /",
+    "translation": "1  /"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_STATIC:12": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_OPTIONDIALOG:IDC_STATIC:13": {
+    "source": "timeout",
+    "translation": "超時"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_STATIC:14": {
+    "source": "File Transfer timeout",
+    "translation": "檔案傳輸超時"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_ZSTD:1": {
+    "source": "Use Zstd instead of Zlib",
+    "translation": "使用 Zstd 代替 Zlib"
+  },
+  "control:IDD_OPTIONDIALOG:IDC_SCALINGEVEN:1": {
+    "source": "Even",
+    "translation": "偶數"
+  },
+  "caption:IDD_FILETRANSFER_DLG": {
+    "source": "UltraVNC Viewer - File Transfer",
+    "translation": "UltraVNC 檢視器 - 檔案傳送"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_HS_STATIC:1": {
+    "source": "History",
+    "translation": "歷史"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_PR_STATIC:1": {
+    "source": "Progress",
+    "translation": "進度"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_PROGRESS:1": {
+    "source": "Progress1",
+    "translation": "傳輸進度"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_LOCAL_STATUS:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_REMOTE_STATUS:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_LM_STATIC:1": {
+    "source": "LOCAL MACHINE",
+    "translation": "本機計算機"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_LOCAL_ROOTB:1": {
+    "source": "/",
+    "translation": "/"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_LOCAL_UPB:1": {
+    "source": "..",
+    "translation": ".."
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_LOCAL_FILELIST:1": {
+    "source": "List2",
+    "translation": "本機檔案"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_LOCAL_ROOT_B:1": {
+    "source": "Local Drives List",
+    "translation": "本機驅動器列表"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_REMOTE_ROOT_B:1": {
+    "source": "Remote Drives List",
+    "translation": "遠端驅動器列表"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDOK:1": {
+    "source": "OK",
+    "translation": "確定"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_UPLOAD_B:1": {
+    "source": "Send >>",
+    "translation": "傳送 >>"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_DOWNLOAD_B:1": {
+    "source": "<< Receive",
+    "translation": "<< 接收"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_ABORT_B:1": {
+    "source": "Stop",
+    "translation": "停止"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_DELETE_B:1": {
+    "source": "Delete",
+    "translation": "刪除"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_NEWFOLDER_B:1": {
+    "source": "New Folder",
+    "translation": "新建資料夾"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_RENAME_B:1": {
+    "source": "Rename",
+    "translation": "重新命名"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_HIDE_B:1": {
+    "source": "Minimize",
+    "translation": "最小化"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDCANCEL:1": {
+    "source": "Close",
+    "translation": "關閉"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_RM_STATIC:1": {
+    "source": "REMOTE MACHINE",
+    "translation": "遠端計算機"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_REMOTE_ROOTB:1": {
+    "source": "/",
+    "translation": "/"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_REMOTE_UPB:1": {
+    "source": "..",
+    "translation": ".."
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_REMOTE_FILELIST:1": {
+    "source": "List3",
+    "translation": "遠端檔案"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_GLOBAL_STATUS:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_PERCENT:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_ABORT_B2:1": {
+    "source": "Forced Stop",
+    "translation": "強制停止"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDCANCEL2:1": {
+    "source": "Forced Close",
+    "translation": "強制關閉"
+  },
+  "control:IDD_FILETRANSFER_DLG:IDC_REFRESH:1": {
+    "source": "Refresh",
+    "translation": "重新整理"
+  },
+  "caption:IDD_SESSION_DLG": {
+    "source": "UltraVNC Viewer - (VERSION)",
+    "translation": "UltraVNC 檢視器 - (VERSION)"
+  },
+  "control:IDD_SESSION_DLG:IDCONNECT:1": {
+    "source": "Connect",
+    "translation": "連線"
+  },
+  "control:IDD_SESSION_DLG:IDC_BUTTON_EXPAND:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_SESSION_DLG:IDC_SHOWOPTIONS:1": {
+    "source": "Show Options",
+    "translation": "顯示選項"
+  },
+  "control:IDD_SESSION_DLG:IDC_RADIODIRECT:1": {
+    "source": "Direct",
+    "translation": "直接連線"
+  },
+  "control:IDD_SESSION_DLG:IDC_RADIOREPEATER:1": {
+    "source": "Repeater",
+    "translation": "中繼器"
+  },
+  "control:IDD_SESSION_DLG:IDC_TAB:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_SESSION_DLG:IDC_HOSTNAME_DEL:1": {
+    "source": "Delete",
+    "translation": "刪除"
+  },
+  "control:IDD_SESSION_DLG:IDC_LOADPROFILE_B:1": {
+    "source": "Load ",
+    "translation": "載入"
+  },
+  "control:IDD_SESSION_DLG:IDC_ABOUT:1": {
+    "source": "About",
+    "translation": "關於"
+  },
+  "control:IDD_SESSION_DLG:IDC_SAVEAS:1": {
+    "source": "Save as",
+    "translation": "另存為"
+  },
+  "control:IDD_SESSION_DLG:IDC_RESET_DEFAULTS:1": {
+    "source": "Restore defaults",
+    "translation": "預設"
+  },
+  "control:IDD_SESSION_DLG:IDC_SAVE:1": {
+    "source": "Save",
+    "translation": "儲存"
+  },
+  "control:IDD_SESSION_DLG:IDC_LINE1:1": {
+    "source": "Computer:",
+    "translation": "計算機"
+  },
+  "control:IDD_SESSION_DLG:IDC_LOGO:1": {
+    "source": "UltraVNC Viewer",
+    "translation": "UltraVNC 檢視器"
+  },
+  "control:IDD_SESSION_DLG:IDC_LINE2:1": {
+    "source": "Repeater:",
+    "translation": "計算機"
+  },
+  "control:IDD_SESSION_DLG:IDC_DEFAULTBOX:1": {
+    "source": "",
+    "translation": ""
+  },
+  "caption:IDD_SERVINFO_DLG": {
+    "source": "UltraVNC Viewer - RFB Server information",
+    "translation": "UltraVNC 檢視器 - 遠端桌面協定伺服器訊息"
+  },
+  "control:IDD_SERVINFO_DLG:IDOK:1": {
+    "source": "OK",
+    "translation": "確定"
+  },
+  "caption:IDD_AUTH_DIALOG": {
+    "source": "UltraVNC Viewer - Authentication",
+    "translation": "UltraVNC 檢視器－身分驗證"
+  },
+  "control:IDD_AUTH_DIALOG:IDC_SAVE_PASSWORD:1": {
+    "source": "Save password",
+    "translation": "儲存密碼"
+  },
+  "control:IDD_AUTH_DIALOG:IDOK:1": {
+    "source": "Login",
+    "translation": "登入"
+  },
+  "control:IDD_AUTH_DIALOG:IDCANCEL:1": {
+    "source": "Cancel",
+    "translation": "取消"
+  },
+  "control:IDD_AUTH_DIALOG:IDC_STATIC:1": {
+    "source": "Username:",
+    "translation": "使用者名稱"
+  },
+  "control:IDD_AUTH_DIALOG:IDC_STATIC:2": {
+    "source": "Password:",
+    "translation": "密碼"
+  },
+  "caption:IDD_AUTH_DIALOG2": {
+    "source": "UltraVNC Viewer - Authentication - Unsecured Transmission",
+    "translation": "UltraVNC 檢視器 - 驗證 - 非安全傳送"
+  },
+  "control:IDD_AUTH_DIALOG2:IDC_STATIC:1": {
+    "source": "With the current UltraVNC Viewer version, the password you provide is not transferred securely, except if you are using the encryption DSMPlugin.\\r\\nPlease update the UltraVNC Server on the remote computer to v1.0.2 or above for secure password transmission.",
+    "translation": "此版本的 UltraVNC 檢視器需搭配加密 DSM 外掛，才能安全傳送密碼。\\r\\n請將遠端 UltraVNC 伺服器更新至 v1.0.2 以上，以安全傳送密碼。"
+  },
+  "control:IDD_AUTH_DIALOG2:IDC_SAVE_PASSWORD:1": {
+    "source": "Save password",
+    "translation": "儲存密碼"
+  },
+  "control:IDD_AUTH_DIALOG2:IDOK:1": {
+    "source": "Login",
+    "translation": "登入"
+  },
+  "control:IDD_AUTH_DIALOG2:IDCANCEL:1": {
+    "source": "Cancel",
+    "translation": "取消"
+  },
+  "control:IDD_AUTH_DIALOG2:IDC_STATIC:2": {
+    "source": "Username:",
+    "translation": "使用者名稱"
+  },
+  "control:IDD_AUTH_DIALOG2:IDC_STATIC:3": {
+    "source": "Password:",
+    "translation": "密碼"
+  },
+  "caption:IDD_CUSTUM_KEY": {
+    "source": "UltraVNC Viewer - Send Custom Key (Experimental...)",
+    "translation": "UltraVNC 檢視器 - 送出自定快速鍵 (測試階段...)"
+  },
+  "control:IDD_CUSTUM_KEY:IDC_STATIC:1": {
+    "source": "KeyCode (decimal)",
+    "translation": "鍵碼（十進位制）"
+  },
+  "control:IDD_CUSTUM_KEY:IDC_ALTGR:1": {
+    "source": "ALT GR",
+    "translation": "ALT GR"
+  },
+  "control:IDD_CUSTUM_KEY:IDC_STRG:1": {
+    "source": "CTRL",
+    "translation": "CTRL"
+  },
+  "control:IDD_CUSTUM_KEY:IDC_ALT:1": {
+    "source": "ALT",
+    "translation": "ALT"
+  },
+  "control:IDD_CUSTUM_KEY:IDC_NORMAL:1": {
+    "source": "NORMAL",
+    "translation": "一般"
+  },
+  "control:IDD_CUSTUM_KEY:IDOK:1": {
+    "source": "Send",
+    "translation": "傳送"
+  },
+  "control:IDD_CUSTUM_KEY:IDCANCEL:1": {
+    "source": "Cancel",
+    "translation": "取消"
+  },
+  "caption:IDD_STATUS": {
+    "source": "UltraVNC Viewer - Connection Status",
+    "translation": "UltraVNC 檢視器 - 連線狀態"
+  },
+  "control:IDD_STATUS:IDCLOSE:1": {
+    "source": "Close",
+    "translation": "關閉"
+  },
+  "control:IDD_STATUS:IDC_STATIC:1": {
+    "source": "Connection",
+    "translation": "連線"
+  },
+  "control:IDD_STATUS:IDC_STATIC:2": {
+    "source": "Traffic",
+    "translation": "流量"
+  },
+  "control:IDD_STATUS:IDC_STATIC:3": {
+    "source": "Port",
+    "translation": "連接埠"
+  },
+  "control:IDD_STATUS:IDC_STATIC:4": {
+    "source": "Bytes Sent",
+    "translation": "已傳送"
+  },
+  "control:IDD_STATUS:IDC_STATIC:5": {
+    "source": "Bytes Received",
+    "translation": "已接收"
+  },
+  "control:IDD_STATUS:IDC_SEND:1": {
+    "source": "Sent",
+    "translation": "已傳送"
+  },
+  "control:IDD_STATUS:IDC_RECEIVED:1": {
+    "source": "Received",
+    "translation": "已接收"
+  },
+  "control:IDD_STATUS:IDC_PORT:1": {
+    "source": "Port Number",
+    "translation": "埠號"
+  },
+  "control:IDD_STATUS:IDC_STATIC:6": {
+    "source": "VNC Server",
+    "translation": "VNC 伺服器"
+  },
+  "control:IDD_STATUS:IDC_VNCSERVER:1": {
+    "source": "Server Name",
+    "translation": "伺服器名稱"
+  },
+  "control:IDD_STATUS:IDC_STATIC:7": {
+    "source": "Status",
+    "translation": "狀態"
+  },
+  "control:IDD_STATUS:IDC_STATUS:1": {
+    "source": "Connection closed",
+    "translation": "連線已關閉"
+  },
+  "control:IDD_STATUS:IDC_PLUGIN_STATUS:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_STATUS:IDQUIT:1": {
+    "source": "Cancel",
+    "translation": "取消"
+  },
+  "control:IDD_STATUS:IDC_STATIC:8": {
+    "source": "Speed",
+    "translation": "速度"
+  },
+  "control:IDD_STATUS:IDC_SPEED:1": {
+    "source": "123",
+    "translation": "123"
+  },
+  "control:IDD_STATUS:IDC_STATIC:9": {
+    "source": "kbit/s",
+    "translation": "kbit/s"
+  },
+  "control:IDD_STATUS:IDC_ENCODER:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_STATUS:IDC_STATIC:10": {
+    "source": "Encoder",
+    "translation": "編碼器"
+  },
+  "control:IDD_STATUS:IDC_STATIC:11": {
+    "source": "FPS",
+    "translation": "幀率"
+  },
+  "control:IDD_STATUS:IDC_FPS:1": {
+    "source": "1",
+    "translation": "1"
+  },
+  "control:IDD_STATUS:IDC_UVVERSION:1": {
+    "source": "UltraVNC Viewer - (VERSION)",
+    "translation": "UltraVNC 檢視器 - (VERSION)"
+  },
+  "caption:IDD_AUTH_DIALOG1": {
+    "source": "UltraVNC Viewer - WARNING: Upgrade server...",
+    "translation": "UltraVNC 檢視器 - 警告: 升級伺服器..."
+  },
+  "control:IDD_AUTH_DIALOG1:IDOK:1": {
+    "source": "Login",
+    "translation": "登入"
+  },
+  "control:IDD_AUTH_DIALOG1:IDCANCEL:1": {
+    "source": "Cancel",
+    "translation": "取消"
+  },
+  "caption:IDD_FTPARAM_DLG": {
+    "source": "UltraVNC Viewer - File Transfer Param Dialog",
+    "translation": "UltraVNC 檢視器 - 傳送檔案引數對話盒"
+  },
+  "control:IDD_FTPARAM_DLG:IDOK:1": {
+    "source": "OK",
+    "translation": "確定"
+  },
+  "control:IDD_FTPARAM_DLG:IDCANCEL:1": {
+    "source": "Cancel",
+    "translation": "取消"
+  },
+  "control:IDD_FTPARAM_DLG:IDC_FTPARAMCOMMENT:1": {
+    "source": "File Transfer Param comment. Please enter blah blah blah...",
+    "translation": "請輸入檔案傳輸設定。"
+  },
+  "caption:IDD_TEXTCHAT_DLG": {
+    "source": "UltraVNC Viewer - Chat",
+    "translation": "UltraVNC 檢視器 - 聊天"
+  },
+  "control:IDD_TEXTCHAT_DLG:IDC_SEND_B:1": {
+    "source": "Send",
+    "translation": "傳送"
+  },
+  "control:IDD_TEXTCHAT_DLG:IDC_HIDE_B:1": {
+    "source": "Minimize",
+    "translation": "最小化"
+  },
+  "control:IDD_TEXTCHAT_DLG:IDCANCEL:1": {
+    "source": "Close",
+    "translation": "關閉"
+  },
+  "control:IDD_TEXTCHAT_DLG:IDC_CHATAREA_EDIT:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_TEXTCHAT_DLG:IDOK:1": {
+    "source": "",
+    "translation": ""
+  },
+  "caption:IDD_APP_ABOUT": {
+    "source": "UltraVNC Viewer - About",
+    "translation": "關於 UltraVNC 檢視器"
+  },
+  "control:IDD_APP_ABOUT:IDOK:1": {
+    "source": "OK",
+    "translation": "確定"
+  },
+  "control:IDD_APP_ABOUT:IDC_UVVERSION:1": {
+    "source": "UltraVNC Viewer - (VERSION)",
+    "translation": "UltraVNC 檢視器 - (VERSION)"
+  },
+  "control:IDD_APP_ABOUT:IDC_STATIC:1": {
+    "source": "Copyright © 2002-2026 UltraVNC Team Members",
+    "translation": "版權所有 © 2002-2026 UltraVNC 團隊成員"
+  },
+  "control:IDD_APP_ABOUT:IDC_STATIC:2": {
+    "source": "Built:",
+    "translation": "建置時間："
+  },
+  "control:IDD_APP_ABOUT:IDC_BUILDTIME:1": {
+    "source": "BuildTime",
+    "translation": "建置時間"
+  },
+  "control:IDD_APP_ABOUT:IDC_UVNCCOM:1": {
+    "source": "https://uvnc.com/",
+    "translation": "https://uvnc.com/"
+  },
+  "control:IDD_APP_ABOUT:IDC_STATIC:3": {
+    "source": "Website:",
+    "translation": "網站："
+  },
+  "caption:IDD_FTCONFIRM_DLG": {
+    "source": "UltraVNC Viewer",
+    "translation": "UltraVNC 檢視器"
+  },
+  "control:IDD_FTCONFIRM_DLG:IDC_FTPCONFIRMCOMMENT:1": {
+    "source": "Confirm message here",
+    "translation": "請確認是否繼續。"
+  },
+  "control:IDD_FTCONFIRM_DLG:IDC_YES_B:1": {
+    "source": "Yes",
+    "translation": "是"
+  },
+  "control:IDD_FTCONFIRM_DLG:IDC_YESALL_B:1": {
+    "source": "Yes for All",
+    "translation": "全部皆是"
+  },
+  "control:IDD_FTCONFIRM_DLG:IDC_NO_B:1": {
+    "source": "No",
+    "translation": "否"
+  },
+  "control:IDD_FTCONFIRM_DLG:IDC_NOALL_B:1": {
+    "source": "No for all",
+    "translation": "全部皆否"
+  },
+  "caption:IDD_APP_MESSAGE2": {
+    "source": "UltraVNC Viewer - Information",
+    "translation": "UltraVNC 檢視器－訊息"
+  },
+  "control:IDD_APP_MESSAGE2:IDOK:1": {
+    "source": "Close",
+    "translation": "關閉"
+  },
+  "control:IDD_APP_MESSAGE2:IDC_Message2:1": {
+    "source": "Info Message",
+    "translation": "訊息"
+  },
+  "control:IDD_APP_MESSAGE2:IDC_UVVERSION2:1": {
+    "source": "UltraVNC Viewer - (VERSION)",
+    "translation": "UltraVNC 檢視器 - (VERSION)"
+  },
+  "control:IDD_APP_MESSAGE2:IDC_STATIC:1": {
+    "source": "Built:",
+    "translation": "建置時間："
+  },
+  "control:IDD_APP_MESSAGE2:IDC_BUILDTIME:1": {
+    "source": "BuildTime",
+    "translation": "建置時間"
+  },
+  "control:IDD_APP_MESSAGE2:IDC_FORUMHYPERLINK:1": {
+    "source": "https://forum.uvnc.com/",
+    "translation": "https://forum.uvnc.com/"
+  },
+  "control:IDD_APP_MESSAGE2:IDC_WEBSITE:1": {
+    "source": "https://uvnc.com/",
+    "translation": "https://uvnc.com/"
+  },
+  "control:IDD_APP_MESSAGE2:IDC_GIT:1": {
+    "source": "https://github.com/ultravnc/UltraVNC",
+    "translation": "https://github.com/ultravnc/UltraVNC"
+  },
+  "control:IDD_APP_MESSAGE2:IDC_WEBDOWNLOAD:1": {
+    "source": "https://uvnc.com/downloads/ultravnc.html",
+    "translation": "https://uvnc.com/downloads/ultravnc.html"
+  },
+  "control:IDD_APP_MESSAGE2:IDC_STATIC:2": {
+    "source": "Forum:",
+    "translation": "論壇："
+  },
+  "control:IDD_APP_MESSAGE2:IDC_STATIC:3": {
+    "source": "Git:",
+    "translation": "原始碼："
+  },
+  "control:IDD_APP_MESSAGE2:IDC_STATIC:4": {
+    "source": "Downloads:",
+    "translation": "下載："
+  },
+  "control:IDD_APP_MESSAGE2:IDC_STATIC:5": {
+    "source": "Website:",
+    "translation": "網站："
+  },
+  "caption:IDD_AUTH_DIALOG3": {
+    "source": "UltraVNC Viewer - Authentication",
+    "translation": "UltraVNC 檢視器－身分驗證"
+  },
+  "control:IDD_AUTH_DIALOG3:IDC_SAVE_PASSWORD:1": {
+    "source": "Save password",
+    "translation": "儲存密碼"
+  },
+  "control:IDD_AUTH_DIALOG3:IDOK:1": {
+    "source": "Login",
+    "translation": "登入"
+  },
+  "control:IDD_AUTH_DIALOG3:IDCANCEL:1": {
+    "source": "Cancel",
+    "translation": "取消"
+  },
+  "caption:IDD_AUTH_DIALOG4": {
+    "source": "UltraVNC Viewer - Authentication",
+    "translation": "UltraVNC 檢視器－身分驗證"
+  },
+  "control:IDD_AUTH_DIALOG4:IDOK:1": {
+    "source": "Login",
+    "translation": "登入"
+  },
+  "control:IDD_AUTH_DIALOG4:IDCANCEL:1": {
+    "source": "Cancel",
+    "translation": "取消"
+  },
+  "control:IDD_AUTH_DIALOG4:IDC_STATIC:1": {
+    "source": "Username:",
+    "translation": "使用者名稱"
+  },
+  "control:IDD_AUTH_DIALOG4:IDC_STATIC:2": {
+    "source": "Password:",
+    "translation": "密碼"
+  },
+  "control:IDD_AUTH_DIALOG4:IDC_STATIC:3": {
+    "source": "Catchphrase",
+    "translation": "口號"
+  },
+  "control:IDD_AUTH_DIALOG4:IDC_STATIC:4": {
+    "source": "Signature",
+    "translation": "簽名"
+  },
+  "control:IDD_AUTH_DIALOG4:IDC_CATCHPHRASE:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_AUTH_DIALOG4:IDC_SIGNATURE:1": {
+    "source": "",
+    "translation": ""
+  },
+  "caption:IDD_AUTH_DIALOG5": {
+    "source": "UltraVNC Viewer - Authentication",
+    "translation": "UltraVNC 檢視器－身分驗證"
+  },
+  "control:IDD_AUTH_DIALOG5:IDOK:1": {
+    "source": "Login",
+    "translation": "登入"
+  },
+  "control:IDD_AUTH_DIALOG5:IDCANCEL:1": {
+    "source": "Cancel",
+    "translation": "取消"
+  },
+  "control:IDD_AUTH_DIALOG5:IDC_STATIC:1": {
+    "source": "Password:",
+    "translation": "密碼"
+  },
+  "control:IDD_AUTH_DIALOG5:IDC_STATIC:2": {
+    "source": "Catchphrase",
+    "translation": "口號"
+  },
+  "control:IDD_AUTH_DIALOG5:IDC_STATIC:3": {
+    "source": "Signature",
+    "translation": "簽名"
+  },
+  "control:IDD_AUTH_DIALOG5:IDC_CATCHPHRASE:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_AUTH_DIALOG5:IDC_SIGNATURE:1": {
+    "source": "",
+    "translation": ""
+  },
+  "caption:IDD_SESSIONSELECTOR": {
+    "source": "UltraVNC Viewer - Session Selector",
+    "translation": "UltraVNC 檢視器 - 程序選擇"
+  },
+  "control:IDD_SESSIONSELECTOR:IDOK:1": {
+    "source": "OK",
+    "translation": "確定"
+  },
+  "control:IDD_SESSIONSELECTOR:IDCANCEL:1": {
+    "source": "Cancel",
+    "translation": "取消"
+  },
+  "control:IDD_SESSIONSELECTOR:IDC_LIST1:1": {
+    "source": "",
+    "translation": ""
+  },
+  "caption:IDD_SAVEIMAGE": {
+    "source": "UltraVNC Viewer - Snapshot",
+    "translation": "UltraVNC 檢視器－擷取畫面"
+  },
+  "control:IDD_SAVEIMAGE:IDC_BROWSE:1": {
+    "source": "Browse",
+    "translation": "瀏覽"
+  },
+  "control:IDD_SAVEIMAGE:IDOK:1": {
+    "source": "OK",
+    "translation": "確定"
+  },
+  "control:IDD_SAVEIMAGE:IDCANCEL:1": {
+    "source": "Cancel",
+    "translation": "取消"
+  },
+  "control:IDD_SAVEIMAGE:IDC_STATIC:1": {
+    "source": "Folder",
+    "translation": "資料夾"
+  },
+  "control:IDD_SAVEIMAGE:IDC_STATIC:2": {
+    "source": "Prefix",
+    "translation": "字首"
+  },
+  "control:IDD_ENCODERS:IDC_AUTODETECT:1": {
+    "source": "Auto-select best settings (need stable network)",
+    "translation": "自動(需穩定網路)"
+  },
+  "control:IDD_ENCODERS:IDC_RAWRADIO:1": {
+    "source": "Raw",
+    "translation": "原始像素（Raw）"
+  },
+  "control:IDD_ENCODERS:IDC_ULTRA:1": {
+    "source": "Ultra",
+    "translation": "Ultra 壓縮"
+  },
+  "control:IDD_ENCODERS:IDC_HEXTILERADIO:1": {
+    "source": "Hextile",
+    "translation": "Hextile 壓縮"
+  },
+  "control:IDD_ENCODERS:IDC_ZLIBRADIO:1": {
+    "source": "Zlib",
+    "translation": "Zlib 壓縮"
+  },
+  "control:IDD_ENCODERS:IDC_ZLIBHEXRADIO:1": {
+    "source": "ZlibHex",
+    "translation": "ZlibHex 壓縮"
+  },
+  "control:IDD_ENCODERS:IDC_TIGHTRADIO:1": {
+    "source": "Tight",
+    "translation": "Tight 壓縮"
+  },
+  "control:IDD_ENCODERS:IDC_ZRLERADIO:1": {
+    "source": "ZRLE",
+    "translation": "ZRLE 壓縮"
+  },
+  "control:IDD_ENCODERS:IDC_ULTRA2:1": {
+    "source": "Video",
+    "translation": "影像"
+  },
+  "control:IDD_ENCODERS:IDC_ZYWRLERADIO:1": {
+    "source": "ZYWRLE",
+    "translation": "ZYWRLE 壓縮"
+  },
+  "control:IDD_ENCODERS:IDC_XZRADIO:1": {
+    "source": "XZ",
+    "translation": "XZ"
+  },
+  "control:IDD_ENCODERS:IDC_XZYWRADIO:1": {
+    "source": "XZYW",
+    "translation": "XZYW 壓縮"
+  },
+  "control:IDD_ENCODERS:IDC_FULLCOLORS_RADIO:1": {
+    "source": "Full colors",
+    "translation": "全綵色"
+  },
+  "control:IDD_ENCODERS:IDC_256COLORS_RADIO:1": {
+    "source": "256 colors",
+    "translation": "256 色"
+  },
+  "control:IDD_ENCODERS:IDC_64COLORS_RADIO:1": {
+    "source": "64 colors",
+    "translation": "64 色"
+  },
+  "control:IDD_ENCODERS:IDC_8COLORS_RADIO:1": {
+    "source": "8 colors",
+    "translation": "8 色"
+  },
+  "control:IDD_ENCODERS:IDC_8GREYCOLORS_RADIO:1": {
+    "source": "8 Dark colors",
+    "translation": "8 暗色"
+  },
+  "control:IDD_ENCODERS:IDC_4GREYCOLORS_RADIO:1": {
+    "source": "4 Grey colors",
+    "translation": "4 灰度色"
+  },
+  "control:IDD_ENCODERS:IDC_2GREYCOLORS_RADIO:1": {
+    "source": "Black && White",
+    "translation": "黑白"
+  },
+  "control:IDD_ENCODERS:IDC_ALLOW_COMPRESSLEVEL:1": {
+    "source": "Zlib compression",
+    "translation": "Zlib 壓縮"
+  },
+  "control:IDD_ENCODERS:IDC_ALLOW_JPEG:1": {
+    "source": "JPEG Quality",
+    "translation": "JPEG 畫質"
+  },
+  "control:IDD_ENCODERS:IDC_ZSTD:1": {
+    "source": "Use Zstd instead of zlib",
+    "translation": "使用 Zstd 代替 Zlib"
+  },
+  "control:IDD_ENCODERS:ID_SESSION_SET_CRECT:1": {
+    "source": "Use CopyRect encoding",
+    "translation": "使用 CopyRect 編碼"
+  },
+  "control:IDD_ENCODERS:ID_SESSION_SET_CACHE:1": {
+    "source": "Use Cache Encoding",
+    "translation": "使用快取編碼"
+  },
+  "control:IDD_ENCODERS:IDC_PREEMPTIVEUPDATES:1": {
+    "source": "Preemptive Updates",
+    "translation": "預取更新"
+  },
+  "control:IDD_ENCODERS:IDC_STATIC:1": {
+    "source": "High CPU lower bandwidth ",
+    "translation": "高CPU低頻寬 "
+  },
+  "control:IDD_ENCODERS:IDC_STATIC:2": {
+    "source": "Low CPU high bandwidth",
+    "translation": "低CPU 高頻寬"
+  },
+  "control:IDD_ENCODERS:IDC_STATIC:3": {
+    "source": "High CPU middle bandwidth (lossless)",
+    "translation": "高CPU 中頻寬(無損)"
+  },
+  "control:IDD_ENCODERS:IDC_STATIC:4": {
+    "source": "Middle CPU low bandwidth (lossy)",
+    "translation": "中CPU 低頻寬(有損)"
+  },
+  "control:IDD_DISPLAY:IDC_CHANGESERVER:1": {
+    "source": "Change server resolution",
+    "translation": "伺服器解析度"
+  },
+  "control:IDD_DISPLAY:IDC_STATIC:1": {
+    "source": "Small",
+    "translation": "小"
+  },
+  "control:IDD_DISPLAY:IDC_SLIDERRES:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_DISPLAY:IDC_RES:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_DISPLAY:IDC_ALLMONS:1": {
+    "source": "Use all my monitors for the remote session",
+    "translation": "使用全部顯示器"
+  },
+  "control:IDD_DISPLAY:IDC_RADIO_NOVIRT:1": {
+    "source": "Main screen resolution",
+    "translation": "主屏解析度"
+  },
+  "control:IDD_DISPLAY:IDC_RADIO_ONLY_VIRTUAL:1": {
+    "source": "Use only virtual displays  (win 10 1903 >=)",
+    "translation": "僅虛擬顯示器(Win10 1903+)"
+  },
+  "control:IDD_DISPLAY:IDC_RADIO_EXTEND:1": {
+    "source": "Extend main display  (win 10 1903 >=)",
+    "translation": "擴充套件主屏(Win10 1903+)"
+  },
+  "control:IDD_DISPLAY:IDC_SHOW_EXTEND:1": {
+    "source": "Show only extend ( portable as extra display)",
+    "translation": "僅顯示擴充套件"
+  },
+  "control:IDD_DISPLAY:IDC_ALLOWSPAN:1": {
+    "source": "Allow Full screen multi monitor spanning",
+    "translation": "全屏跨多屏"
+  },
+  "control:IDD_DISPLAY:IDC_DIRECTX:1": {
+    "source": "Fit to screen: no scrollbars",
+    "translation": "適配螢幕(無捲軸)"
+  },
+  "control:IDD_DISPLAY:IDC_SHOWTOOLBAR:1": {
+    "source": "Show tool bar",
+    "translation": "工具欄"
+  },
+  "control:IDD_DISPLAY:IDC_SCALING:1": {
+    "source": "Auto scale by",
+    "translation": "自動縮放"
+  },
+  "control:IDD_DISPLAY:IDC_STATIC:2": {
+    "source": "%",
+    "translation": "%"
+  },
+  "control:IDD_DISPLAY:IDC_STATIC:3": {
+    "source": "Server Screen Scale by",
+    "translation": "伺服器螢幕縮放"
+  },
+  "control:IDD_DISPLAY:IDC_STATIC:4": {
+    "source": "1  /",
+    "translation": "1  /"
+  },
+  "control:IDD_DISPLAY:IDC_SAVEPOS:1": {
+    "source": "Save position on exit",
+    "translation": "儲存位置"
+  },
+  "control:IDD_DISPLAY:IDC_FULLSCREEN:1": {
+    "source": "Start in full screen mode",
+    "translation": "啟動全屏"
+  },
+  "control:IDD_DISPLAY:IDC_SCALINGEVEN:1": {
+    "source": "Auto scale Even",
+    "translation": "自動縮放(偶數)"
+  },
+  "control:IDD_DISPLAY:IDC_GNOME:1": {
+    "source": "GNOME Remote Desttop \\nQEMU",
+    "translation": "GNOME 遠端\\nQEMU"
+  },
+  "control:IDD_DISPLAY:IDC_SAVESIZE:1": {
+    "source": "Save size on exit",
+    "translation": "儲存大小"
+  },
+  "control:IDD_MISC:IDC_BROWSE:1": {
+    "source": "Browse",
+    "translation": "瀏覽"
+  },
+  "control:IDD_MISC:IDC_CHECK1:1": {
+    "source": "Do not display the sponsor advertisement",
+    "translation": "不顯示贊助商廣告"
+  },
+  "control:IDD_MISC:IDC_HIDESTATUS:1": {
+    "source": "Hide status window",
+    "translation": "隱藏狀態視窗"
+  },
+  "control:IDD_MISC:IDC_HIDEENDOFSTREAMERROR:1": {
+    "source": "Hide End of Stream error",
+    "translation": "隱藏流結束錯誤"
+  },
+  "control:IDD_MISC:IDC_STATIC:1": {
+    "source": "Folder:",
+    "translation": "資料夾"
+  },
+  "control:IDD_MISC:IDC_STATIC:2": {
+    "source": "Prefix:",
+    "translation": "字首"
+  },
+  "control:IDD_MISC:IDC_STATIC:3": {
+    "source": "Snapshot folder and prefix",
+    "translation": "截圖資料夾和字首"
+  },
+  "control:IDD_MISC:IDC_STATIC:4": {
+    "source": "Reconnection attempts",
+    "translation": "重新連線次數"
+  },
+  "control:IDD_MISC:IDC_STATIC:5": {
+    "source": "Timeout",
+    "translation": "超時"
+  },
+  "control:IDD_MISC:IDC_STATIC:6": {
+    "source": "File Transfer timeout",
+    "translation": "檔案傳輸超時"
+  },
+  "control:IDD_SECURITY:IDC_PLUGIN_CHECK:1": {
+    "source": "Use Encryption",
+    "translation": "使用加密"
+  },
+  "control:IDD_SECURITY:IDC_PLUGIN_BUTTON:1": {
+    "source": "CONFIGURE ENCRYPTION",
+    "translation": "配置加密外掛"
+  },
+  "control:IDD_SECURITY:IDC_ONLYENCRYPTED:1": {
+    "source": "Only allow encrypted servers.",
+    "translation": "僅允許加密伺服器"
+  },
+  "control:IDD_SECURITY:IDC_SHARED:1": {
+    "source": "Share the Server, allow other to connect.",
+    "translation": "共享伺服器"
+  },
+  "control:IDD_SECURITY:IDC_DISABLECLIPBOARD:1": {
+    "source": "Disable clipboard transfer",
+    "translation": "禁用剪貼簿傳輸"
+  },
+  "control:IDD_SECURITY:IDC_AUTOACCEPT:1": {
+    "source": "Auto accept incoming (listener mode)",
+    "translation": "自動接受(監聽模式)"
+  },
+  "control:IDD_SECURITY:IDC_AUTOACCEPTNOWARN:1": {
+    "source": "Ignore no encryption warning (listener mode)",
+    "translation": "忽略加密警告(監聽)"
+  },
+  "control:IDD_SECURITY:IDC_HIDEMENU:1": {
+    "source": "Hide menu",
+    "translation": "隱藏選單"
+  },
+  "control:IDD_SECURITY:IDC_STATIC:1": {
+    "source": "Notification on connect",
+    "translation": "連線時通知"
+  },
+  "control:IDD_SECURITY:IDC_ONLYPASSWORD:1": {
+    "source": "Only servers with password",
+    "translation": "僅有密碼的伺服器"
+  },
+  "control:IDD_SECURITY:IDC_IPV6:1": {
+    "source": "Use IPv6",
+    "translation": "使用 IPv6"
+  },
+  "control:IDD_KEYBOARDMOUSE:IDC_CSHAPE_ENABLE_RADIO:1": {
+    "source": "Track remote cursor locally",
+    "translation": "本機追蹤遠端游標"
+  },
+  "control:IDD_KEYBOARDMOUSE:IDC_CSHAPE_DISABLE_RADIO:1": {
+    "source": "Let remote server deal with mouse cursor",
+    "translation": "讓伺服器處理滑鼠游標"
+  },
+  "control:IDD_KEYBOARDMOUSE:IDC_CSHAPE_IGNORE_RADIO:1": {
+    "source": "Don't show remote cursor",
+    "translation": "不顯示遠端游標"
+  },
+  "control:IDD_KEYBOARDMOUSE:IDC_VIEWONLY:1": {
+    "source": "View only, no input",
+    "translation": "僅檢視，無輸入"
+  },
+  "control:IDD_KEYBOARDMOUSE:IDC_NOHOTKEYS:1": {
+    "source": "Disable hockeys",
+    "translation": "禁用熱鍵"
+  },
+  "control:IDD_KEYBOARDMOUSE:IDC_EMULATECHECK:1": {
+    "source": "Emulate 3 Buttons (with 2-button click)",
+    "translation": "模擬3鍵（2鍵點選）"
+  },
+  "control:IDD_KEYBOARDMOUSE:ID_SESSION_SWAPMOUSE:1": {
+    "source": "Swap mouse buttons 2 and 3",
+    "translation": "交換滑鼠按鈕2和3"
+  },
+  "control:IDD_KEYBOARDMOUSE:IDC_JAPKEYBOARD:1": {
+    "source": "Japanese keyboard",
+    "translation": "日語鍵盤"
+  },
+  "control:IDD_KEYBOARDMOUSE:IDC_STATIC:1": {
+    "source": "Mouse event throttle (ms)",
+    "translation": "滑鼠事件限制(毫秒)"
+  },
+  "control:IDD_KEYBOARDMOUSE:IDC_GII:1": {
+    "source": "Gii",
+    "translation": "延伸輸入（GII）"
+  },
+  "control:IDD_QUICKOPTIONS:IDC_DYNAMIC:1": {
+    "source": "AUTO    (Auto-select best settings)",
+    "translation": "AUTO (自動選擇最佳)"
+  },
+  "control:IDD_QUICKOPTIONS:IDC_ULTRA_LAN_RB:1": {
+    "source": "VIDEO   (> 2Mbit/s)",
+    "translation": "影像模式（> 2Mbit/s）"
+  },
+  "control:IDD_QUICKOPTIONS:IDC_LAN_RB:1": {
+    "source": "LAN     (> 1Mbit/s) - Max colors",
+    "translation": "LAN (> 1Mbit/s) - 最大色彩"
+  },
+  "control:IDD_QUICKOPTIONS:IDC_MEDIUM_RB:1": {
+    "source": "MEDIUM  (128 - 256Kbit/s) - 256 colors",
+    "translation": "MEDIUM (128-256Kbit/s) - 256色"
+  },
+  "control:IDD_QUICKOPTIONS:IDC_MODEM_RB:1": {
+    "source": "MODEM   (19 - 128Kbit/s) - 64 colors",
+    "translation": "MODEM (19-128Kbit/s) - 64色"
+  },
+  "control:IDD_QUICKOPTIONS:IDC_SLOW_RB:1": {
+    "source": "SLOW    (< 19kKbit/s) - 8 colors",
+    "translation": "SLOW (< 19Kbit/s) - 8色"
+  },
+  "control:IDD_QUICKOPTIONS:IDC_MANUAL:1": {
+    "source": "MANUAL  (Use options button)",
+    "translation": "MANUAL (使用選項按鈕)"
+  },
+  "control:IDD_LISTEN:IDC_STARTLISTEN:1": {
+    "source": "Start Listening",
+    "translation": "開始監聽"
+  },
+  "control:IDD_LISTEN:IDC_STATIC:1": {
+    "source": "Listen mode",
+    "translation": "監聽模式"
+  },
+  "control:IDD_LISTEN:IDC_STATIC:2": {
+    "source": "Port",
+    "translation": "連接埠"
+  },
+  "control:IDD_CONFIG:IDC_CHECKCONFIG:1": {
+    "source": "Use only options.vnc",
+    "translation": "僅使用 options.vnc"
+  },
+  "control:IDD_CONFIG:IDC_STATIC:1": {
+    "source": "Default config file",
+    "translation": "預設配置檔案"
+  },
+  "control:IDD_CONFIG:IDC_STATIC:2": {
+    "source": "Custom config file",
+    "translation": "自定義配置檔案"
+  },
+  "string:IDR_TRAY": {
+    "source": "UltraVNC Viewer listening",
+    "translation": "UltraVNC 檢視器正在監聽"
+  },
+  "string:ID_BUTTON_DINPUT": {
+    "source": "Disable buttons",
+    "translation": "禁用按鈕"
+  },
+  "string:ID_BUTTON_DBUTTON": {
+    "source": "Disable server mouse and keyboard",
+    "translation": "禁用伺服器滑鼠/鍵盤"
+  },
+  "string:ID_BUTTON_SW": {
+    "source": "Select SW",
+    "translation": "選擇 SW"
+  },
+  "string:ID_BUTTON_DESKTOP": {
+    "source": "Select Desktop",
+    "translation": "選擇桌面"
+  },
+  "string:IDS_WARNING": {
+    "source": "WARNING: By default, this session does not use any encryption whatsoever. Please do not use it to send sensitive data unless you are sure your connection is secure (by using an encryption plugin, for instance).\\n\\n",
+    "translation": "警告: 在預設中, 此階段還未能使用任何加密處理. 請不要傳送一些重要資料除非能確定連線是有足夠的保安性.\\n\\n"
+  },
+  "string:IDS_A1": {
+    "source": "Stop viewer systray",
+    "translation": "停止檢視器系統托盤"
+  },
+  "string:IDS_A2": {
+    "source": "UltraVNC info",
+    "translation": "UltraVNC 資訊"
+  },
+  "string:IDS_A3": {
+    "source": "Error creating listening daemon:\\n\\r",
+    "translation": "錯誤建立狀態守候法則:\\n\\r"
+  },
+  "string:IDS_A4": {
+    "source": "Perhaps another UltraVNC Viewer is already running?",
+    "translation": "或許其他 VNC 檢視器 早已執行嗎?"
+  },
+  "string:IDS_A5": {
+    "source": "VNC Viewer error",
+    "translation": "VNC 檢視器錯誤"
+  },
+  "string:IDS_B1": {
+    "source": "Error initializing sockets library",
+    "translation": "介面資料庫初始化錯誤 "
+  },
+  "string:IDS_B2": {
+    "source": "Client list overflow!",
+    "translation": "客戶端列表過多!"
+  },
+  "string:IDS_B3": {
+    "source": "VNC error",
+    "translation": "VNC 錯誤 "
+  },
+  "string:ID_CLOSEDAEMON": {
+    "source": "Stop listening for incoming connections",
+    "translation": "停止監聽連線"
+  },
+  "string:ID_SHOWWINDOW": {
+    "source": "Display a connection window",
+    "translation": "顯示連線視窗"
+  },
+  "string:ID_NEWCONN": {
+    "source": "Make a manual connection",
+    "translation": "手動連線"
+  },
+  "string:ID_BUTTON_CAD": {
+    "source": "Send CTRL+ALT+DEL to host",
+    "translation": "傳送 CTRL+ALT+DEL"
+  },
+  "string:ID_BUTTON_FTRANS": {
+    "source": "FileTansfer",
+    "translation": "檔案傳輸"
+  },
+  "string:IDS_H101": {
+    "source": "Folder Transfer Warning",
+    "translation": "資料夾傳送警告"
+  },
+  "string:IDS_H102": {
+    "source": "a file or folder of that name already exists.",
+    "translation": "檔案或資料夾名稱早已存在."
+  },
+  "string:IDS_L94": {
+    "source": "Server closed connection",
+    "translation": "伺服器已關閉連線"
+  },
+  "string:IDS_STRING50275": {
+    "source": "The server does not support encryption, despite the viewer's request for it.",
+    "translation": "登入者要求檢視加密但伺服器不支援."
+  },
+  "string:IDS_STRING50276": {
+    "source": "Do you want to continue?",
+    "translation": "你是否想繼續?"
+  },
+  "string:IDS_STRING50277": {
+    "source": "Accept insecure connection",
+    "translation": "接受不安全連線"
+  },
+  "string:IDS_STRING50278": {
+    "source": "Refuse insecure connection",
+    "translation": "拒絕不安全連線"
+  },
+  "string:IDS_STRING50279": {
+    "source": "Don't ask anymore, always allow insecure connection.",
+    "translation": "不用再詢問，始終容許不安全連線."
+  },
+  "string:IDS_STRING50280": {
+    "source": "Accept incoming Connection",
+    "translation": "接受登入者連線"
+  },
+  "string:IDS_STRING50281": {
+    "source": "Refuse incoming connection",
+    "translation": "拒絕登入者連線"
+  },
+  "string:IDS_STRING50282": {
+    "source": "Incoming connection",
+    "translation": "登入者連線"
+  },
+  "string:IDS_STRING50283": {
+    "source": "The server has been configured without authentication. Can it be trusted?",
+    "translation": "伺服器未有進行身份驗證設定. 可被信任嗎?"
+  },
+  "string:IDS_STRING50284": {
+    "source": "Do you  trust it and connect without authentication",
+    "translation": "你是否信任未被身份驗證的情況下連線"
+  },
+  "string:IDS_STRING50285": {
+    "source": "Don't make a connection",
+    "translation": "不要建立連線"
+  },
+  "string:IDS_STRING50286": {
+    "source": "Security",
+    "translation": "安全性"
+  },
+  "string:IDS_STRING50287": {
+    "source": "Yes i want to save the password ",
+    "translation": "需要儲存密碼"
+  },
+  "string:IDS_STRING50288": {
+    "source": "No, save without password",
+    "translation": "不儲存密碼"
+  },
+  "string:IDS_STRING50289": {
+    "source": "The server appears to be attempting to overload a memory buffer, indicating a potential exploit.",
+    "translation": "伺服器使用過多記憶體緩衝, 這顯示可能存在安全漏洞."
+  },
+  "string:IDS_STRING50290": {
+    "source": "Error",
+    "translation": "錯誤"
+  },
+  "string:IDS_STRING50293": {
+    "source": "Try to continue",
+    "translation": "嘗試繼續"
+  },
+  "string:IDS_STRING50294": {
+    "source": "Exit",
+    "translation": "離開"
+  },
+  "string:IDS_STRING50295": {
+    "source": "File transfer interrupted: Connection with server lost",
+    "translation": "檔案傳送中斷: 與伺服器中斷連線"
+  },
+  "string:IDS_STRING50296": {
+    "source": "Warning",
+    "translation": "警告"
+  },
+  "string:IDS_STRING50297": {
+    "source": "The server is sending a screen size that exceeds the limits",
+    "translation": "伺服器傳送的螢幕尺寸超出限制"
+  },
+  "string:IDS_TLS1": {
+    "source": "Connection closed",
+    "translation": "連線已關閉"
+  },
+  "string:IDS_TLS2": {
+    "source": "AcquireCredentialsHandle failed",
+    "translation": "AcquireCredentialsHandle 失效"
+  },
+  "string:IDS_TLS3": {
+    "source": "QueryContextAttributes failed",
+    "translation": "QueryContextAttributes 失效"
+  },
+  "string:IDS_TLS4": {
+    "source": "Not enough I/O buffers",
+    "translation": "I/O 緩衝區不足"
+  },
+  "string:IDS_TLS5": {
+    "source": "Handshake aborted",
+    "translation": "握手已中止"
+  },
+  "string:IDS_TLS6": {
+    "source": "Handshake cannot be completed",
+    "translation": "握手無法完成"
+  },
+  "string:IDC_OPTIONBUTTON": {
+    "source": "Set the options to be used for new connections",
+    "translation": "設定新連線使用的選項"
+  },
+  "string:IDS_C1": {
+    "source": "Failed to open clipboard\\n",
+    "translation": "未能開啟剪貼簿\\n"
+  },
+  "string:IDS_C2": {
+    "source": "Failed to empty clipboard\\n",
+    "translation": "未能開啟空的剪貼簿\\n"
+  },
+  "string:IDS_C3": {
+    "source": "Failed to close clipboard\\n",
+    "translation": "未能關閉剪貼簿\\n"
+  },
+  "string:IDS_D1": {
+    "source": "Argument error",
+    "translation": "論據錯誤 "
+  },
+  "string:IDS_D2": {
+    "source": "Invalid scale factor - resetting to normal scale",
+    "translation": "比例系數無效 - 重置於一般比例"
+  },
+  "string:IDS_D3": {
+    "source": "Invalid listen port specified",
+    "translation": "指定的守候模式埠位無效"
+  },
+  "string:IDS_D4": {
+    "source": "No scaling factor specified",
+    "translation": "未有指定的比例系數"
+  },
+  "string:IDS_D5": {
+    "source": "Invalid scaling specified",
+    "translation": "指定的比例無效"
+  },
+  "string:IDS_D6": {
+    "source": "No timeout specified",
+    "translation": "未有指定的時限"
+  },
+  "string:IDS_D7": {
+    "source": "Invalid timeout specified",
+    "translation": "指定的時限無效"
+  },
+  "string:IDS_D8": {
+    "source": "No fuzz specified",
+    "translation": "未有指定的範圍"
+  },
+  "string:IDS_D9": {
+    "source": "Invalid fuzz specified",
+    "translation": "指定的範圍無效"
+  },
+  "string:IDS_D10": {
+    "source": "No delay specified",
+    "translation": "未有指定的延遲"
+  },
+  "string:IDS_D11": {
+    "source": "Invalid delay specified",
+    "translation": "指定的延遲無效"
+  },
+  "string:IDS_D12": {
+    "source": "No loglevel specified",
+    "translation": "未有指定的水平記錄"
+  },
+  "string:IDS_D13": {
+    "source": "Invalid loglevel specified",
+    "translation": "指定的記錄水平無效"
+  },
+  "string:IDS_D14": {
+    "source": "No logfile specified",
+    "translation": "未有指定的記錄檔案"
+  },
+  "string:IDS_D15": {
+    "source": "Invalid logfile specified",
+    "translation": "指定的記錄檔案無效"
+  },
+  "string:IDS_D16": {
+    "source": "No config file specified",
+    "translation": "未有指定的設定檔案"
+  },
+  "string:IDS_D17": {
+    "source": "Can't open specified config file for reading.",
+    "translation": "未能開啟指定的設定檔案來讀取."
+  },
+  "string:IDS_D18": {
+    "source": "No encoding specified",
+    "translation": "未有指定的加密"
+  },
+  "string:IDS_D19": {
+    "source": "Invalid encoding specified",
+    "translation": "指定的加密無效"
+  },
+  "string:IDS_D20": {
+    "source": "No compression level specified",
+    "translation": "未有指定的壓縮水平"
+  },
+  "string:IDS_D21": {
+    "source": "Invalid compression level specified",
+    "translation": "指定的壓縮水平無效"
+  },
+  "string:IDS_D22": {
+    "source": "No image quality level specified",
+    "translation": "未有指定的影象品質水平"
+  },
+  "string:IDS_D23": {
+    "source": "Invalid image quality level specified",
+    "translation": "指定的影象品質水平無效"
+  },
+  "string:IDS_D24": {
+    "source": "No password specified",
+    "translation": "未有指定的密碼"
+  },
+  "string:IDS_D25": {
+    "source": "No server scale denominator specified",
+    "translation": "未有指定的伺服器比例定命"
+  },
+  "string:IDS_D26": {
+    "source": "No quick option number specified",
+    "translation": "未有指定的快速選項號碼 "
+  },
+  "string:IDS_D27": {
+    "source": "No DSM plugin specified ('PluginName.dsm')",
+    "translation": "未有指定的 DSM 外掛('PluginName.dsm')"
+  },
+  "string:IDS_D28": {
+    "source": "Invalid VNC Server specified.",
+    "translation": "指定的VNC 伺服器無效."
+  },
+  "string:IDS_E1": {
+    "source": "Unable to load the Rich Edit (RICHED32.DLL) control!",
+    "translation": "未有法載入 Rich Edit (RICHED32.DLL) 控制!"
+  },
+  "string:IDS_E2": {
+    "source": "Rich Edit Dll Loading",
+    "translation": "Rich Edit Dll 載入中"
+  },
+  "string:IDS_F1": {
+    "source": "The Plugin cannot be loaded.\\n\\rPlease check its integrity.",
+    "translation": "外掛未能載入.\\n\\r請完整檢查清楚."
+  },
+  "string:IDS_F3": {
+    "source": "Plugin Activation",
+    "translation": "外掛啟動作用."
+  },
+  "string:IDS_F4": {
+    "source": "NoPassword,viewer",
+    "translation": "無密碼,檢視器"
+  },
+  "string:IDS_F5": {
+    "source": "The Plugin cannot be loaded.\\n\\rPlease check its name integrity.",
+    "translation": "外掛無法載入.\\n\\r請完整檢查名稱."
+  },
+  "string:IDS_F6": {
+    "source": "Plugin Loading",
+    "translation": "外掛載入中"
+  },
+  "string:IDS_F7": {
+    "source": "The Plugin cannot be Initialized.\\n\\rPlease check its name integrity.",
+    "translation": "外掛未能初始化.\\n\\r請完整檢查名稱"
+  },
+  "string:IDS_F8": {
+    "source": "Invalid VNC Server specified.\\n\\rServer should be of the form host:display.",
+    "translation": "指定的 VNC 伺服器無效.\\n\\r伺服器應該以此型式為 主機:埠號."
+  },
+  "string:IDS_F10": {
+    "source": "Connection setup",
+    "translation": "連線設定 "
+  },
+  "string:IDS_F11": {
+    "source": "No Plugin detected...",
+    "translation": "未有外掛檢測到..."
+  },
+  "string:IDS_G1": {
+    "source": "Error creating Flasher socket",
+    "translation": "建立快寫插口錯誤 "
+  },
+  "string:IDS_G2": {
+    "source": "Error binding Flasher socket",
+    "translation": "鎖定快寫插口錯誤 "
+  },
+  "string:IDS_G3": {
+    "source": "Error when Flasher tries to listen",
+    "translation": "嘗試守候快寫時錯誤 "
+  },
+  "string:IDS_H1": {
+    "source": "> WARNING: File Transfer is Disabled on the Remote Machine",
+    "translation": " > 警告: 遠端電腦巳取消檔案傳送功能"
+  },
+  "string:IDS_H2": {
+    "source": "> WARNING: File Transfer is Disabled on the Remote Machine",
+    "translation": " > 警告: 遠端電腦巳取消檔案傳送功能"
+  },
+  "string:IDS_H3": {
+    "source": "File Transfer permission denied: Disabled or unknown user or version incompatibility",
+    "translation": "伺服器未能受權檔案傳送功能"
+  },
+  "string:IDS_H4": {
+    "source": "Connected...",
+    "translation": " 連線..."
+  },
+  "string:IDS_H5": {
+    "source": "Transfer interrupted by user",
+    "translation": "使用者中斷傳送"
+  },
+  "string:IDS_H6": {
+    "source": "Transfer completed",
+    "translation": "已傳送完成"
+  },
+  "string:IDS_H7": {
+    "source": "Transfer interrupted by user",
+    "translation": "使用者中斷傳送"
+  },
+  "string:IDS_H8": {
+    "source": "> Browsing The Local Directory. Please Wait...",
+    "translation": " > 瀏覽本機目錄. 請等待..."
+  },
+  "string:IDS_H9": {
+    "source": "> ERROR: No access to Local Drive.",
+    "translation": " > 錯誤: 媒體不存在於本機磁碟上."
+  },
+  "string:IDS_H10": {
+    "source": "> ERROR: No access to Remote Drive.",
+    "translation": " > 錯誤: 媒體不存在於遠端磁碟上."
+  },
+  "string:IDS_H11": {
+    "source": "> Browsing The Remote Directory. Please Wait...",
+    "translation": " > 瀏覽遙端目錄. 請等待..."
+  },
+  "string:IDS_H12": {
+    "source": "ERROR: File",
+    "translation": " 錯誤: 檔案"
+  },
+  "string:IDS_H13": {
+    "source": "is not accessible on Remote Machine",
+    "translation": " 未能進入遠端電腦"
+  },
+  "string:IDS_H14": {
+    "source": "ERROR: Insufficient free space on Local Drive for",
+    "translation": "錯誤: 未有足夠空間於遠端磁碟之"
+  },
+  "string:IDS_H15": {
+    "source": "Receiving File",
+    "translation": "接收檔案中"
+  },
+  "string:IDS_H16": {
+    "source": "cannot be created on Local Machine",
+    "translation": "未能建立在本機電腦"
+  },
+  "string:IDS_H17": {
+    "source": "File",
+    "translation": "檔案"
+  },
+  "string:IDS_M1": {
+    "source": "One File or Directory can be renamed at a time",
+    "translation": "個檔案或資料夾可同時更名"
+  },
+  "string:IDS_M2": {
+    "source": "File & Directory Rename Warning",
+    "translation": "個檔案及資料夾更名警告"
+  },
+  "string:IDS_M3": {
+    "source": "File & Directory Rename",
+    "translation": "個檔案及資料夾更名"
+  },
+  "string:IDS_M4": {
+    "source": "Please enter the new name:",
+    "translation": "請輸入新名稱:"
+  },
+  "string:IDS_M5": {
+    "source": "ERROR: Rename failed for ",
+    "translation": "錯誤: 更名失敗為 "
+  },
+  "string:IDS_M6": {
+    "source": "Renamed LOCAL",
+    "translation": "本機已更名"
+  },
+  "string:IDS_M7": {
+    "source": "to",
+    "translation": "為 "
+  },
+  "string:IDS_M8": {
+    "source": "Renamed REMOTE",
+    "translation": "遠端已更名"
+  },
+  "string:IDS_H94": {
+    "source": "Folder Deletion Warning",
+    "translation": "資料夾刪除警告"
+  },
+  "string:IDS_H95": {
+    "source": "Are you sure you want to delete the LOCAL folder",
+    "translation": "你確定要刪除本機資料夾"
+  },
+  "string:IDS_H96": {
+    "source": "Are you sure you want to delete the REMOTE folder",
+    "translation": "你確定要刪除遠端資料夾"
+  },
+  "string:IDS_H97": {
+    "source": "Unable to delete the local folder",
+    "translation": "未能刪除本機資料夾"
+  },
+  "string:IDS_H98": {
+    "source": "Unable to delete the remote folder",
+    "translation": "未能刪除遠端資料夾"
+  },
+  "string:IDS_H99": {
+    "source": "Unable to delete the folder",
+    "translation": "未能刪除資料夾"
+  },
+  "string:IDS_H100": {
+    "source": "Create New Folder",
+    "translation": "建立新資料夾"
+  },
+  "string:IDS_L93": {
+    "source": "View Only... \\tCtrl+Alt+F3",
+    "translation": "衹限檢視... \\tCtrl+Alt+F3"
+  },
+  "string:IDS_H18": {
+    "source": "successfully RECEIVED...",
+    "translation": "已成功地接受..."
+  },
+  "string:IDS_H19": {
+    "source": "ERROR: Transfer of File",
+    "translation": "錯誤: 傳送的檔案"
+  },
+  "string:IDS_H20": {
+    "source": "failed on Remote Machine. Canceled.",
+    "translation": "遠端電腦無效.已取消."
+  },
+  "string:IDS_H21": {
+    "source": "ERROR: Access problem with file",
+    "translation": "錯誤: 檔案存取有問題"
+  },
+  "string:IDS_H22": {
+    "source": "Sending File",
+    "translation": "傳送檔案中"
+  },
+  "string:IDS_H23": {
+    "source": "ERROR: Access problem with file",
+    "translation": "錯誤: 檔案存取有問題"
+  },
+  "string:IDS_H24": {
+    "source": "cannot be created on Remote Machine",
+    "translation": "遠端電腦未能建立 "
+  },
+  "string:IDS_H25": {
+    "source": "ERROR: -> This file",
+    "translation": "錯誤: -> 此檔案"
+  },
+  "string:IDS_H26": {
+    "source": "may be locked or the remote disk space insufficient",
+    "translation": "可能電腦已鎖定或者遠端電腦磁碟空間不足 "
+  },
+  "string:IDS_H27": {
+    "source": "successfully SENT...",
+    "translation": "已成功地傳送..."
+  },
+  "string:IDS_H28": {
+    "source": "failed on Local Machine. Canceled",
+    "translation": "本機電腦無效.已取消."
+  },
+  "string:IDS_H29": {
+    "source": "Unable to create the Folder",
+    "translation": "未能建立資料夾"
+  },
+  "string:IDS_H30": {
+    "source": "on the Remote Machine",
+    "translation": "在遠端電腦"
+  },
+  "string:IDS_H31": {
+    "source": "Folder",
+    "translation": "資料夾"
+  },
+  "string:IDS_H32": {
+    "source": "has been created on the Remote Machine",
+    "translation": "已建立在遠端電腦"
+  },
+  "string:IDS_H33": {
+    "source": "Unable to delete the File",
+    "translation": "未能刪除檔案"
+  },
+  "string:IDS_H34": {
+    "source": "has been deleted on the Remote Machine",
+    "translation": "已從遠端電腦中刪除"
+  },
+  "string:IDS_H35": {
+    "source": "File Transfer with",
+    "translation": "檔案傳送與"
+  },
+  "string:IDS_H36": {
+    "source": "Connected",
+    "translation": "已連線 "
+  },
+  "string:IDS_H37": {
+    "source": "Connecting. Please Wait...",
+    "translation": "連線中. 請等待..."
+  },
+  "string:IDS_H38": {
+    "source": "already exists on REMOTE machine.\\n\\n Do you want to overwrite it or resume the transfer?\\n",
+    "translation": "早已存在於遠端電腦中.\\n\\n 你確定要覆寫它嗎 ?\\n"
+  },
+  "string:IDS_H39": {
+    "source": "File Transfer Warning",
+    "translation": "檔案傳送警告"
+  },
+  "string:IDS_H40": {
+    "source": "File(s)/Folder(s) selected for transfer",
+    "translation": "個檔案/資料夾 已選擇傳送"
+  },
+  "string:IDS_H41": {
+    "source": "Starting Transfer. Sending",
+    "translation": "開始傳送. 傳送中"
+  },
+  "string:IDS_H42": {
+    "source": "File(s)/Folder(s) to Remote Machine",
+    "translation": "檔案/資料夾 到遠端電腦"
+  },
+  "string:IDS_H43": {
+    "source": "already exists on LOCAL machine.\\n\\n Do you want to overwrite it or resume the transfer?\\n",
+    "translation": "早已存在於本機電腦中.\\n\\n 你確定要覆寫它嗎 ?\\n"
+  },
+  "string:IDS_H44": {
+    "source": "Starting Transfer. Receiving",
+    "translation": "開始傳送. 接收中"
+  },
+  "string:IDS_H45": {
+    "source": "File(s)/Folder(s) from Remote Machine ",
+    "translation": "檔案/資料夾 從遠端電腦"
+  },
+  "string:IDS_H46": {
+    "source": "Please select a file to delete. \\nOnly one file can be deleted at a time.",
+    "translation": "請選擇一個檔案來刪除. \\n但每次衹可刪除一個檔案."
+  },
+  "string:IDS_H47": {
+    "source": "File Deletion Warning",
+    "translation": "檔案刪除警告"
+  },
+  "string:IDS_H48": {
+    "source": "Are you sure you want to Delete the LOCAL File",
+    "translation": "你確定要刪除本機檔案"
+  },
+  "string:IDS_H49": {
+    "source": "Unable to delete the Local File",
+    "translation": "未能刪除本機檔案"
+  },
+  "string:IDS_H50": {
+    "source": "has been Deleted",
+    "translation": "已刪除"
+  },
+  "string:IDS_H51": {
+    "source": "Are you sure you want to Delete the REMOTE File",
+    "translation": "你確定要刪除遠端檔案"
+  },
+  "string:IDS_H52": {
+    "source": "Please enter new Local Folder Name:",
+    "translation": "請輸入一個新的本機資料夾名稱:"
+  },
+  "string:IDS_H53": {
+    "source": "Unable to create the Local Folder",
+    "translation": "未能建立本機資料夾"
+  },
+  "string:IDS_H54": {
+    "source": "Local Folder",
+    "translation": "本機資料夾"
+  },
+  "string:IDS_H55": {
+    "source": "has been created",
+    "translation": "已建立 "
+  },
+  "string:IDS_H56": {
+    "source": "Please enter new Remote Folder Name:",
+    "translation": "請輸入一個新的遠端資料夾名稱:"
+  },
+  "string:IDS_H57": {
+    "source": "File Transfer",
+    "translation": "檔案傳輸"
+  },
+  "string:IDS_I1": {
+    "source": "Error creating Daemon socket",
+    "translation": "建立受保護的插口錯誤 "
+  },
+  "string:IDS_I2": {
+    "source": "Error binding Daemon socket",
+    "translation": "鎖定受保護的插口錯誤 "
+  },
+  "string:IDS_I3": {
+    "source": "Error when Daemon listens",
+    "translation": "嘗試受保護守候錯誤 "
+  },
+  "string:IDS_J1": {
+    "source": "To exit from full-screen mode, use Ctrl-Esc Esc and then\\r\\nright-click on the UltraVNC Viewer taskbar icon to see the menu.",
+    "translation": "要離開全螢幕模式, 可使用 Ctrl-Esc Esc 按鍵或在\\r\\nVNC 檢視器工作列圖示按右鍵選單亦可."
+  },
+  "string:IDS_J2": {
+    "source": "UltraVNC Viewer full-screen mode",
+    "translation": "UltraVNC 檢視器全螢幕模式"
+  },
+  "string:IDS_K2": {
+    "source": "Error saving file",
+    "translation": "錯誤儲存檔案"
+  },
+  "string:IDS_K1": {
+    "source": "Invalid filename",
+    "translation": "無效的檔案名稱"
+  },
+  "string:IDS_K3": {
+    "source": "Do you want to save the password in this file?\\n\\r Saving a password to a file is insecure.",
+    "translation": "你想將密碼儲存到此檔案嗎 ? \\n\\r將密碼儲存到檔案中是不安全的."
+  },
+  "string:IDS_N12": {
+    "source": "Insufficient memory to allocate zlib buffer.",
+    "translation": "記憶體不足，無法建立 Zlib 緩衝區。"
+  },
+  "string:IDS_N13": {
+    "source": "Invalid Discovery Code\\n",
+    "translation": "無效的探索式程式碼\\n"
+  },
+  "string:IDS_N14": {
+    "source": "Can't use IDEA authentication any more!",
+    "translation": "已不再支援 IDEA 身分驗證。"
+  },
+  "string:IDS_I4": {
+    "source": "Daemon error",
+    "translation": "守候程式錯誤"
+  },
+  "string:IDS_H58": {
+    "source": "File(s)/Folder(s)",
+    "translation": "個檔案/資料夾"
+  },
+  "string:IDS_H59": {
+    "source": "Decompressing Folder",
+    "translation": "解壓資料夾"
+  },
+  "string:IDS_H60": {
+    "source": "after reception. Please Wait...",
+    "translation": "接收中. 請等待..."
+  },
+  "string:IDS_H61": {
+    "source": "Remote Folder",
+    "translation": "遠端資料夾"
+  },
+  "string:IDS_H62": {
+    "source": "ERROR during decompression of received Remote Folder",
+    "translation": "當接收遠端資料夾解壓時發生錯誤 "
+  },
+  "string:IDS_H63": {
+    "source": "Aborted.",
+    "translation": "已放棄."
+  },
+  "string:IDS_H64": {
+    "source": "Compressing Local Folder",
+    "translation": "壓縮本機資料夾"
+  },
+  "string:IDS_H65": {
+    "source": "for transfer. Please Wait...",
+    "translation": "傳送中. 請等待..."
+  },
+  "string:IDS_H66": {
+    "source": "Local Folder",
+    "translation": "本機資料夾"
+  },
+  "string:IDS_H67": {
+    "source": "successfully compressed.",
+    "translation": "已成功地壓縮."
+  },
+  "string:IDS_H68": {
+    "source": "ERROR during compression of Local Folder ( some files are protected)",
+    "translation": "當壓縮本機資料夾時發生錯誤 (部分檔案受保護)"
+  },
+  "string:IDS_H69": {
+    "source": "Transfer Aborted.",
+    "translation": "已放棄傳送."
+  },
+  "string:IDS_H70": {
+    "source": "successfully SENT.",
+    "translation": "已成功地傳送."
+  },
+  "string:IDS_H71": {
+    "source": "The REMOTE Folder",
+    "translation": "遠端資料夾"
+  },
+  "string:IDS_H72": {
+    "source": "already exists.\\n\\n Are you sure you want to OVERWRITE it as well as ALL its Files and SubFolders?",
+    "translation": "早已存在.\\n\\n 你確定要覆寫所有檔案與及資料夾嗎 ?"
+  },
+  "string:IDS_H73": {
+    "source": "The LOCAL Folder",
+    "translation": "本機資料夾"
+  },
+  "string:IDS_K4": {
+    "source": "Security warning",
+    "translation": "安全性警告"
+  },
+  "string:IDS_K5": {
+    "source": "Error reading host name from file",
+    "translation": "錯誤從檔案讀取主機名稱"
+  },
+  "string:IDS_K6": {
+    "source": "Config file error",
+    "translation": "設定檔案錯誤 "
+  },
+  "string:IDS_K7": {
+    "source": "Error reading port number from file",
+    "translation": "錯誤從檔案讀取埠號"
+  },
+  "string:IDS_L1": {
+    "source": "unknown",
+    "translation": "未知 "
+  },
+  "string:IDS_L2": {
+    "source": "Send Ctrl+Alt+Del to host",
+    "translation": "送出 Ctrl+Alt+Del 到主機"
+  },
+  "string:IDS_L3": {
+    "source": "Toggle Full screen Mode (On/Off)",
+    "translation": "設換全螢幕顯示模式(開/關)"
+  },
+  "string:IDS_L4": {
+    "source": "Show Connection Options...",
+    "translation": "顯示連線選項..."
+  },
+  "string:IDS_L5": {
+    "source": "Refresh Screen",
+    "translation": "更新螢幕"
+  },
+  "string:IDS_L6": {
+    "source": "Send 'Start' (Ctrl+Esc) to host",
+    "translation": "送出 '開始' (Ctrl+Esc) 到主機"
+  },
+  "string:IDS_L7": {
+    "source": "Send Custom Key",
+    "translation": "送出自定熱鍵"
+  },
+  "string:IDS_L8": {
+    "source": "Show Status Window",
+    "translation": "顯示狀態視窗"
+  },
+  "string:IDS_L9": {
+    "source": "Close Connection",
+    "translation": "關閉連線 "
+  },
+  "string:IDS_L10": {
+    "source": "Hide Toolbar Buttons",
+    "translation": "隱藏工具列按鈕"
+  },
+  "string:IDS_L11": {
+    "source": "Toggle Remote Input and Remote Blank Monitor (On/Off)",
+    "translation": "設換遠端輸入和遠端的空白螢幕(開/關)"
+  },
+  "string:IDS_L12": {
+    "source": "Open File Transfer...",
+    "translation": "開啟檔案傳送..."
+  },
+  "string:IDS_L13": {
+    "source": "Screenshot",
+    "translation": "螢幕截圖"
+  },
+  "string:IDS_L14": {
+    "source": "Select Full Desktop / Switch monitor(driver only)",
+    "translation": "選擇全桌面"
+  },
+  "string:IDS_L15": {
+    "source": "Open Chat...",
+    "translation": "開啟聊天..."
+  },
+  "string:IDS_L16": {
+    "source": "File Transfer... \\tCtrl+Alt+F7",
+    "translation": "檔案傳送... \\tCtrl+Alt+F7"
+  },
+  "string:IDS_L17": {
+    "source": "Chat... \\tCtrl+Alt+F8",
+    "translation": "聊天... \\tCtrl+Alt+F8"
+  },
+  "string:IDS_L18": {
+    "source": "Show Toolbar \\tCtrl+Alt+F9",
+    "translation": "顯示工具列 \\tCtrl+Alt+F9"
+  },
+  "string:IDS_L19": {
+    "source": "Disable Remote Input/Monitor",
+    "translation": "取消遠端 輸入/顯示器"
+  },
+  "string:IDS_L20": {
+    "source": "Enable Remote Input/Monitor ",
+    "translation": "啟動遠端 輸入/顯示器 "
+  },
+  "string:IDS_L21": {
+    "source": "Connection &options... \\tCtrl+Alt+F6",
+    "translation": "連線選項(&O)... \\tCtrl+Alt+F6"
+  },
+  "string:IDS_L22": {
+    "source": "Connection &info..\\tCtrl+Alt+Shift+I",
+    "translation": "連線訊息(&I)..\\tCtrl+Alt+Shift+I"
+  },
+  "string:IDS_L23": {
+    "source": "Request screen &refresh..\\tCtrl+Alt+Shift+R",
+    "translation": "要求螢幕更新(&R)..\\tCtrl+Alt+Shift+R"
+  },
+  "string:IDS_L24": {
+    "source": "&Full screen \\tCtrl+Alt+F12",
+    "translation": "全螢幕(&F) \\tCtrl+Alt+F12"
+  },
+  "string:IDS_L25": {
+    "source": "&Auto Scale screen \\tCtrl+Alt+F10",
+    "translation": "自動螢幕比例(&A) \\tCtrl+Alt+F10"
+  },
+  "string:IDS_L26": {
+    "source": "&Half Size Screen \\tCtrl+Alt+F11",
+    "translation": "半螢幕顯示(&H) \\tCtrl+Alt+F11"
+  },
+  "string:IDS_L27": {
+    "source": "&Fuzzy screen",
+    "translation": "模糊顯示(&F)"
+  },
+  "string:IDS_L28": {
+    "source": "&Normal screen \\tCtrl+F11",
+    "translation": "一般顯示(&N) \\tCtrl+F11"
+  },
+  "string:IDS_L29": {
+    "source": "&Full colors",
+    "translation": "全綵(&F)"
+  },
+  "string:IDS_L30": {
+    "source": "&256 colors",
+    "translation": "256 顏色(&2)"
+  },
+  "string:IDS_L31": {
+    "source": "Send Ctrl+Alt+Del \\tCtrl+Alt+F4",
+    "translation": "送出 Ctrl+Alt+Del \\tCtrl+Alt+F4"
+  },
+  "string:IDS_L32": {
+    "source": "Send Ctrl+Esc (Start menu)",
+    "translation": "送出 Ctrl+Esc (開始選單)"
+  },
+  "string:IDS_L33": {
+    "source": "Ctrl Key Down",
+    "translation": "Ctrl 鍵 下"
+  },
+  "string:IDS_L34": {
+    "source": "Ctrl Key Up",
+    "translation": "Ctrl 鍵 上"
+  },
+  "string:IDS_L35": {
+    "source": "Alt Key Down",
+    "translation": "Alt 鍵 下"
+  },
+  "string:IDS_L36": {
+    "source": "Alt Key Up",
+    "translation": "Alt 鍵 上"
+  },
+  "string:IDS_L37": {
+    "source": "Ne&w connection...\\tCtrl+Alt+Shift+N",
+    "translation": "新增連線(&W)...\\tCtrl+Alt+Shift+N"
+  },
+  "string:IDS_L38": {
+    "source": "Save connection info &as... \\tCtrl+Alt+F5",
+    "translation": "儲存連線訊息於 (&A)... \\tCtrl+Alt+F5"
+  },
+  "string:IDS_L39": {
+    "source": "&About UltraVNC Viewer...",
+    "translation": "關於 UltraVNC 檢視器(&A)..."
+  },
+  "string:IDS_L40": {
+    "source": "Close listening &daemon",
+    "translation": "關閉守候模式(&D)"
+  },
+  "string:IDS_L41": {
+    "source": "DSMPlugin cannot be configured",
+    "translation": "DSM 外掛未能設定 "
+  },
+  "string:IDS_L42": {
+    "source": "User Can celled",
+    "translation": "使用者已取消 "
+  },
+  "string:IDS_L43": {
+    "source": "Connecting...",
+    "translation": "連線中 ..."
+  },
+  "string:IDS_L44": {
+    "source": "Error creating socket !",
+    "translation": "錯誤建立介面 !"
+  },
+  "string:IDS_L45": {
+    "source": "Lookup server address...",
+    "translation": "尋找伺服器位址..."
+  },
+  "string:IDS_L46": {
+    "source": "Failed to get server address !",
+    "translation": "未能找到伺服器位址 !"
+  },
+  "string:IDS_L47": {
+    "source": "Connecting to server...",
+    "translation": "連線到伺服器..."
+  },
+  "string:IDS_L48": {
+    "source": "Failed to connect to server !",
+    "translation": "未能連線到伺服器 !"
+  },
+  "string:IDS_L49": {
+    "source": "Connected",
+    "translation": "已連線 "
+  },
+  "string:IDS_L50": {
+    "source": "Error disabling Nagle's algorithm",
+    "translation": "取消 Nagle's 演算法錯誤 "
+  },
+  "string:IDS_L51": {
+    "source": "Sorry - this server uses an older authentication scheme\\n\\rwhich is no longer supported.",
+    "translation": "很抱歉- 這臺伺服器使用舊的認證方案\\n但早已不再支援."
+  },
+  "string:IDS_L52": {
+    "source": "Protocol Version error",
+    "translation": "通訊協議版本錯誤 "
+  },
+  "string:IDS_L53": {
+    "source": "Empty password",
+    "translation": "無密碼"
+  },
+  "string:IDS_L54": {
+    "source": "Authentication canceled",
+    "translation": "已取消認證"
+  },
+  "string:IDS_L55": {
+    "source": "Password accepted",
+    "translation": "已接受密碼 "
+  },
+  "string:IDS_L56": {
+    "source": "Wrong Password",
+    "translation": "密碼錯誤 "
+  },
+  "string:IDS_L57": {
+    "source": "VNC authentication failed!",
+    "translation": "VNC 認證無效 !"
+  },
+  "string:IDS_L58": {
+    "source": "VNC authentication failed - too many tries!",
+    "translation": "VNC 認證無效 - 已嘗試多次 !"
+  },
+  "string:IDS_L59": {
+    "source": "Unknown VNC authentication result!",
+    "translation": "未知的 VNC 認證結果 !"
+  },
+  "string:IDS_L60": {
+    "source": "Unknown authentication scheme!",
+    "translation": "未知的認證方案 !"
+  },
+  "string:IDS_L61": {
+    "source": "Error creating local image of screen.",
+    "translation": "錯誤建立本機螢幕影像."
+  },
+  "string:IDS_L62": {
+    "source": "Please wait - Initial screen loading...",
+    "translation": "請等待 - 初始化螢幕載入中..."
+  },
+  "string:IDS_L63": {
+    "source": "Unhanded SetColormap message type received!\\n",
+    "translation": "已收到未能處理的色彩設定訊息!\\n"
+  },
+  "string:IDS_L64": {
+    "source": "Unhanded message type received!\\n",
+    "translation": "已收到未能處理的訊息!\\n"
+  },
+  "string:IDS_L65": {
+    "source": "WriteExact: DSMPlugin-RestoreBuffer Alloc Error.",
+    "translation": "正確寫入: DSM外掛-容許回存緩衝錯誤."
+  },
+  "string:IDS_L66": {
+    "source": "WriteExact: DSMPlugin-RestoreBuffer Error.",
+    "translation": "正確寫入: DSM外掛-回存緩衝錯誤."
+  },
+  "string:IDS_L67": {
+    "source": "Connection closed (1)",
+    "translation": "已關閉連線 "
+  },
+  "string:IDS_L68": {
+    "source": "WriteExact: DSMPlugin-TransformBuffer Error.",
+    "translation": "正確寫入: DSM外掛-轉換緩衝錯誤."
+  },
+  "string:IDS_L69": {
+    "source": "Server closed connection \\n\\r -Your connection has been rejected \\n\\r -Network disconnect \\n\\r -Firewall ",
+    "translation": "伺服器已關閉連線\\n\\r -您的連線已被拒絕\\n\\r -網路已中斷\\n\\r -防火牆"
+  },
+  "string:IDS_L70": {
+    "source": "Insufficient memory to allocate network buffer.",
+    "translation": "記憶體分配網路緩衝不足."
+  },
+  "string:IDS_L71": {
+    "source": "Insufficient memory to allocate zlib buffer.",
+    "translation": "記憶體不足，無法建立 Zlib 緩衝區。"
+  },
+  "string:IDS_L72": {
+    "source": "UltraVNC Viewer Status for",
+    "translation": "UltraVNC 檢視器狀態為 "
+  },
+  "string:IDS_L73": {
+    "source": "UltraVNC Viewer Status",
+    "translation": "UltraVNC 檢視器狀態"
+  },
+  "string:IDS_L74": {
+    "source": "No Connection",
+    "translation": "沒有連線 "
+  },
+  "string:IDS_L75": {
+    "source": "Are you certain you wish to exit?",
+    "translation": "你確定要離開嗎 ?"
+  },
+  "string:IDS_L76": {
+    "source": "This action will close the UltraVNC Viewer",
+    "translation": "關閉 UltraVNC 檢視器"
+  },
+  "string:IDS_L77": {
+    "source": "The connected VNC Server doesn't support UltraVNC File Transfer!",
+    "translation": "連線的 VNC 伺服器不支援 UltraVNC 檔案傳送 !"
+  },
+  "string:IDS_L78": {
+    "source": "UltraVNC Viewer - Unavailable Functionality",
+    "translation": "UltraVNC 檢視器 - 無法執行此功能"
+  },
+  "string:IDS_L79": {
+    "source": "The File Transfer Window is already open!",
+    "translation": "檔案傳送視窗早已開啟 !"
+  },
+  "string:IDS_L80": {
+    "source": "File Transfer Warning",
+    "translation": "檔案傳送警告"
+  },
+  "string:IDS_L81": {
+    "source": "The connected VNC Server doesn't support UltraVNC Text Chat!",
+    "translation": "連線的 VNC 伺服器不支援 UltraVNC 文字聊天 !"
+  },
+  "string:IDS_L82": {
+    "source": "UltraVNC Viewer - Unavailable Functionality",
+    "translation": "UltraVNC 檢視器 - 無法執行此功能"
+  },
+  "string:IDS_L83": {
+    "source": "The Text Chat Window is already open!",
+    "translation": "文字聊天視窗早已開啟 !"
+  },
+  "string:IDS_L84": {
+    "source": "Text Chat Warning",
+    "translation": "文字聊天警告"
+  },
+  "string:IDS_L85": {
+    "source": "Please close the File Transfer Window first",
+    "translation": "請先關閉檔案傳送視窗"
+  },
+  "string:IDS_L86": {
+    "source": "Please close the Text Chat Window first",
+    "translation": "請先關閉文字聊天視窗"
+  },
+  "string:IDS_L87": {
+    "source": "Please close the Connection Options... Window first",
+    "translation": "請先關閉連線選項視窗"
+  },
+  "string:IDS_L88": {
+    "source": "UltraVNC Viewer - Warning",
+    "translation": "UltraVNC 檢視器－警告"
+  },
+  "string:IDS_L89": {
+    "source": "Negotiate Protocol Version...",
+    "translation": "判斷協議版本..."
+  },
+  "string:IDS_L90": {
+    "source": "Password requested",
+    "translation": "已查詢密碼"
+  },
+  "string:IDS_L91": {
+    "source": "Connection failed",
+    "translation": "連線失敗"
+  },
+  "string:IDS_L92": {
+    "source": "No authentication needed",
+    "translation": "無需認證要求"
+  },
+  "string:IDS_TLS7": {
+    "source": "EncryptMessage failed",
+    "translation": "加密訊息失效"
+  },
+  "string:IDS_TLS8": {
+    "source": "DecryptMessage failed",
+    "translation": "解密訊息失失效"
+  },
+  "string:IDS_TLS9": {
+    "source": "Unexpected DecryptMessage result",
+    "translation": "異常的解密訊息結果"
+  },
+  "string:IDS_TLS10": {
+    "source": "ApplyControlToken failed",
+    "translation": "ApplyControlToken 失效"
+  },
+  "string:IDS_TLS11": {
+    "source": "CertGetCertificateChain failed",
+    "translation": "CertGetCertificateChain 失效"
+  },
+  "string:IDS_N1": {
+    "source": "No Items in ListView",
+    "translation": "沒有專案在檢視清單中"
+  },
+  "string:IDS_N2": {
+    "source": "No VNC Server selected",
+    "translation": "尚未選取 VNC 伺服器。"
+  },
+  "string:IDS_N3": {
+    "source": "TCVNC Multitouch Device",
+    "translation": "TCVNC 多點觸控裝置"
+  },
+  "string:IDS_N4": {
+    "source": "Function only supported in 1:1 mode",
+    "translation": "此功能僅支援原始比例模式。"
+  },
+  "string:IDS_N5": {
+    "source": "UltraVNC Viewer - Snapshot",
+    "translation": "UltraVNC 檢視器－擷取畫面"
+  },
+  "string:IDS_N6": {
+    "source": "UltraVNC Viewer - Connection Informations",
+    "translation": "UltraVNC 檢視器－連線資訊"
+  },
+  "string:IDS_N7": {
+    "source": "UltraVNC Viewer - Connection dropped, trying to reconnect (",
+    "translation": "UltraVNC 檢視器 - 連線已斷開, 正在嘗試重新連線"
+  },
+  "string:IDS_N8": {
+    "source": "UltraVNC Viewer - Chat with <%s>",
+    "translation": "UltraVNC 檢視器－與 <%s> 聊天"
+  },
+  "string:IDS_N9": {
+    "source": "UltraVNC Viewer -",
+    "translation": "UltraVNC 檢視器－"
+  },
+  "string:IDS_N10": {
+    "source": "All displays",
+    "translation": "所有顯示器"
+  },
+  "string:IDS_N11": {
+    "source": "Default Monitor",
+    "translation": "預設螢幕"
+  },
+  "string:IDS_TAB_ENCODERS": {
+    "source": "Encoders",
+    "translation": "編碼"
+  },
+  "string:IDS_TAB_INPUT": {
+    "source": "Input",
+    "translation": "輸入"
+  },
+  "string:IDS_TAB_DISPLAY": {
+    "source": "Display",
+    "translation": "顯示"
+  },
+  "string:IDS_TAB_MISC": {
+    "source": "Misc",
+    "translation": "雜項"
+  },
+  "string:IDS_TAB_SECURITY": {
+    "source": "Security",
+    "translation": "安全性"
+  },
+  "string:IDS_TAB_QUICKENC": {
+    "source": "Quick encoder",
+    "translation": "快速編碼"
+  },
+  "string:IDS_TAB_LISTEN": {
+    "source": "Listen",
+    "translation": "守候"
+  },
+  "string:IDS_TAB_CONF": {
+    "source": "Config",
+    "translation": "設定"
+  },
+  "string:IDS_L95": {
+    "source": "Show Options",
+    "translation": "顯示選項"
+  },
+  "string:IDS_L96": {
+    "source": "Hide Options",
+    "translation": "隱藏選項"
+  },
+  "string:IDS_L97": {
+    "source": "Computer:",
+    "translation": "計算機:"
+  },
+  "string:IDS_L98": {
+    "source": "ID:",
+    "translation": "ID:"
+  },
+  "string:IDS_L99": {
+    "source": "Port:",
+    "translation": "連接埠："
+  }
+}

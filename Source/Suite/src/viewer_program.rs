@@ -1,0 +1,79 @@
+mod account_details_ui;
+mod ad_access;
+mod ad_protocol;
+mod app;
+mod audio;
+mod book;
+mod connection_success;
+mod entry_ui;
+mod group_ui;
+mod gallery_cache;
+mod l10n;
+mod logging;
+mod manager_style;
+mod native_ui;
+mod profile_clipboard;
+mod profile_transfer;
+mod transfer_ui;
+mod quick_connect;
+mod rfb;
+mod security;
+mod session;
+mod single_instance;
+mod sso;
+mod thumbnails;
+mod tickets;
+mod viewer_ui;
+mod viewer_log;
+mod viewer_preferences;
+mod wire;
+fn main() {
+    let args = std::env::args().skip(1).collect::<Vec<_>>();
+    let result = (|| -> Result<(), String> {
+        let spec = app::AppSpec::load(&args)?;
+        if app::is_ad_viewer()
+            && args.iter().any(|arg| {
+                [
+                    "--direct-ip",
+                    "--session",
+                    "--audio-probe",
+                    "--native-probe",
+                ]
+                .contains(&arg.as_str())
+            })
+        {
+            if !args.iter().any(|arg| arg == "--ad-session") {
+                return Err("請透過 VncADViewer 管理器開啟連線".into());
+            }
+            ad_access::initialize_session(&spec)?;
+        }
+        if let Some(i) = args.iter().position(|arg| arg == "--direct-ip") {
+            let host = args.get(i + 1).ok_or("請輸入 VNC Server IP。")?;
+            let port = if let Some(i) = args.iter().position(|arg| arg == "--direct-port") {
+                args.get(i + 1)
+                    .ok_or("VNC 連接埠無效。")?
+                    .parse::<u16>()
+                    .map_err(|_| "VNC 連接埠無效。")?
+            } else {
+                5900
+            };
+            return session::run_direct(spec, host, port);
+        }
+        for flag in ["--session", "--audio-probe", "--native-probe"] {
+            if let Some(i) = args.iter().position(|a| a == flag) {
+                let id = args.get(i + 1).ok_or("Missing connection ID")?;
+                return session::run(spec, id, flag == "--audio-probe");
+            }
+        }
+        viewer_ui::run(spec)
+    })();
+    if let Err(error) = result {
+        if let Ok(spec) = app::AppSpec::load(&args) {
+            spec.log(&error);
+        }
+        if !args.iter().any(|a| a == "--audio-probe") {
+            native_ui::message("VNC Viewer", &error);
+        }
+        std::process::exit(1);
+    }
+}

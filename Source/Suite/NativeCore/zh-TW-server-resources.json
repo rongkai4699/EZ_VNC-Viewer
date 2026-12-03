@@ -1,0 +1,1442 @@
+{
+  "caption:IDD_TEXTCHAT_DLG": {
+    "source": "UltraVNC Server - Chat",
+    "translation": "UltraVNC 伺服器 - 聊天"
+  },
+  "control:IDD_TEXTCHAT_DLG:IDC_SEND_B:1": {
+    "source": "SEND",
+    "translation": "傳送"
+  },
+  "control:IDD_TEXTCHAT_DLG:IDC_HIDE_B:1": {
+    "source": "MINIMIZE",
+    "translation": "最小化"
+  },
+  "control:IDD_TEXTCHAT_DLG:IDCANCEL:1": {
+    "source": "CLOSE",
+    "translation": "關閉"
+  },
+  "control:IDD_TEXTCHAT_DLG:IDC_CHATAREA_EDIT:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_TEXTCHAT_DLG:IDOK:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_TEXTCHAT_DLG:IDC_STATIC_SPLIT:1": {
+    "source": "",
+    "translation": ""
+  },
+  "caption:IDD_LIST_DLG": {
+    "source": "UltraVNC Server - List of VNC Clients",
+    "translation": "UltraVNC 伺服器 - 登入者列表"
+  },
+  "control:IDD_LIST_DLG:IDOK:1": {
+    "source": "CLOSE",
+    "translation": "關閉"
+  },
+  "control:IDD_LIST_DLG:IDCANCEL:1": {
+    "source": "CANCEL",
+    "translation": "取消"
+  },
+  "control:IDD_LIST_DLG:IDC_STATIC:1": {
+    "source": "Currently Connected Clients",
+    "translation": "已連線的客戶端"
+  },
+  "control:IDD_LIST_DLG:IDC_KILL_B:1": {
+    "source": "KILL CLIENT",
+    "translation": "斷開客戶端"
+  },
+  "control:IDD_LIST_DLG:IDC_TEXTCHAT_B:1": {
+    "source": "CHAT CLIENT",
+    "translation": "聊天"
+  },
+  "control:IDD_LIST_DLG:IDC_STATIC:2": {
+    "source": "Pending Clients",
+    "translation": "等待中的客戶端"
+  },
+  "caption:IDD_ABOUT": {
+    "source": "UltraVNC Server - About",
+    "translation": "關於 UltraVNC 伺服器"
+  },
+  "control:IDD_ABOUT:IDOK:1": {
+    "source": "OK",
+    "translation": "確定"
+  },
+  "control:IDD_ABOUT:IDC_VERSION:1": {
+    "source": "UltraVNC Server 1.4.4.0-dev",
+    "translation": "UltraVNC 伺服器 1.4.4.0-dev"
+  },
+  "control:IDD_ABOUT:IDC_NAME:1": {
+    "source": "Copyright © 2002-2024 UltraVNC Team Members",
+    "translation": "版權所有 © 2002-2024 UltraVNC 團隊成員"
+  },
+  "control:IDD_ABOUT:IDC_WWW2:1": {
+    "source": "Website:",
+    "translation": "網站："
+  },
+  "control:IDD_ABOUT:IDC_BUILDTEXT:1": {
+    "source": "Built",
+    "translation": "編譯時間"
+  },
+  "control:IDD_ABOUT:IDC_BUILDTIME:1": {
+    "source": "BuildTime",
+    "translation": "建置時間"
+  },
+  "control:IDD_ABOUT:IDC_WWW:1": {
+    "source": "https://uvnc.com/",
+    "translation": "https://uvnc.com/"
+  },
+  "control:IDD_ABOUT:IDC_CONFIG_FILE:1": {
+    "source": "Config file: ",
+    "translation": "配置檔案: "
+  },
+  "caption:IDD_OUTGOING_CONN": {
+    "source": "UltraVNC Server - Initiate Connection",
+    "translation": "UltraVNC 伺服器 - 反向連線初始化"
+  },
+  "control:IDD_OUTGOING_CONN:IDC_CAPTION_STATIC:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_OUTGOING_CONN:IDC_HOSTNAME_STATIC:1": {
+    "source": "Host Name[:port]",
+    "translation": "主機名[:埠]"
+  },
+  "control:IDD_OUTGOING_CONN:IDC_CONNECTION_NUMBER_STATIC:1": {
+    "source": "ID: (ID:1234546789)",
+    "translation": "ID: (ID:1234546789)"
+  },
+  "control:IDD_OUTGOING_CONN:IDOK:1": {
+    "source": "OK",
+    "translation": "確定"
+  },
+  "control:IDD_OUTGOING_CONN:IDCANCEL:1": {
+    "source": "CANCEL",
+    "translation": "取消"
+  },
+  "caption:IDD_ACCEPT_CONN": {
+    "source": "UltraVNC Server - Accept connection",
+    "translation": "UltraVNC 伺服器 - 接受連線"
+  },
+  "control:IDD_ACCEPT_CONN:IDACCEPT:1": {
+    "source": "&ACCEPT",
+    "translation": "接受(&A)"
+  },
+  "control:IDD_ACCEPT_CONN:IDREJECT:1": {
+    "source": "&REJECT",
+    "translation": "拒絕(&R)"
+  },
+  "control:IDD_ACCEPT_CONN:IDC_STATIC_TEXT1:1": {
+    "source": "UltraVNC Server has received an incoming connection from",
+    "translation": "UltraVNC Server 收到來自以下地址的連線請求"
+  },
+  "control:IDD_ACCEPT_CONN:IDC_ACCEPT_IP:1": {
+    "source": "<unknown host>",
+    "translation": "<未知主機>"
+  },
+  "control:IDD_ACCEPT_CONN:IDC_STATIC_TEXT:1": {
+    "source": "Do you wish to Accept or Reject the connection?",
+    "translation": "是否接受或拒絕此連線？"
+  },
+  "control:IDD_ACCEPT_CONN:IDC_ACCEPT_TIMEOUT:1": {
+    "source": "AutoReject:",
+    "translation": "自動拒絕："
+  },
+  "caption:IDD_DIALOGCLOUD": {
+    "source": "UltraVNC Server - Cloud connect",
+    "translation": "UltraVNC 伺服器 - 雲連線"
+  },
+  "control:IDD_DIALOGCLOUD:IDOK:1": {
+    "source": "SAVE",
+    "translation": "儲存"
+  },
+  "control:IDD_DIALOGCLOUD:IDC_CHECKCLOUD:1": {
+    "source": "Auto start",
+    "translation": "自動啟動"
+  },
+  "control:IDD_DIALOGCLOUD:IDC_STATIC:1": {
+    "source": "Cloud connect code",
+    "translation": "雲連線程式碼"
+  },
+  "control:IDD_DIALOGCLOUD:IDC_CLOUDCODE:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_DIALOGCLOUD:IDC_STARTCLOUD:1": {
+    "source": "START",
+    "translation": "啟動"
+  },
+  "control:IDD_DIALOGCLOUD:IDC_STATIC:2": {
+    "source": "Cloud connect server",
+    "translation": "雲伺服器"
+  },
+  "control:IDD_DIALOGCLOUD:IDC_STATIC:3": {
+    "source": "External ip address",
+    "translation": "外部IP地址"
+  },
+  "control:IDD_DIALOGCLOUD:IDC_EXTERNALIPADDRESS:1": {
+    "source": "",
+    "translation": ""
+  },
+  "caption:IDC_TITLEWINDOW": {
+    "source": "UltraVNC SC",
+    "translation": "UltraVNC SC"
+  },
+  "control:IDC_TITLEWINDOW:IDC_LIST:1": {
+    "source": "List1",
+    "translation": "連線清單"
+  },
+  "control:IDC_TITLEWINDOW:IDC_TEXTTOP:1": {
+    "source": "TEXTTOP",
+    "translation": "連線說明"
+  },
+  "control:IDC_TITLEWINDOW:IDC_TEXTMIDDLE:1": {
+    "source": "TEXTMIDDLE",
+    "translation": "連線資訊"
+  },
+  "control:IDC_TITLEWINDOW:IDC_TEXTBOTTOM:1": {
+    "source": "TEXTBOTTOM",
+    "translation": "狀態資訊"
+  },
+  "control:IDC_TITLEWINDOW:IDC_HELPWEB:1": {
+    "source": "Info",
+    "translation": "資訊"
+  },
+  "control:IDC_TITLEWINDOW:IDC_TEXTRIGHTBOTTOM:1": {
+    "source": "Team UltraVNC 2022",
+    "translation": "UltraVNC 團隊 2022"
+  },
+  "control:IDC_TITLEWINDOW:IDC_CLOSE:1": {
+    "source": "Close",
+    "translation": "關閉"
+  },
+  "control:IDC_TITLEWINDOW:IDC_CONNECT:1": {
+    "source": "Connect",
+    "translation": "連線"
+  },
+  "control:IDC_TITLEWINDOW:IDC_SCEXPAND:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDC_TITLEWINDOW:IDC_STATICIDCODE:1": {
+    "source": "Enter your connection  code",
+    "translation": "輸入您的連線程式碼"
+  },
+  "caption:IDD_MSLOGON": {
+    "source": "UltraVNC Server - MS-Logon Setup",
+    "translation": "UltraVNC 伺服器 - MS 登入設定"
+  },
+  "control:IDD_MSLOGON:IDC_STATIC:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_MSLOGON:IDC_STATIC:2": {
+    "source": "Group",
+    "translation": "組"
+  },
+  "control:IDD_MSLOGON:IDC_STATIC:3": {
+    "source": "Local",
+    "translation": "本機"
+  },
+  "control:IDD_MSLOGON:IDC_STATIC:4": {
+    "source": "Domain",
+    "translation": "域"
+  },
+  "control:IDD_MSLOGON:IDC_CHECKG1L:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_MSLOGON:IDC_CHECKG1D:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_MSLOGON:IDC_CHECKG2L:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_MSLOGON:IDC_CHECKG2D:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_MSLOGON:IDC_CHECKG3L:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_MSLOGON:IDC_CHECKG3D:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_MSLOGON:IDC_STATIC:5": {
+    "source": "Rules",
+    "translation": "規則"
+  },
+  "control:IDD_MSLOGON:IDC_STATIC:6": {
+    "source": "Group 1, 2 = Full Access       Group 3 = Read Only",
+    "translation": "組 1, 2 = 完全訪問   組 3 = 只讀"
+  },
+  "control:IDD_MSLOGON:IDC_STATIC:7": {
+    "source": "Local administrators have always access.",
+    "translation": "本機管理員始終有訪問許可權。"
+  },
+  "control:IDD_MSLOGON:IDOK:1": {
+    "source": "OK",
+    "translation": "確定"
+  },
+  "control:IDD_MSLOGON:IDCANCEL:1": {
+    "source": "CANCEL",
+    "translation": "取消"
+  },
+  "control:IDD_MSLOGON:IDC_STATIC:8": {
+    "source": "1",
+    "translation": "1"
+  },
+  "control:IDD_MSLOGON:IDC_STATIC:9": {
+    "source": "2",
+    "translation": "2"
+  },
+  "control:IDD_MSLOGON:IDC_STATIC:10": {
+    "source": "3",
+    "translation": "3"
+  },
+  "caption:IDD_PROPERTIESDIALOG": {
+    "source": "UltraVNC Server - Settings",
+    "translation": "UltraVNC 伺服器 - 設定"
+  },
+  "control:IDD_PROPERTIESDIALOG:IDOK:1": {
+    "source": "OK",
+    "translation": "確定"
+  },
+  "control:IDD_PROPERTIESDIALOG:IDCANCEL:1": {
+    "source": "CANCEL",
+    "translation": "取消"
+  },
+  "control:IDD_PROPERTIESDIALOG:IDC_PROPERTIESTAB:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_PROPERTIESDIALOG:IDC_APPLY:1": {
+    "source": "APPLY",
+    "translation": "應用"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_PASSWORD_LABEL:1": {
+    "source": "VNC Password",
+    "translation": "VNC密碼"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_PASSWORD_LABEL2:1": {
+    "source": "View-Only Password",
+    "translation": "只讀密碼"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_SAVEPASSWORDSECURE:1": {
+    "source": "None portable password",
+    "translation": "非便攜密碼"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_STATIC:1": {
+    "source": "Authentication",
+    "translation": "身份驗證"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_MSLOGON_CHECKD:1": {
+    "source": "MS-Logon",
+    "translation": "MS-Logon"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_NEW_MSLOGON:1": {
+    "source": "New MS-Logon, multiple domains",
+    "translation": "新 MS-Logon，多域"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_MSLOGON:1": {
+    "source": "CONFIGURE MS-LOGON GROUPS",
+    "translation": "配置 MS-LOGON 組"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_STATIC:2": {
+    "source": "Windows authentication",
+    "translation": "Windows 認證"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_PLUGIN_CHECK:1": {
+    "source": "Use",
+    "translation": "使用"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_PLUGIN_BUTTON:1": {
+    "source": "CONFIGURE ENCRYPTION",
+    "translation": "配置加密"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_STATIC:3": {
+    "source": "Encryption",
+    "translation": "加密"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_AUTHREQUIRED:1": {
+    "source": "Password required",
+    "translation": "請輸入密碼"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_STATIC:4": {
+    "source": "Admin account required",
+    "translation": "需要管理員賬戶"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_STATIC:5": {
+    "source": "DISABLING THE PASSWORD IS \\nNOT RECOMMENDED",
+    "translation": "不建議停用密碼驗證。"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_STATIC:6": {
+    "source": "Encrypted password can only be decrypted on this system",
+    "translation": "加密密碼只能在此係統上解密"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_CHANGEPASSWORD:1": {
+    "source": "SET/CHANGE...",
+    "translation": "設定/更改..."
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_CLEARPASSWORD:1": {
+    "source": "CLEAR",
+    "translation": "清除"
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_CHANGEPASSWORDVO:1": {
+    "source": "SET/CHANGE...",
+    "translation": "設定/更改..."
+  },
+  "control:IDD_FORM_AUTHENTICATION:IDC_CLEARPASSWORDVO:1": {
+    "source": "CLEAR",
+    "translation": "清除"
+  },
+  "control:IDD_FORM_Network:IDC_STATIC:1": {
+    "source": "Connect to a listening viewer",
+    "translation": "連線到監聽中的檢視器"
+  },
+  "control:IDD_FORM_Network:IDC_STARTREP:1": {
+    "source": "START",
+    "translation": "啟動"
+  },
+  "control:IDD_FORM_Network:IDC_STATIC:2": {
+    "source": "service initiate inverse connection",
+    "translation": "服務發起反向連線"
+  },
+  "control:IDD_FORM_Network:IDC_STATIC:3": {
+    "source": "-autoreconnect ID:1234 -connect [ip repeater]",
+    "translation": "-autoreconnect ID:1234 -connect [中繼主機 IP]"
+  },
+  "control:IDD_FORM_Network:IDC_REVERSEAUTH:1": {
+    "source": "Authentication required for server initiated connections",
+    "translation": "伺服器發起的連線需要認證"
+  },
+  "control:IDD_FORM_Network:IDC_STATIC:4": {
+    "source": "Reverse connection",
+    "translation": "反向連線"
+  },
+  "control:IDD_FORM_Log:IDC_LOG:1": {
+    "source": "Log debug infos to the WinVNC.log file",
+    "translation": "將除錯資訊記錄到 WinVNC.log 檔案"
+  },
+  "control:IDD_FORM_Log:IDC_VIDEO:1": {
+    "source": "Log to video",
+    "translation": "錄製影片"
+  },
+  "control:IDD_FORM_Log:IDC_CLEAR:1": {
+    "source": "CLEAR AVI ENCODER",
+    "translation": "清除 AVI 編碼器"
+  },
+  "control:IDD_FORM_Log:IDC_STATIC:1": {
+    "source": "Path",
+    "translation": "路徑"
+  },
+  "control:IDD_FORM_Log:IDC_STATIC:2": {
+    "source": "Logging",
+    "translation": "日誌"
+  },
+  "control:IDD_FORM_Log:IDC_STARTLOG:1": {
+    "source": "SHOW ALL",
+    "translation": "顯示全部"
+  },
+  "control:IDD_FORM_administration:IDC_STATIC:1": {
+    "source": "Administration",
+    "translation": "管理"
+  },
+  "control:IDD_FORM_administration:IDC_STATIC:2": {
+    "source": "Administration password",
+    "translation": "管理密碼"
+  },
+  "control:IDD_FORM_administration:IDC_ALLOWUSERSSETTINGS:1": {
+    "source": "Allow users to view and make property changes using this password",
+    "translation": "允許使用者使用此密碼檢視和修改屬性"
+  },
+  "control:IDD_FORM_administration:IDC_STATIC_ADMIN:1": {
+    "source": "As admin you can set a password to allow non administrators to view and change the settings.",
+    "translation": "管理員可設定密碼，允許非管理員使用者檢視及變更設定。"
+  },
+  "control:IDD_FORM_administration:IDC_CHANGEPASSWORDADMIN:1": {
+    "source": "SET/CHANGE...",
+    "translation": "設定/更改..."
+  },
+  "control:IDD_FORM_administration:IDC_ADMINCLEAR:1": {
+    "source": "CLEAR",
+    "translation": "清除"
+  },
+  "control:IDD_FORM_Incoming:IDC_ALLOWLOOPBACK:1": {
+    "source": "Allow Loopback Connections",
+    "translation": "允許迴環連線"
+  },
+  "control:IDD_FORM_Incoming:IDC_LOOPBACKONLY:1": {
+    "source": "LoopbackOnly",
+    "translation": "僅迴環"
+  },
+  "control:IDD_FORM_Incoming:IDC_IPV6:1": {
+    "source": "Allow IPv6 mode (restart required)",
+    "translation": "允許IPv6模式（需要重啟）"
+  },
+  "control:IDD_FORM_Incoming:IDC_STATIC:1": {
+    "source": "Incoming connection",
+    "translation": "傳入連線"
+  },
+  "control:IDD_FORM_Incoming:IDC_CONNECT_SOCK:1": {
+    "source": "Enable incoming port",
+    "translation": "啟用傳入埠"
+  },
+  "control:IDD_FORM_Incoming:IDC_SPECPORT:1": {
+    "source": "Manual",
+    "translation": "手動"
+  },
+  "control:IDD_FORM_Incoming:IDC_PORTNO_AUTO:1": {
+    "source": "Auto",
+    "translation": "自動"
+  },
+  "control:IDD_FORM_Incoming:IDC_STATIC:2": {
+    "source": "RFB port",
+    "translation": "RFB 埠"
+  },
+  "control:IDD_FORM_Incoming:IDC_STATIC_HTTPPORT:1": {
+    "source": "HTTP port",
+    "translation": "HTTP 連接埠"
+  },
+  "control:IDD_FORM_Incoming:IDC_CONNECT_HTTP:1": {
+    "source": "Enable UltraVNC WebViewer",
+    "translation": "啟用 UltraVNC JavaViewer"
+  },
+  "control:IDD_FORM_Incoming:IDC_LOCKSETTING_NOTHING:1": {
+    "source": "Do Nothing",
+    "translation": "不執行任何操作"
+  },
+  "control:IDD_FORM_Incoming:IDC_LOCKSETTING_LOCK:1": {
+    "source": "Lock Workstation (Windows 2000)",
+    "translation": "鎖定工作站 (Windows 2000)"
+  },
+  "control:IDD_FORM_Incoming:IDC_LOCKSETTING_LOGOFF:1": {
+    "source": "Log-off Workstation",
+    "translation": "登出工作站"
+  },
+  "control:IDD_FORM_Incoming:IDC_MV1:1": {
+    "source": "Disconnect all existing connections",
+    "translation": "斷開所有現有連線"
+  },
+  "control:IDD_FORM_Incoming:IDC_MV2:1": {
+    "source": "Keep existing connections",
+    "translation": "保持現有連線"
+  },
+  "control:IDD_FORM_Incoming:IDC_MV3:1": {
+    "source": "Refuse the new connection",
+    "translation": "拒絕新連線"
+  },
+  "control:IDD_FORM_Incoming:IDC_MV4:1": {
+    "source": "Refuse all new connection",
+    "translation": "拒絕所有新連線"
+  },
+  "control:IDD_FORM_Incoming:IDC_STATIC:3": {
+    "source": "Keepalive interval",
+    "translation": "HTTP 埠"
+  },
+  "control:IDD_FORM_Incoming:IDC_STATIC:4": {
+    "source": "Idle timeout: (input)",
+    "translation": "保活間隔"
+  },
+  "control:IDD_FORM_Incoming:IDC_STATIC:5": {
+    "source": "Send keepalive each x seconds",
+    "translation": "空閒超時：（輸入）"
+  },
+  "control:IDD_FORM_Incoming:IDC_STATIC:6": {
+    "source": "Instruct viewer to disconnect when idle for x sec.  0 = disabled",
+    "translation": "每 x 秒傳送保活"
+  },
+  "control:IDD_FORM_Incoming:IDC_STATIC:7": {
+    "source": "Max Viewers",
+    "translation": "檢視器數量上限"
+  },
+  "control:IDD_FORM_Incoming:IDC_MAXREFUSE:1": {
+    "source": "Refuse",
+    "translation": "拒絕"
+  },
+  "control:IDD_FORM_Incoming:IDC_MAXDISCONNECT:1": {
+    "source": "Disconnect oldest",
+    "translation": "斷開最舊的"
+  },
+  "control:IDD_FORM_Incoming:IDC_STATIC:8": {
+    "source": "Action",
+    "translation": "最大檢視器數"
+  },
+  "control:IDD_FORM_Incoming:IDC_STATIC:9": {
+    "source": "On last viewer disconnect",
+    "translation": "操作"
+  },
+  "control:IDD_FORM_Incoming:IDC_STATIC:10": {
+    "source": "On multi viewer connection",
+    "translation": "最後一個檢視器斷開時"
+  },
+  "control:IDD_FORM_Incoming:IDC_TLS:1": {
+    "source": "TLS",
+    "translation": "TLS"
+  },
+  "caption:IDD_EDIT_IP_ACESS_CONTROL": {
+    "source": "UltraVNC Server - Edit IPv4 Access Rule",
+    "translation": "UltraVNC 伺服器 - 編輯 IPv4 登入者規則"
+  },
+  "control:IDD_EDIT_IP_ACESS_CONTROL:IDC_STATIC:1": {
+    "source": "IPv4 Addresses",
+    "translation": "IPv4 地址"
+  },
+  "control:IDD_EDIT_IP_ACESS_CONTROL:IDC_STATIC:2": {
+    "source": "Matching template",
+    "translation": "匹配模板"
+  },
+  "control:IDD_EDIT_IP_ACESS_CONTROL:IDC_STATIC:3": {
+    "source": "Action",
+    "translation": "操作"
+  },
+  "control:IDD_EDIT_IP_ACESS_CONTROL:IDOK:1": {
+    "source": "OK",
+    "translation": "確定"
+  },
+  "control:IDD_EDIT_IP_ACESS_CONTROL:IDCANCEL:1": {
+    "source": "CANCEL",
+    "translation": "取消"
+  },
+  "control:IDD_EDIT_IP_ACESS_CONTROL:IDC_ALLOW:1": {
+    "source": "Allow",
+    "translation": "允許"
+  },
+  "control:IDD_EDIT_IP_ACESS_CONTROL:IDC_DENY:1": {
+    "source": "Refuse",
+    "translation": "拒絕"
+  },
+  "control:IDD_EDIT_IP_ACESS_CONTROL:IDC_QUERY:1": {
+    "source": "Ask local user",
+    "translation": "詢問本機使用者"
+  },
+  "control:IDD_EDIT_IP_ACESS_CONTROL:IDC_STATIC:4": {
+    "source": "IPv4 address format template:\\na.b.c.d or a.b.c. or a.b or a or empty\\na.b.c = range from a.b.c.1 to a.b.c.254",
+    "translation": "IPv4 位址格式：\\na.b.c.d、a.b.c.、a.b、a，或留空\\na.b.c 代表 a.b.c.1 至 a.b.c.254 的範圍"
+  },
+  "control:IDD_EDIT_IP_ACESS_CONTROL:IDC_ERROR_TEXT:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_FORM_capture:IDC_POLL_FULLSCREEN:1": {
+    "source": "Poll Full Screen",
+    "translation": "輪詢全屏"
+  },
+  "control:IDD_FORM_capture:IDC_POLL_FOREGROUND:1": {
+    "source": "Poll Foreground Window",
+    "translation": "輪詢前臺視窗"
+  },
+  "control:IDD_FORM_capture:IDC_POLL_UNDER_CURSOR:1": {
+    "source": "Poll Window Under Cursor",
+    "translation": "輪詢游標下的視窗"
+  },
+  "control:IDD_FORM_capture:IDC_CONSOLE_ONLY:1": {
+    "source": "Poll Console Windows Only",
+    "translation": "僅輪詢控制檯視窗"
+  },
+  "control:IDD_FORM_capture:IDC_ONEVENT_ONLY:1": {
+    "source": "Poll On Event Only",
+    "translation": "僅在事件時輪詢"
+  },
+  "control:IDD_FORM_capture:IDC_HOOK:1": {
+    "source": "System HookDll (vnchook.dll)",
+    "translation": "系統鉤子 (vnchook.dll)"
+  },
+  "control:IDD_FORM_capture:IDC_DRIVER:1": {
+    "source": "Mirror Driver (<= Windows 7)",
+    "translation": "鏡像驅動程式（Windows 7 以下）"
+  },
+  "control:IDD_FORM_capture:IDC_TURBOMODE:1": {
+    "source": "Low Accuracy (Turbo Speed)",
+    "translation": "低精度（渦輪速度）"
+  },
+  "control:IDD_FORM_capture:IDC_CHECKDRIVER:1": {
+    "source": "CHECK MIRROR DRIVER",
+    "translation": "檢查 MIRROR 驅動程式"
+  },
+  "control:IDD_FORM_capture:IDC_STATIC:1": {
+    "source": "Max CPU",
+    "translation": "CPU 使用率上限"
+  },
+  "control:IDD_FORM_capture:IDC_STATICELEVATED:1": {
+    "source": "Elevated access needed: Service or run as admin",
+    "translation": "需要提升許可權：服務或以管理員身份執行"
+  },
+  "control:IDD_FORM_capture:IDC_AUTOCAPT1:1": {
+    "source": "Auto",
+    "translation": "自動"
+  },
+  "control:IDD_FORM_capture:IDC_AUTOCAPT2:1": {
+    "source": "Pixel",
+    "translation": "像素"
+  },
+  "control:IDD_FORM_capture:IDC_AUTOCAPT3:1": {
+    "source": "Blit",
+    "translation": "區塊複製"
+  },
+  "control:IDD_FORM_capture:IDC_STATIC:2": {
+    "source": "Legacy Capture",
+    "translation": "傳統捕獲"
+  },
+  "control:IDD_FORM_capture:IDC_SLIDERFPS:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_FORM_capture:IDC_STATICFPS5:1": {
+    "source": "Max FPS",
+    "translation": "每秒影格數上限"
+  },
+  "control:IDD_FORM_capture:IDC_STATICFPS:1": {
+    "source": "60",
+    "translation": "60"
+  },
+  "control:IDD_FORM_capture:IDC_STATIC:3": {
+    "source": "Screen capture",
+    "translation": "螢幕捕獲"
+  },
+  "control:IDD_FORM_Rules:IDQUERY:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_FORM_Rules:IDC_STATIC:1": {
+    "source": "The time the messagebox is shown (s)",
+    "translation": "訊息框顯示時間（秒）"
+  },
+  "control:IDD_FORM_Rules:IDC_STATIC:2": {
+    "source": "Default query action",
+    "translation": "預設查詢操作"
+  },
+  "control:IDD_FORM_Rules:IDC_DREFUSE:1": {
+    "source": "Refuse",
+    "translation": "拒絕"
+  },
+  "control:IDD_FORM_Rules:IDC_DACCEPT:1": {
+    "source": "Accept",
+    "translation": "接受"
+  },
+  "control:IDD_FORM_Rules:IDC_DRefuseOnly:1": {
+    "source": "Refuse (allow locked)",
+    "translation": "拒絕（鎖定時允許）"
+  },
+  "control:IDD_FORM_Rules:IDC_STATIC:3": {
+    "source": "The delay time before the message is shown (s)",
+    "translation": "顯示訊息前的延遲時間（秒）"
+  },
+  "control:IDD_FORM_Rules:IDC_STATIC:4": {
+    "source": "Custom popup message",
+    "translation": "自定義彈出訊息"
+  },
+  "control:IDD_FORM_Rules:IDC_QNOLOGON:1": {
+    "source": "Show messagebox when no user is logged or screen is locked",
+    "translation": "無使用者登入或螢幕鎖定時顯示確認訊息"
+  },
+  "control:IDD_FORM_Rules:IDC_STATIC:5": {
+    "source": "Rules",
+    "translation": "規則"
+  },
+  "control:IDD_FORM_Rules:IDC_IP_ACCESS_CONTROL_LIST:1": {
+    "source": "",
+    "translation": ""
+  },
+  "control:IDD_FORM_Rules:IDC_ADD_BUTTON:1": {
+    "source": "ADD...",
+    "translation": "新增..."
+  },
+  "control:IDD_FORM_Rules:IDC_EDIT_BUTTON:1": {
+    "source": "EDIT...",
+    "translation": "編輯..."
+  },
+  "control:IDD_FORM_Rules:IDC_REMOVE_BUTTON:1": {
+    "source": "REMOVE",
+    "translation": "刪除"
+  },
+  "control:IDD_FORM_Rules:IDC_MOVE_UP_BUTTON:1": {
+    "source": "MOVE UP",
+    "translation": "上移"
+  },
+  "control:IDD_FORM_Rules:IDC_MOVE_DOWN_BUTTON:1": {
+    "source": "MOVE DOWN",
+    "translation": "下移"
+  },
+  "control:IDD_FORM_Rules:IDC_STATIC:6": {
+    "source": "Check the rules above:",
+    "translation": "檢查上述規則："
+  },
+  "control:IDD_FORM_Rules:IDC_IP_CHECK_RESULT_LABEL:1": {
+    "source": "[check result]",
+    "translation": "[檢查結果]"
+  },
+  "control:IDD_FORM_Rules:IDC_CHECKIP:1": {
+    "source": "CHECK",
+    "translation": "檢查"
+  },
+  "control:IDD_FORM_Rules:IDC_STATIC:7": {
+    "source": "Popup a timed messagebox to allow the user to allow/reject an incoming connect",
+    "translation": "顯示有時限的確認視窗，讓使用者允許或拒絕連入"
+  },
+  "control:IDD_FORM_Rules:IDC_STATIC:8": {
+    "source": "Allow locked: no messagebox when screen is locked",
+    "translation": "鎖定時允許：螢幕鎖定時不顯示確認視窗"
+  },
+  "control:IDD_FORM_Notifications:IDC_FRAME:1": {
+    "source": "Indicator frame around shared screen",
+    "translation": "在共享螢幕周圍顯示指示框"
+  },
+  "control:IDD_FORM_Notifications:IDC_NOTIFOCATION:1": {
+    "source": "Show popup notification on viewer connection",
+    "translation": "檢視器連線時顯示彈出通知"
+  },
+  "control:IDD_FORM_Notifications:IDC_RADIONOTIFICATIONON:1": {
+    "source": "Always show notification, use client provided notification when available",
+    "translation": "始終顯示通知，可用時使用客戶端提供的通知"
+  },
+  "control:IDD_FORM_Notifications:IDC_RADIONOTIFICATIONIFPROVIDED:1": {
+    "source": "Show only if client provide notification information",
+    "translation": "僅在客戶端提供通知資訊時顯示"
+  },
+  "control:IDD_FORM_Notifications:IDC_OSD:1": {
+    "source": "Use OSD instead of a popup",
+    "translation": "使用 OSD 而不是彈出視窗"
+  },
+  "control:IDD_FORM_Notifications:IDC_STATIC:1": {
+    "source": "Notification",
+    "translation": "通知"
+  },
+  "control:IDD_FORM_input_FT:IDC_STATIC:1": {
+    "source": "Keyboard && Mouse",
+    "translation": "鍵盤 && 滑鼠"
+  },
+  "control:IDD_FORM_input_FT:IDC_DISABLE_INPUTS:1": {
+    "source": "Disable Viewers inputs",
+    "translation": "禁用檢視器輸入"
+  },
+  "control:IDD_FORM_input_FT:IDC_DISABLE_LOCAL_INPUTS:1": {
+    "source": "Disable Local inputs",
+    "translation": "禁用本機輸入"
+  },
+  "control:IDD_FORM_input_FT:IDC_JAP_INPUTS:1": {
+    "source": "Alternate keyboard",
+    "translation": "備用鍵盤"
+  },
+  "control:IDD_FORM_input_FT:IDC_WIN8_HELPER:1": {
+    "source": "Windows 8 keyboardhelper",
+    "translation": "Windows 8 鍵盤助手"
+  },
+  "control:IDD_FORM_input_FT:IDC_UNICODE_INPUTS:1": {
+    "source": "International keys",
+    "translation": "國際鍵"
+  },
+  "control:IDD_FORM_input_FT:IDC_COLLABO:1": {
+    "source": "Collaborative",
+    "translation": "協作"
+  },
+  "control:IDD_FORM_input_FT:IDC_FILETRANSFER:1": {
+    "source": "Enable",
+    "translation": "啟用"
+  },
+  "control:IDD_FORM_input_FT:IDC_FTUSERIMPERSONATION_CHECK:1": {
+    "source": "User impersonation (for Service only)",
+    "translation": "使用者模擬（僅限服務）"
+  },
+  "control:IDD_FORM_input_FT:IDC_STATIC:2": {
+    "source": "File Transfer",
+    "translation": "檔案傳輸"
+  },
+  "control:IDD_FORM_input_FT:IDC_FORCE_SHAPE:1": {
+    "source": "Force cursor shape",
+    "translation": "強制使用游標形狀"
+  },
+  "caption:IDD_ADMINPASSWORD": {
+    "source": "UltraVNC Server - Enter UltraVNC Server Administration Password",
+    "translation": "UltraVNC 伺服器 - 輸入 UltraVNC 伺服器管理員密碼"
+  },
+  "control:IDD_ADMINPASSWORD:IDOK:1": {
+    "source": "OK",
+    "translation": "確定"
+  },
+  "control:IDD_ADMINPASSWORD:IDCANCEL:1": {
+    "source": "CANCEL",
+    "translation": "取消"
+  },
+  "control:IDD_ADMINPASSWORD:IDC_STATIC:1": {
+    "source": "Admin password",
+    "translation": "管理員密碼"
+  },
+  "caption:IDD_CHANGE_PASSWORD": {
+    "source": "UltraVNC Server - Change Password",
+    "translation": "UltraVNC 伺服器 - 更改密碼"
+  },
+  "control:IDD_CHANGE_PASSWORD:IDOK:1": {
+    "source": "SAVE",
+    "translation": "儲存"
+  },
+  "control:IDD_CHANGE_PASSWORD:IDCANCEL:1": {
+    "source": "CANCEL",
+    "translation": "取消"
+  },
+  "control:IDD_CHANGE_PASSWORD:IDC_STATIC:1": {
+    "source": "Enter a new password",
+    "translation": "輸入新密碼"
+  },
+  "control:IDD_CHANGE_PASSWORD:IDC_STATIC:2": {
+    "source": "Confirm the new password",
+    "translation": "確認新密碼"
+  },
+  "control:IDD_FORM_Misc:IDC_STATIC:1": {
+    "source": "Misc.",
+    "translation": "雜項"
+  },
+  "control:IDD_FORM_Misc:IDC_REMOVE_WALLPAPER:1": {
+    "source": "Remove Wallpaper while connected",
+    "translation": "連線時移除桌布"
+  },
+  "control:IDD_FORM_Misc:IDC_BLANK:1": {
+    "source": "Enable Blank Monitor on Viewer Request",
+    "translation": "根據檢視器請求啟用黑屏"
+  },
+  "control:IDD_FORM_Misc:IDC_BLANK2:1": {
+    "source": "Disable Only Inputs on Blanking Request",
+    "translation": "黑屏請求時僅禁用輸入"
+  },
+  "control:IDD_FORM_Misc:IDC_DISABLETRAY:1": {
+    "source": "DisableTrayIcon",
+    "translation": "禁用托盤圖示"
+  },
+  "control:IDD_FORM_Misc:IDC_ALLOWEDITCLIENTS:1": {
+    "source": "Disable clients options in Tray icon menu",
+    "translation": "在托盤圖示選單中禁用客戶端選項"
+  },
+  "control:IDD_FORM_Misc:IDC_ALLOWSHUTDOWN:1": {
+    "source": "Forbid the user to close down UltraVNC Server",
+    "translation": "禁止使用者關閉 UltraVNC 伺服器"
+  },
+  "control:IDD_FORM_Misc:IDC_STATIC:2": {
+    "source": "Default Server Screen Scale",
+    "translation": "預設螢幕縮放"
+  },
+  "control:IDD_FORM_Misc:IDC_RDPMODE:1": {
+    "source": "RDPmode",
+    "translation": "RDP 模式"
+  },
+  "control:IDD_FORM_Misc:IDC_NOSCREENSAVER:1": {
+    "source": "Prevent screensaver",
+    "translation": "防止螢幕保護程式"
+  },
+  "control:IDD_FORM_Misc:IDC_STATIC:3": {
+    "source": "Default screen",
+    "translation": "預設螢幕"
+  },
+  "control:IDD_FORM_Misc:IDC_PRIM:1": {
+    "source": "Primary",
+    "translation": "主屏"
+  },
+  "control:IDD_FORM_Misc:IDC_SEC:1": {
+    "source": "Secondary",
+    "translation": "副屏"
+  },
+  "control:IDD_FORM_Misc:IDC_LANGUAGE_LABEL:1": {
+    "source": "Language",
+    "translation": "語言"
+  },
+  "control:IDD_FORM_Misc:IDC_STATIC:4": {
+    "source": "(restart required)",
+    "translation": "(需要重啟)"
+  },
+  "control:IDD_FORM_Service:IDC_INSTALL_SERVICE:1": {
+    "source": "Install service",
+    "translation": "安裝服務"
+  },
+  "control:IDD_FORM_Service:IDC_UNINSTALL_SERVICE:1": {
+    "source": "Uninstall service",
+    "translation": "解除安裝服務"
+  },
+  "control:IDD_FORM_Service:IDC_START_SERVICE:1": {
+    "source": "Start service",
+    "translation": "啟動服務"
+  },
+  "control:IDD_FORM_Service:IDC_STOP_SERVICE:1": {
+    "source": "Stop service",
+    "translation": "停止服務"
+  },
+  "control:IDD_FORM_Service:IDC_SERVICE_STATUS:1": {
+    "source": "Static",
+    "translation": "狀態"
+  },
+  "popup:IDR_TRAYMENU:1": {
+    "source": "tray",
+    "translation": "系統匣"
+  },
+  "control:IDR_TRAYMENU:ID_ADMIN_PROPERTIES:1": {
+    "source": "&Settings",
+    "translation": "設定(&S)"
+  },
+  "control:IDR_TRAYMENU:ID_ABOUT:1": {
+    "source": "&About UltraVNC Server...",
+    "translation": "關於 UltraVNC 伺服器(&A)..."
+  },
+  "popup:IDR_TRAYMENU:2": {
+    "source": "Visit our links",
+    "translation": "訪問我們的連結"
+  },
+  "control:IDR_TRAYMENU:ID_VISITUSONLINE_HOMEPAGE:1": {
+    "source": "Homepage",
+    "translation": "主頁"
+  },
+  "control:IDR_TRAYMENU:ID_VISITUSONLINE_FORUM:1": {
+    "source": "Forum",
+    "translation": "論壇"
+  },
+  "control:IDR_TRAYMENU:ID_VISITUSONLINE_GITHUB:1": {
+    "source": "GitHub",
+    "translation": "GitHub"
+  },
+  "control:IDR_TRAYMENU:ID_VISITUSONLINE_MASTODON:1": {
+    "source": "Mastodon",
+    "translation": "Mastodon"
+  },
+  "control:IDR_TRAYMENU:ID_VISITUSONLINE_BLUESKY:1": {
+    "source": "Bluesky",
+    "translation": "Bluesky"
+  },
+  "control:IDR_TRAYMENU:ID_VISITUSONLINE_FACEBOOK:1": {
+    "source": "Facebook",
+    "translation": "Facebook"
+  },
+  "control:IDR_TRAYMENU:ID_VISITUSONLINE_XTWITTER:1": {
+    "source": "X/Twitter",
+    "translation": "X/Twitter"
+  },
+  "control:IDR_TRAYMENU:ID_VISITUSONLINE_REDDIT:1": {
+    "source": "Reddit",
+    "translation": "Reddit"
+  },
+  "control:IDR_TRAYMENU:ID_VISITUSONLINE_OPENHUB:1": {
+    "source": "OpenHub",
+    "translation": "OpenHub"
+  },
+  "control:IDR_TRAYMENU:ID_OUTGOING_CONN:1": {
+    "source": "Add &New Client",
+    "translation": "新增新客戶端"
+  },
+  "control:IDR_TRAYMENU:ID_KILLCLIENTS:1": {
+    "source": "&Kill All Clients",
+    "translation": "斷開所有客戶端(&K)"
+  },
+  "control:IDR_TRAYMENU:ID_LISTCLIENTS:1": {
+    "source": "&List All Clients",
+    "translation": "列出所有客戶端(&L)"
+  },
+  "control:IDR_TRAYMENU:ID_RUNASSERVICE:1": {
+    "source": "Install Service",
+    "translation": "安裝服務"
+  },
+  "control:IDR_TRAYMENU:ID_UNINSTALL_SERVICE:1": {
+    "source": "Uninstall Service",
+    "translation": "解除安裝服務"
+  },
+  "control:IDR_TRAYMENU:ID_CLOSE_SERVICE:1": {
+    "source": "Stop Service",
+    "translation": "停止服務"
+  },
+  "control:IDR_TRAYMENU:ID_START_SERVICE:1": {
+    "source": "Start Service (must be installed first)",
+    "translation": "啟動服務（必須先安裝）"
+  },
+  "control:IDR_TRAYMENU:ID_REBOOTSAFEMODE:1": {
+    "source": "Reboot in safe mode",
+    "translation": "以安全模式重啟"
+  },
+  "control:IDR_TRAYMENU:ID_REBOOT_FORCE:1": {
+    "source": "Force Reboot (unsafe)",
+    "translation": "強制重啟（不安全）"
+  },
+  "control:IDR_TRAYMENU:ID_CLOSE:1": {
+    "source": "&Close VNC Connections",
+    "translation": "關閉 VNC 連線(&C)"
+  },
+  "popup:IDR_TRAYMENU1:1": {
+    "source": "tray",
+    "translation": "系統匣"
+  },
+  "control:IDR_TRAYMENU1:ID_ABOUT:1": {
+    "source": "&About UltraVNC Server...",
+    "translation": "關於 UltraVNC 伺服器(&A)..."
+  },
+  "control:IDR_TRAYMENU1:ID_CLOSE:1": {
+    "source": "&Close VNC Connections",
+    "translation": "關閉 VNC 連線(&C)"
+  },
+  "string:IDI_WINVNC": {
+    "source": "UltraVNC Server",
+    "translation": "UltraVNC 伺服器"
+  },
+  "string:IDS_WARNING": {
+    "source": "WARNING: By default, this session do not use any encryption whatsoever. Please do not use it to send sensitive data unless you are sure your connection is secure.\\n\\n",
+    "translation": "警告: 在預設中, 此階段還未能使用任何加密處理. 請不要傳送一些重要資料除非能確定連線是有足夠的保安性.\\n\\n"
+  },
+  "string:ID_CURRENT_USER_PROP": {
+    "source": "UltraVNC Server: Current User Properties",
+    "translation": "UltraVNC 伺服器: 當前使用者屬性"
+  },
+  "string:ID_DEFAULT_SYST_PROP": {
+    "source": "UltraVNC Server: Default Local System Properties",
+    "translation": "UltraVNC 伺服器: 預設系統屬性"
+  },
+  "string:ID_DESKTOP_BITBLT_MEM": {
+    "source": "vncDesktop: Memory device doesn't support GetDIBits\\nUltraVNC Server cannot be used with this graphics device driver",
+    "translation": "桌面擷取：記憶體裝置不支援 GetDIBits。\\nUltraVNC 伺服器無法搭配此顯示驅動程式使用。"
+  },
+  "string:ID_DESKTOP_BITBLT_ROOT": {
+    "source": "vncDesktop: Root device doesn't support BitBlt\\nUltraVNC Server cannot be used with this graphics device driver",
+    "translation": "桌面擷取：主要裝置不支援 BitBlt。\\nUltraVNC 伺服器無法搭配此顯示驅動程式使用。"
+  },
+  "string:ID_DESKTOP_PLANAR_NOTC": {
+    "source": "vncDesktop: Current display is PLANAR, not CHUNKY!\\nUltraVNC Server cannot be used with this graphics device driver",
+    "translation": "桌面擷取：目前顯示裝置使用平面式像素格式。\\nUltraVNC 伺服器無法搭配此顯示驅動程式使用。"
+  },
+  "string:ID_FAILED_CONNECT_LISTING_VIEW": {
+    "source": "Failed to connect to listening VNC Viewer",
+    "translation": "連線到監聽的VNC Viewer失敗"
+  },
+  "string:ID_FAILED_INIT": {
+    "source": "Failed to initialize the socket system",
+    "translation": "初始化套接字系統失敗"
+  },
+  "string:ID_MB1": {
+    "source": "MB1",
+    "translation": "MB1"
+  },
+  "string:ID_NO_CURRENT_USER_ERR": {
+    "source": "The UltraVNC Server settings for the current user are unavailable at present.",
+    "translation": "當前使用者的 UltraVNC 伺服器設定目前不可用。"
+  },
+  "string:ID_NO_EXIST_INST": {
+    "source": "No existing instance of UltraVNC Server could be contacted",
+    "translation": "無法聯絡現有的 UltraVNC 伺服器例項"
+  },
+  "string:ID_WARNING": {
+    "source": "WARNING",
+    "translation": "警告"
+  },
+  "string:ID_WINVNC_ERROR": {
+    "source": "UltraVNC Server - Error",
+    "translation": "UltraVNC 伺服器 - 錯誤"
+  },
+  "string:ID_WINVNC_USAGE": {
+    "source": "UltraVNC Server Usage",
+    "translation": "UltraVNC 伺服器使用方式"
+  },
+  "string:ID_WINVNC_WARNIN": {
+    "source": "UltraVNC Server - Warning",
+    "translation": "UltraVNC 伺服器 - 警告"
+  },
+  "string:ID_WVNC": {
+    "source": "WVNC",
+    "translation": "WVNC"
+  },
+  "string:IDS_WINDOWS_XP_SPECIAL_BUILD": {
+    "source": "Windows XP requires special build",
+    "translation": "Windows XP 需要特別版本"
+  },
+  "string:ID_ANOTHER_INST": {
+    "source": "Another instance of UltraVNC Server is already running",
+    "translation": "UltraVNC 伺服器的另一個例項已在執行"
+  },
+  "string:ID_AUTHAD_NOT_FO": {
+    "source": "You selected MS-Logon, but the authad.dll\\nwas not found.Check you installation",
+    "translation": "您選擇了 MS-Logon，但未找到 authad.dll\\n請檢查您的安裝"
+  },
+  "string:ID_AUTH_NOT_FO": {
+    "source": "You selected MS-Logon, but the auth.dll\\nwas not found.Check you installation",
+    "translation": "您選擇了 MS-Logon，但未找到 auth.dll\\n請檢查您的安裝"
+  },
+  "string:ID_AUTOACCEPT_U": {
+    "source": "AutoAccept: %u",
+    "translation": "自動接受: %u"
+  },
+  "string:ID_AUTOREJECT_U": {
+    "source": "AutoReject: %u",
+    "translation": "自動拒絕: %u"
+  },
+  "string:ID_CADERROR": {
+    "source": "Ctrl-alt-del require service, no permission",
+    "translation": "Ctrl-Alt-Del 需要服務許可權"
+  },
+  "string:ID_CADERRORFILE": {
+    "source": "The file cad.exe was not found in the same folder as UltraVNC Server winvnc.exe",
+    "translation": "在 winvnc.exe 所在的資料夾中找不到 cad.exe 檔案"
+  },
+  "string:ID_CADPERMISSION": {
+    "source": "Permission denied on cad.exe, UltraVNC must be installed in \"\"program files\"\" else special cad permission is refused.",
+    "translation": "cad.exe 權限遭拒。UltraVNC 必須位於「Program Files」資料夾，才能取得傳送安全注意鍵的特殊權限。"
+  },
+  "string:ID_CHAT_WITH_S_ULTRAVNC": {
+    "source": "UltraVNC Server - Chat with <%s>",
+    "translation": "UltraVNC 伺服器－與 <%s> 聊天"
+  },
+  "string:ID_SERV_SUCCESS_UNREG": {
+    "source": "The UltraVNC Server service has been unregistered",
+    "translation": "UltraVNC 伺服器服務已取消註冊"
+  },
+  "string:ID_ULTRAVNC_TEXTCHAT": {
+    "source": "The selected client is not an UltraVNC Viewer!\\nIt presumably does not support Text Chat\\n",
+    "translation": "選取的用戶端不是 UltraVNC 檢視器，\\n可能不支援文字聊天。\\n"
+  },
+  "string:ID_ULTRAVNC_WARNING": {
+    "source": "UltraVNC Warning",
+    "translation": "UltraVNC 警告"
+  },
+  "string:ID_UNABLE_INST": {
+    "source": "Unable to install UltraVNC Server service",
+    "translation": "無法安裝 UltraVNC 伺服器服務"
+  },
+  "string:ID_UNABLE_PROC_MSLOGON": {
+    "source": "Unable to process MS-Logon",
+    "translation": "無法處理 MS-Logon"
+  },
+  "string:ID_SCM_NOT_HERE": {
+    "source": "The SCM could not be contacted - the UltraVNC Server service was not installed",
+    "translation": "無法連線至服務控制管理員，UltraVNC 伺服器服務尚未安裝。"
+  },
+  "string:ID_SERVHELP_NREM": {
+    "source": "WARNING: The ServiceHelper hook entry could not be removed from the registry",
+    "translation": "警告: 無法從登錄檔中刪除 ServiceHelper 條目"
+  },
+  "string:ID_SERVHELP_UNAB": {
+    "source": "WARNING: Unable to install the ServiceHelper hook\\nGlobal user-specific registry settings will not be loaded",
+    "translation": "警告: 無法安裝 ServiceHelper 鉤子\\n全域性使用者特定登錄檔設定將不會被載入"
+  },
+  "string:ID_SERV_CT_MISS": {
+    "source": "The Service Control Manager could not be contacted - the UltraVNC Server service was not registered",
+    "translation": "無法連線至服務控制管理員，UltraVNC 伺服器服務尚未註冊。"
+  },
+  "string:ID_SERV_CT_UNREG": {
+    "source": "The Service Control Manager could not be contacted - the UltraVNC Server service was not unregistered",
+    "translation": "無法連線至服務控制管理員，無法取消 UltraVNC 伺服器服務註冊。"
+  },
+  "string:ID_SERV_FAIL_ST": {
+    "source": "The UltraVNC Server service failed to start",
+    "translation": "UltraVNC 伺服器服務啟動失敗"
+  },
+  "string:ID_SERV_MK_UNREG": {
+    "source": "The UltraVNC Server service is already marked to be unregistered",
+    "translation": "UltraVNC 伺服器服務已標記為待取消註冊"
+  },
+  "string:ID_SERV_NCONTACT": {
+    "source": "The UltraVNC Server service could not be contacted",
+    "translation": "無法聯絡 UltraVNC 伺服器服務"
+  },
+  "string:ID_SERV_NOT_REG": {
+    "source": "The UltraVNC Server service could not be registered",
+    "translation": "無法註冊 UltraVNC 伺服器服務"
+  },
+  "string:ID_SERV_NOT_STOP": {
+    "source": "The UltraVNC Server service could not be stopped",
+    "translation": "無法停止 UltraVNC 伺服器服務"
+  },
+  "string:ID_SERV_NOT_UNRG": {
+    "source": "The UltraVNC Server service could not be unregistered",
+    "translation": "無法取消註冊 UltraVNC 伺服器服務"
+  },
+  "string:ID_SERV_NT_FOUND": {
+    "source": "The UltraVNC Server service could not be found",
+    "translation": "找不到 UltraVNC 伺服器服務"
+  },
+  "string:ID_SERV_OLD_REG": {
+    "source": "The UltraVNC Server service is already registered",
+    "translation": "UltraVNC 伺服器服務已註冊"
+  },
+  "string:ID_SERV_SUCCESS_INST": {
+    "source": "The UltraVNC Server service was successfully installed\\nThe service will start now and will automatically\\nbe run the next time this machine is rebooted",
+    "translation": "UltraVNC 伺服器服務安裝成功。\\n服務即將啟動，之後也會隨電腦\\n開機自動啟動。"
+  },
+  "string:ID_SERV_SUCCESS_REG": {
+    "source": "The UltraVNC Server service was successfully registered\\nThe service may be started from the Control Panel, and will\\nautomatically be run the next time this machine is rebooted",
+    "translation": "UltraVNC 伺服器服務註冊成功。\\n可由控制台啟動服務，之後也會\\n隨電腦開機自動啟動。"
+  },
+  "string:ID_NO_OVERRIDE_ERR": {
+    "source": "This machine has been preconfigured with UltraVNC Server settings, which cannot be overridden by individual users. The preconfigured settings may be modified only by a System Administrator.",
+    "translation": "此電腦已預先設定 UltraVNC 伺服器，個別使用者無法覆寫；只有系統管理員可以變更這些設定。"
+  },
+  "string:ID_NO_PASSWORD_WARN": {
+    "source": "WARNING: Running UltraVNC Server without setting a password is a dangerous security risk!\\nUntil you set a password, UltraVNC Server will not accept incoming connections.",
+    "translation": "警告：未設定密碼便執行 UltraVNC 伺服器會造成安全風險。\\n設定密碼前，伺服器不會接受連入。"
+  },
+  "string:ID_NO_PLUGIN_DETECT": {
+    "source": "No Plugin detected...",
+    "translation": "未檢測到外掛..."
+  },
+  "string:ID_OUTGOING_CONNECTION": {
+    "source": "Outgoing Connection",
+    "translation": "傳出連線"
+  },
+  "string:ID_PLUGIN_LOADIN": {
+    "source": "Plugin Loading",
+    "translation": "正在載入外掛"
+  },
+  "string:ID_PLUGIN_NOT_LOAD": {
+    "source": "The Plugin cannot be loaded.\\n\\rPlease check its integrity.",
+    "translation": "無法載入外掛。\\n\\r請檢查其完整性。"
+  },
+  "string:ID_RICHED32_DLL_LD": {
+    "source": "Rich Edit Dll Loading",
+    "translation": "正在載入 Rich Edit DLL"
+  },
+  "string:ID_RICHED32_UNLOAD": {
+    "source": "Unable to load the Rich Edit (RICHED32.DLL) control!",
+    "translation": "無法載入 Rich Edit (RICHED32.DLL) 控制元件！"
+  },
+  "string:IDS_WARNING_CAPTION": {
+    "source": "Warning",
+    "translation": "警告"
+  },
+  "string:IDS_ERROR_OS_NOT_SUPPORTED": {
+    "source": "Error OS not supported",
+    "translation": "錯誤: 不支援的作業系統"
+  },
+  "string:IDS_UNSUPPORTED_OS_CAPTION": {
+    "source": "Unsupported OS",
+    "translation": "不支援的作業系統"
+  },
+  "string:IDS_AUTHADMIN_DLL_NOT_FOUND": {
+    "source": "authadmin.dll not found",
+    "translation": "找不到 authadmin.dll"
+  },
+  "string:IDS_WORKGRPDOMNT4_DLL_NOT_FOUND": {
+    "source": "workgrpdomnt4.dll not found",
+    "translation": "找不到 workgrpdomnt4.dll"
+  },
+  "string:IDS_LDAPAUTH_DLL_NOT_FOUND": {
+    "source": "ldapauth.dll not found",
+    "translation": "找不到 ldapauth.dll"
+  },
+  "string:IDS_LDAPAUTHNT4_DLL_NOT_FOUND": {
+    "source": "ldapauthnt4.dll not found",
+    "translation": "找不到 ldapauthnt4.dll"
+  },
+  "string:IDS_LDAPAUTH9X_DLL_NOT_FOUND": {
+    "source": "ldapauth9x.dll not found",
+    "translation": "找不到 ldapauth9x.dll"
+  },
+  "string:IDS_KILL_VIEWERS_QUESTION": {
+    "source": "Do you want to kill all connected Viewers?",
+    "translation": "你想中止所有已連線的檢視器嗎 ?"
+  },
+  "string:IDS_RESTART_SERVER_QUESTION": {
+    "source": "Do you want to restart the UltraVNC Server?",
+    "translation": "你想重新啟動 UltraVNC 伺服器嗎？"
+  },
+  "string:IDS_CLOSE_SERVER_QUESTION": {
+    "source": "Do you want to close the UltraVNC Server?",
+    "translation": "你想關閉 UltraVNC 伺服器嗎？"
+  },
+  "string:IDS_REBOOT_SYSTEM_QUESTION": {
+    "source": "Do you want to reboot the System?",
+    "translation": "你想重新啟動系統嗎？"
+  },
+  "string:IDS_FORCE_REBOOT_QUESTION": {
+    "source": "Do you want to force reboot the System?",
+    "translation": "你想強迫重新啟動系統嗎？"
+  },
+  "string:IDS_INSTALL_SERVICE_QUESTION": {
+    "source": "Do you want to install UltraVNC as service?",
+    "translation": "你想將 UltraVNC 安裝為服務嗎？"
+  },
+  "string:IDS_STOP_SERVICE_QUESTION": {
+    "source": "Do you want to stop the UltraVNC service?",
+    "translation": "你想停止 UltraVNC 服務嗎？"
+  },
+  "string:IDS_START_SERVICE_QUESTION": {
+    "source": "Do you want to start the UltraVNC service?",
+    "translation": "你想啟動 UltraVNC 服務嗎？"
+  },
+  "string:IDS_SYSTEM_CAPTION": {
+    "source": "System",
+    "translation": "系統"
+  },
+  "string:IDS_SERVICE_CAPTION": {
+    "source": "Service",
+    "translation": "服務"
+  },
+  "string:IDS_CURRENT_DRIVER_OLD": {
+    "source": "Current driver is too old for this version\\nUpdate driver or disable Video hook driver\\n in the Server Settings",
+    "translation": "現時的驅動程式版本太舊\\n請更新驅動程式或在伺服器\\n設定內停用 Video hook 驅動程式"
+  },
+  "string:IDS_DRIVER_INFO_REQUIRED_VERSION": {
+    "source": "Driver Info: Required version 1.00.22",
+    "translation": "驅動程式訊息: 需要版本為 1.00.22"
+  },
+  "string:IDS_FAILED_OPEN_SVC_MGR": {
+    "source": "Failed to open service control manager",
+    "translation": "無法開啟服務控制管理員"
+  },
+  "string:IDS_FAILED_PERMISSION_DENIED": {
+    "source": "Failed: Permission denied",
+    "translation": "失效: 許可權被拒"
+  },
+  "string:IDS_FAILED_CREATE_SVC": {
+    "source": "Failed to create a new service",
+    "translation": "無法建立新的服務"
+  },
+  "string:IDS_FAILED_SVC_NOT_INSTALLED": {
+    "source": "Failed: Service is not installed",
+    "translation": "失效: 服務沒有安裝"
+  },
+  "string:IDS_FAILED_OPEN_SVC": {
+    "source": "Failed to open the service",
+    "translation": "無法開啟服務"
+  },
+  "string:IDS_FAILED_QUERY_SVC_STATUS": {
+    "source": "Failed to query service status",
+    "translation": "無法查詢服務狀態"
+  },
+  "string:IDS_FAILED_DELETE_SVC": {
+    "source": "Failed to delete the service",
+    "translation": "無法刪除服務"
+  },
+  "string:IDS_WRONG_PASSWORD_RETRY": {
+    "source": "Wrong password, do you want to retry?",
+    "translation": "密碼錯誤, 你想重試嗎？"
+  },
+  "string:IDS_ERROR_CAPTION": {
+    "source": "Error",
+    "translation": "錯誤"
+  },
+  "string:IDS_VERIFY_SAME_FOLDER": {
+    "source": "Verify that winvnc.exe and uvnc_settings are in the same folder\\n can not create the uvnc_service",
+    "translation": "請確認 winvnc.exe 輿 uvnc_settings 在同一個資料夾內\\n否則無法建立 uvnc_service"
+  },
+  "string:IDS_DRIVER_FOUND": {
+    "source": "Driver found. ",
+    "translation": "找到驅動程式."
+  },
+  "string:IDS_DRIVER_VERSION_OK": {
+    "source": "Driver version OK ",
+    "translation": "驅動程式版本正確 "
+  },
+  "string:IDS_DRIVER_VERSION_NOT_OK": {
+    "source": "Driver verion is not 1.00.22 ",
+    "translation": "驅動程式版本不是 1.00.22 "
+  },
+  "string:IDS_DRIVER_ACTIVE": {
+    "source": " driver Active",
+    "translation": " 驅動程式已啟動"
+  },
+  "string:IDS_DRIVER_ACCESS_OK": {
+    "source": " access ok",
+    "translation": " 存取正確"
+  },
+  "string:IDS_DRIVER_ACCESS_DENIED": {
+    "source": " access denied, permission problem",
+    "translation": " 存取被拒絕, 許可權問題"
+  },
+  "string:IDS_LANGUAGE_NAME": {
+    "source": "English",
+    "translation": "繁體中文"
+  }
+}
