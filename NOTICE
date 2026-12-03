@@ -1,0 +1,17 @@
+VNC123-Viewer
+
+Copyright (C) 2026 s46991555 and VNC123 contributors
+Original project author: s46991555 (https://github.com/s46991555)
+
+VNC123's own code is licensed under the GNU General Public License as
+published by the Free Software Foundation, version 3 of the License only
+(SPDX: GPL-3.0-only). See LICENSE for the complete terms.
+
+This program is distributed WITHOUT ANY WARRANTY, including the implied
+warranties of MERCHANTABILITY and FITNESS FOR A PARTICULAR PURPOSE.
+Keep the existing copyright and license notices when redistributing.
+
+Third-party components are provided under their applicable licenses.
+UltraVNC and derivatives of its native source retain the applicable upstream
+GPL terms. Refer to the component's own notices and license files, including
+the notices supplied in Licenses/ in the Windows distribution.

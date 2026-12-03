@@ -108,6 +108,28 @@ def build(cargo, env):
 
 
 
+def release_source(product):
+    project = f"s46991555/{product}"
+    url = f"https://github.com/{project}"
+    revision = os.environ.get("GITHUB_SHA", "")
+    if os.environ.get("GITHUB_REPOSITORY") == project and len(revision) == 40:
+        native_sources = f"{url}/releases"
+        if os.environ.get("GITHUB_REF_TYPE") == "tag":
+            native_sources += f"/tag/{os.environ['GITHUB_REF_NAME']}"
+        return (
+            f"{product} is licensed under GPL-3.0-only. See LICENSE and NOTICE.\n"
+            f"Corresponding VNC123 source: {url}/archive/{revision}.zip\n"
+            f"Native component sources, when included: {native_sources}\n"
+            "See the notices in Licenses/ for bundled components.\n"
+        )
+    return (
+        f"{product} is licensed under GPL-3.0-only. See LICENSE and NOTICE.\n"
+        "This local build corresponds to the checkout used to build this ZIP.\n"
+        f"Project repository: {url}\n"
+        "See the notices in Licenses/ for bundled components.\n"
+    )
+
+
 def package(destination, official_path, cargo, env):
     provenance = json.loads((SUITE / "NativeCore/provenance.json").read_text())
     viewer_core = ROOT / "Core/vncviewer.exe"
@@ -125,6 +147,9 @@ def package(destination, official_path, cargo, env):
         package_name = f"VNC123-{product.removeprefix('Vnc')}"
         with ZipFile(destination / f"{package_name}-win-x64.zip", "w", ZIP_DEFLATED) as archive:
             prefix = package_name + "/"
+            for file in ("LICENSE", "NOTICE"):
+                archive.write(ROOT / file, prefix + file)
+            archive.writestr(prefix + "SOURCE-CODE.txt", release_source(package_name))
             base = ROOT
             desktop = product in ("VncServer", "VncViewer")
             readme = "README.txt" if desktop else "USAGE.md"

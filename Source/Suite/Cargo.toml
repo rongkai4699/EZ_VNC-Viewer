@@ -1,6 +1,7 @@
 [package]
 name = "vnc-desktop-suite"
-version = "0.4.29"
+version = "0.4.30"
+license = "GPL-3.0-only"
 edition = "2021"
 build = "build.rs"
 [[bin]]
