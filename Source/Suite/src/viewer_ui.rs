@@ -405,6 +405,7 @@ unsafe fn sync_groups(f: &mut Form, book: &book::Book, matches: Option<&[Entry]>
     if let Some(entries) = matches {
         if search_changed {
             f.tree_search_expansion = Some(expanded_groups(f));
+            f.group.clear();
         }
         let mut visible: HashSet<_> = entries.iter().map(|entry| entry.group.clone()).collect();
         // Choices are parent-first. A reverse pass propagates matches to every ancestor.
@@ -994,14 +995,20 @@ unsafe fn render(f: &mut Form) {
     let search = ui::value(f.search);
     let matches =
         (!search.trim().is_empty()).then(|| quick_connect::visible(&book, &f.group, &search));
+    // The tree exposes all matching branches; the gallery follows the active group.
     sync_groups(f, &book, matches.as_deref());
-    let entries = matches.unwrap_or_else(|| {
-        if f.show_all {
-            book.subtree_entries(&f.group)
-        } else {
-            book.visible(&f.group, "")
+    let entries = match matches {
+        Some(mut entries) => {
+            if f.show_all {
+                book.retain_subtree(&f.group, &mut entries);
+            } else {
+                entries.retain(|entry| entry.group == f.group);
+            }
+            entries
         }
-    });
+        None if f.show_all => book.subtree_entries(&f.group),
+        None => book.visible(&f.group, ""),
+    };
     let rebuild = f.images == 0
         || f.entries.len() != entries.len()
         || f.entries.iter().zip(&entries).any(|(a, b)| {
@@ -2407,15 +2414,27 @@ pub(crate) mod tests {
             SendMessageW(form.buttons[4], BM_CLICK, 0, 0);
             assert!(form.show_all && form.entries.len() == 2);
             ui::set(form.search, "192.0.2.5");
-            assert_eq!(
-                form.entries[0].id, "s",
-                "IP search must retain cross-group results"
-            );
-            SendMessageW(form.buttons[4], BM_CLICK, 0, 0);
-            assert_eq!(ui::value(form.search), "192.0.2.5");
-            assert_eq!(form.group, child);
+            assert!(form.group.is_empty());
             assert_eq!(form.entries[0].id, "s");
+            assert_eq!(form.tree_groups, [sibling.as_str()]);
+            ui::set(form.search, "192.0.2.");
+            let (item, _) = tree_point(&form, &child);
+            SendMessageW(form.tree, TVM_SELECTITEM, TVGN_CARET as usize, item);
+            SendMessageW(hwnd, REFRESH, 0, 0);
+            assert_eq!(form.entries.len(), 2);
+            assert!(form.entries.iter().any(|entry| entry.id == "g"));
             SendMessageW(form.buttons[4], BM_CLICK, 0, 0);
+            assert_eq!(ui::value(form.search), "192.0.2.");
+            assert_eq!(form.group, child);
+            assert_eq!(form.entries.len(), 1);
+            assert_eq!(form.entries[0].id, "c");
+            let home = form.tree_root;
+            SendMessageW(form.tree, TVM_SELECTITEM, TVGN_CARET as usize, home);
+            SendMessageW(hwnd, REFRESH, 0, 0);
+            assert_eq!(form.entries.len(), 1);
+            assert_eq!(form.entries[0].id, "h");
+            SendMessageW(form.buttons[4], BM_CLICK, 0, 0);
+            assert_eq!(form.entries.len(), 5);
             DestroyWindow(hwnd);
             drop(form);
             // Restart reads the stored enabled state before the first gallery render.
@@ -2569,6 +2588,18 @@ pub(crate) mod tests {
             },
         )
         .unwrap();
+        book::save(
+            &dir,
+            Entry {
+                id: "existing".into(),
+                name: "Existing destination entry".into(),
+                host: "198.51.100.1".into(),
+                port: 5900,
+                group: "目的".into(),
+                ..Entry::default()
+            },
+        )
+        .unwrap();
         let folder = dir.join("export");
         std::fs::create_dir(&folder).unwrap();
         crate::profile_transfer::export(&dir, "來源", &folder).unwrap();
@@ -2594,6 +2625,7 @@ pub(crate) mod tests {
                 580,
                 &mut *f as *mut _ as _,
             );
+            ui::set(f.search, "198.51.100.");
             let (target, _) = tree_point(&f, "目的");
             SendMessageW(f.tree, TVM_SELECTITEM, TVGN_CARET as usize, target);
             render(&mut f);
@@ -2618,11 +2650,12 @@ pub(crate) mod tests {
             }
             assert!(notified);
             assert_eq!(f.group, "目的");
-            assert_eq!(f.entries.len(), 1);
-            assert_eq!(f.entries[0].name, "測試電腦");
-            assert_eq!(f.entries[0].password, "????");
-            assert_ne!(f.entries[0].id, "original");
-            assert_eq!(selected_ids(&f), vec![f.entries[0].id.clone()]);
+            assert_eq!(f.entries.len(), 2);
+            let imported = selected(&f).expect("The imported connection must be selected");
+            assert_eq!(imported.name, "測試電腦");
+            assert_eq!(imported.password, "????");
+            assert_ne!(imported.id, "original");
+            assert_eq!(selected_ids(&f), vec![imported.id]);
             let exported = dir.join("second");
             std::fs::create_dir(&exported).unwrap();
             f.transfer = Some(
@@ -3051,18 +3084,20 @@ pub(crate) mod tests {
             render(&mut f);
             assert_eq!(f.entries.len(), 1);
             ui::set(f.search, "127.0.0.");
+            assert!(f.group.is_empty());
             assert_eq!(
-                f.entries.len(),
-                3,
-                "EN_CHANGE must filter immediately across groups"
+                SendMessageW(f.tree, TVM_GETNEXTITEM, TVGN_CARET as usize, 0),
+                f.tree_root
             );
+            let (source, _) = tree_point(&f, "來源");
+            SendMessageW(f.tree, TVM_SELECTITEM, TVGN_CARET as usize, source);
+            SendMessageW(hwnd, REFRESH, 0, 0);
+            assert_eq!(f.entries.len(), 1);
+            assert_eq!(f.entries[0].id, "a");
             assert!(f.tree_groups.contains(&unrelated));
             ui::set(f.search, " 127.0.0.1 ");
-            assert_eq!(
-                f.entries.iter().map(|entry| entry.id.as_str()).collect::<Vec<_>>(),
-                ["a", "b"],
-                "An exact IPv4 match keeps all profiles for that IP and excludes 127.0.0.11"
-            );
+            assert_eq!(f.entries.len(), 1);
+            assert_eq!(f.entries[0].id, "a");
             assert_eq!(
                 f.tree_groups.iter().map(String::as_str).collect::<HashSet<_>>(),
                 HashSet::from(["來源", "目標", matching.as_str(), nested.as_str()]),
@@ -3072,10 +3107,17 @@ pub(crate) mod tests {
             ui::set(f.search, "198.51.100.");
             assert_eq!(f.tree_groups, ["備用", unrelated.as_str()]);
             assert_eq!(f.group, "來源");
+            assert!(f.entries.is_empty());
             assert_eq!(SendMessageW(f.tree, TVM_GETCOUNT, 0, 0), 3);
             assert_eq!(SendMessageW(f.tree, TVM_GETNEXTITEM, TVGN_CARET as usize, 0), 0);
             ui::set(f.search, "127.0.0.1");
             assert_eq!(f.group, "來源");
+            let (leaf_item, _) = tree_point(&f, &nested);
+            SendMessageW(f.tree, TVM_SELECTITEM, TVGN_CARET as usize, leaf_item);
+            SendMessageW(hwnd, REFRESH, 0, 0);
+            assert_eq!(ui::value(f.search), "127.0.0.1");
+            assert_eq!(f.entries.len(), 1);
+            assert_eq!(f.entries[0].id, "b");
             select_ids(&f, &["b".into()]);
             let book = book::read(&dir).unwrap();
             let target = quick_connect::resolve(
@@ -3097,6 +3139,8 @@ pub(crate) mod tests {
                     .collect::<Vec<_>>(),
                 vec!["--session", "b"]
             );
+            let (source, _) = tree_point(&f, "來源");
+            SendMessageW(f.tree, TVM_SELECTITEM, TVGN_CARET as usize, source);
             ui::set(f.search, "");
             assert_eq!(f.entries.len(), 1);
             assert_eq!(SendMessageW(f.tree, TVM_GETCOUNT, 0, 0), 8);
@@ -3134,7 +3178,7 @@ pub(crate) mod tests {
                 "Held Enter must not launch duplicate sessions"
             );
             ui::set(f.search, "   ");
-            assert_eq!(f.group, "來源");
+            assert!(f.group.is_empty());
             assert_eq!(SendMessageW(f.tree, TVM_GETCOUNT, 0, 0), 8);
             ui::set(f.search, "198.51.100.");
             let (match_group, _) = tree_point(&f, &unrelated);

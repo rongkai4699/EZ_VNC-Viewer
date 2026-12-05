@@ -175,8 +175,13 @@ impl Book {
         entries
     }
     pub fn subtree_entries(&self, group: &str) -> Vec<Entry> {
+        let mut entries = self.all_entries();
+        self.retain_subtree(group, &mut entries);
+        entries
+    }
+    pub fn retain_subtree(&self, group: &str, entries: &mut Vec<Entry>) {
         if group.is_empty() || !self.groups.iter().any(|id| id == group) {
-            return self.all_entries();
+            return;
         }
         let mut included = std::collections::HashSet::from([group.to_owned()]);
         // Choices are in parent-before-child order; IDs are unrelated to labels.
@@ -185,10 +190,7 @@ impl Book {
                 included.insert(choice.id);
             }
         }
-        self.all_entries()
-            .into_iter()
-            .filter(|entry| included.contains(&entry.group))
-            .collect()
+        entries.retain(|entry| included.contains(&entry.group));
     }
     pub fn group_choices(&self) -> Vec<GroupChoice> {
         let mut children: std::collections::BTreeMap<String, Vec<GroupChoice>> = Default::default();
