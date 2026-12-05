@@ -14,9 +14,13 @@ pub fn visible(book: &Book, group: &str, input: &str) -> Vec<Entry> {
     if filter.is_empty() {
         return book.visible(group, "");
     }
+    let exact_ip = filter.parse::<Ipv4Addr>().ok();
     book.all_entries()
         .into_iter()
-        .filter(|entry| entry.host.to_lowercase().contains(&filter))
+        .filter(|entry| match exact_ip {
+            Some(ip) => entry.host.trim().parse::<Ipv4Addr>().ok() == Some(ip),
+            None => entry.host.to_lowercase().contains(&filter),
+        })
         .collect()
 }
 pub fn resolve(

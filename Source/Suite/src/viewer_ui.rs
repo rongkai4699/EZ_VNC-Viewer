@@ -2998,9 +2998,10 @@ pub(crate) mod tests {
         let nested = book::create_group(&dir, &matching, "隔離區").unwrap();
         let unrelated = book::create_group(&dir, "備用", "機房").unwrap();
         for (id, host, group, port) in [
-            ("a", "192.0.2.10", "來源", 5902),
-            ("b", "192.0.2.10", nested.as_str(), 5910),
+            ("a", "127.0.0.1", "來源", 5902),
+            ("b", "127.0.0.1", nested.as_str(), 5910),
             ("c", "198.51.100.1", unrelated.as_str(), 5900),
+            ("d", "127.0.0.11", unrelated.as_str(), 5900),
         ] {
             book::save(
                 &dir,
@@ -3049,11 +3050,18 @@ pub(crate) mod tests {
             SendMessageW(f.tree, TVM_SELECTITEM, TVGN_CARET as usize, source);
             render(&mut f);
             assert_eq!(f.entries.len(), 1);
-            ui::set(f.search, "192.0.2.");
+            ui::set(f.search, "127.0.0.");
             assert_eq!(
                 f.entries.len(),
-                2,
+                3,
                 "EN_CHANGE must filter immediately across groups"
+            );
+            assert!(f.tree_groups.contains(&unrelated));
+            ui::set(f.search, " 127.0.0.1 ");
+            assert_eq!(
+                f.entries.iter().map(|entry| entry.id.as_str()).collect::<Vec<_>>(),
+                ["a", "b"],
+                "An exact IPv4 match keeps all profiles for that IP and excludes 127.0.0.11"
             );
             assert_eq!(
                 f.tree_groups.iter().map(String::as_str).collect::<HashSet<_>>(),
@@ -3066,7 +3074,7 @@ pub(crate) mod tests {
             assert_eq!(f.group, "來源");
             assert_eq!(SendMessageW(f.tree, TVM_GETCOUNT, 0, 0), 3);
             assert_eq!(SendMessageW(f.tree, TVM_GETNEXTITEM, TVGN_CARET as usize, 0), 0);
-            ui::set(f.search, "192.0.2.10");
+            ui::set(f.search, "127.0.0.1");
             assert_eq!(f.group, "來源");
             select_ids(&f, &["b".into()]);
             let book = book::read(&dir).unwrap();
