@@ -19,7 +19,7 @@ Choose **繁體中文** or **English** from the top-right menu. Traditional Chin
 
 ## Features
 
-- Save and group connections, search by IP, and open hosts from thumbnail cards. A complete IPv4 address matches that address exactly. Partial input filters addresses as you type. The group tree shows matching connections’ groups and their ancestors during search. Starting a search selects Home. The gallery shows matches in the selected group and includes its descendants when Show all is enabled. Clear the search to restore the full tree.
+- Save and group connections, search by IP, and open hosts from thumbnail cards. A complete IPv4 address matches that address exactly. Partial input filters addresses as you type. The group tree shows matching connections’ groups and their ancestors during search. Starting a search selects Home. The gallery shows matches in the selected group and includes its descendants when Show all is enabled. Click × at the right end of the search box to clear it and restore the full tree.
 - Import and export `.vncx` connection profiles.
 - Receive system audio after authenticating with EZ_VNC-Server.
 - Optionally use the included `VncMcp.exe`. The operator grants MCP control in the Viewer window for each remote connection.

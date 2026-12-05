@@ -26,6 +26,7 @@ const QUICK_CONNECT: usize = 110;
 const ACCOUNT: usize = 111;
 const SIGN_OUT: usize = 112;
 const ABOUT: usize = 113;
+const CLEAR_SEARCH: usize = 114;
 const GROUP_ADD: usize = 301;
 const GROUP_EDIT: usize = 302;
 const GROUP_DELETE: usize = 303;
@@ -51,6 +52,7 @@ struct Form {
     sso_pending: bool,
     list: HWND,
     search: HWND,
+    clear_search: HWND,
     language_selector: HWND,
     about: HWND,
     entries: Vec<Entry>,
@@ -95,6 +97,7 @@ impl Form {
             sso_pending: false,
             list: null_mut(),
             search: null_mut(),
+            clear_search: null_mut(),
             language_selector: null_mut(),
             about: null_mut(),
             entries: Vec::new(),
@@ -243,6 +246,24 @@ unsafe fn layout(hwnd: HWND, f: &Form) {
     layout_client(hwnd, f, client.right, client.bottom);
 }
 
+unsafe fn layout_search(f: &Form, layout: &style::Layout) {
+    let px = |n| style::px(n, f.dpi);
+    let clear = RECT {
+        left: layout.search_frame.right - px(29),
+        right: layout.search_frame.right - px(4),
+        top: layout.search_frame.top + px(3),
+        bottom: layout.search_frame.bottom - px(3),
+    };
+    let has_text = GetWindowTextLengthW(f.search) != 0;
+    let mut edit = layout.search;
+    if has_text {
+        edit.right = clear.left - px(3);
+    }
+    place(f.search, &edit);
+    place(f.clear_search, &clear);
+    ShowWindow(f.clear_search, if has_text { SW_SHOWNA } else { SW_HIDE });
+}
+
 unsafe fn layout_client(hwnd: HWND, f: &Form, width: i32, height: i32) {
     if f.list.is_null() {
         return;
@@ -251,7 +272,7 @@ unsafe fn layout_client(hwnd: HWND, f: &Form, width: i32, height: i32) {
     for (button, rect) in f.buttons.iter().zip(&l.buttons) {
         place(*button, rect);
     }
-    place(f.search, &l.search);
+    layout_search(f, &l);
     let p = |n| style::px(n, f.dpi);
     MoveWindow(
         f.language_selector,
@@ -1585,6 +1606,7 @@ unsafe fn update_language(hwnd: HWND, f: &mut Form) {
         ui::set(button, label);
     }
     ui::set(f.about, t("關於", "About"));
+    ui::set(f.clear_search, t("清除搜尋", "Clear search"));
     InvalidateRect(f.about, std::ptr::null(), 1);
     let cue = wide(t(quick_connect::CUE, "Server IP search"));
     SendMessageW(f.search, EM_SETCUEBANNER, 0, cue.as_ptr() as isize);
@@ -1606,6 +1628,39 @@ unsafe fn update_language(hwnd: HWND, f: &mut Form) {
     }
     InvalidateRect(f.tree, std::ptr::null(), 0);
     InvalidateRect(hwnd, std::ptr::null(), 1);
+}
+
+unsafe fn draw_clear_search(item: &DRAWITEMSTRUCT, font: HFONT, hovered: bool) {
+    let pressed = item.itemState & ODS_SELECTED != 0;
+    style::fill(
+        item.hDC,
+        &item.rcItem,
+        if pressed || hovered {
+            style::SELECTED
+        } else {
+            style::INPUT
+        },
+    );
+    let saved = SaveDC(item.hDC);
+    SelectObject(item.hDC, font);
+    SetBkMode(item.hDC, TRANSPARENT as i32);
+    SetTextColor(
+        item.hDC,
+        if pressed || hovered { style::TEXT } else { style::MUTED },
+    );
+    let mut rect = item.rcItem;
+    DrawTextW(
+        item.hDC,
+        wide("×").as_ptr(),
+        -1,
+        &mut rect,
+        DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX,
+    );
+    if item.itemState & ODS_FOCUS != 0 {
+        InflateRect(&mut rect, -2, -2);
+        DrawFocusRect(item.hDC, &rect);
+    }
+    RestoreDC(item.hDC, saved);
 }
 
 unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LRESULT {
@@ -1707,6 +1762,19 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                 0,
                 wide(t(quick_connect::CUE, "Server IP search")).as_ptr() as isize,
             );
+            f.clear_search = ui::control(
+                hwnd,
+                "BUTTON",
+                t("清除搜尋", "Clear search"),
+                WS_TABSTOP | BS_OWNERDRAW as u32,
+                0,
+                0,
+                1,
+                1,
+                CLEAR_SEARCH,
+                f.font,
+            );
+            SetWindowSubclass(f.clear_search, Some(button_proc), 1, 0);
             f.tree = ui::control(
                 hwnd,
                 "SysTreeView32",
@@ -1762,6 +1830,7 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
             for control in f.buttons.iter().copied().chain([
                 f.account,
                 f.search,
+                f.clear_search,
                 f.tree,
                 f.list,
                 f.language_selector,
@@ -1856,11 +1925,17 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
             if f.buttons.contains(&item.hwndItem)
                 || item.hwndItem == f.account
                 || item.hwndItem == f.about
+                || item.hwndItem == f.clear_search
             {
                 let mut point: POINT = std::mem::zeroed();
                 let mut rect: RECT = std::mem::zeroed();
                 GetCursorPos(&mut point);
                 GetWindowRect(item.hwndItem, &mut rect);
+                let hovered = PtInRect(&rect, point) != 0;
+                if item.hwndItem == f.clear_search {
+                    draw_clear_search(item, f.font, hovered);
+                    return 1;
+                }
                 style::button(
                     item.hDC,
                     &item.rcItem,
@@ -1870,7 +1945,7 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                     item.CtlID == CONNECT as u32
                         || (item.CtlID == SHOW_ALL as u32 && f.show_all)
                         || (item.CtlID == ACCOUNT as u32 && f.login_user.is_none()),
-                    PtInRect(&rect, point) != 0,
+                    hovered,
                     item.itemState & ODS_SELECTED != 0,
                     item.itemState & ODS_FOCUS != 0,
                     item.itemState & ODS_DISABLED != 0,
@@ -1913,11 +1988,24 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                 }
                 return 0;
             }
+            if id == CLEAR_SEARCH && (w >> 16) as u32 == BN_CLICKED {
+                SetFocus(f.search);
+                ui::set(f.search, "");
+                return 0;
+            }
             if id == SEARCH {
                 if f.list.is_null() {
                     return 0;
                 }
-                if w >> 16 == 0x300 {
+                if (w >> 16) as u32 == EN_CHANGE {
+                    let has_text = GetWindowTextLengthW(f.search) != 0;
+                    let clear_visible =
+                        GetWindowLongPtrW(f.clear_search, GWL_STYLE) as u32 & WS_VISIBLE != 0;
+                    if has_text != clear_visible {
+                        let mut client: RECT = std::mem::zeroed();
+                        GetClientRect(hwnd, &mut client);
+                        layout_search(f, &manager_layout(client.right, client.bottom, f.dpi));
+                    }
                     render(f);
                 } else {
                     InvalidateRect(hwnd, std::ptr::null(), 0);
@@ -3079,11 +3167,19 @@ pub(crate) mod tests {
             assert!(!hwnd.is_null());
             let (source, _) = tree_point(&f, "來源");
             let (backup, _) = tree_point(&f, "備用");
+            let clear_visible = |button| GetWindowLongPtrW(button, GWL_STYLE) as u32 & WS_VISIBLE != 0;
+            assert!(!clear_visible(f.clear_search));
             SendMessageW(f.tree, TVM_EXPAND, TVE_EXPAND as usize, backup);
             SendMessageW(f.tree, TVM_SELECTITEM, TVGN_CARET as usize, source);
             render(&mut f);
             assert_eq!(f.entries.len(), 1);
             ui::set(f.search, "127.0.0.");
+            assert!(clear_visible(f.clear_search));
+            let mut edit_bounds: RECT = std::mem::zeroed();
+            let mut clear_bounds: RECT = std::mem::zeroed();
+            GetWindowRect(f.search, &mut edit_bounds);
+            GetWindowRect(f.clear_search, &mut clear_bounds);
+            assert!(edit_bounds.right < clear_bounds.left);
             assert!(f.group.is_empty());
             assert_eq!(
                 SendMessageW(f.tree, TVM_GETNEXTITEM, TVGN_CARET as usize, 0),
@@ -3183,7 +3279,10 @@ pub(crate) mod tests {
             ui::set(f.search, "198.51.100.");
             let (match_group, _) = tree_point(&f, &unrelated);
             SendMessageW(f.tree, TVM_SELECTITEM, TVGN_CARET as usize, match_group);
-            ui::set(f.search, "");
+            SendMessageW(f.clear_search, BM_CLICK, 0, 0);
+            assert!(ui::value(f.search).is_empty());
+            assert!(!clear_visible(f.clear_search));
+            assert_eq!(SendMessageW(f.tree, TVM_GETCOUNT, 0, 0), 8);
             assert_eq!(f.group, unrelated);
             assert_eq!(f.entries[0].id, "c");
             assert_eq!(
