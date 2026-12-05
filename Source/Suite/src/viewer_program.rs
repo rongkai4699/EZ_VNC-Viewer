@@ -25,6 +25,7 @@ mod sso;
 mod thumbnails;
 mod tickets;
 mod transfer_ui;
+mod viewer_launch;
 mod viewer_log;
 mod viewer_preferences;
 mod viewer_ui;
@@ -38,6 +39,7 @@ fn default_config() -> Result<serde_json::Value, String> {
 }
 fn main() {
     let args = std::env::args().skip(1).collect::<Vec<_>>();
+    let progress = viewer_launch::Reporter::new(args.iter().any(|arg| arg == "--launch-progress"));
     let result = (|| -> Result<(), String> {
         let interactive = !args.iter().any(|arg| {
             matches!(
@@ -74,12 +76,12 @@ fn main() {
             } else {
                 5900
             };
-            return session::run_direct(spec, host, port);
+            return session::run_direct(spec, host, port, &progress);
         }
         for flag in ["--session", "--audio-probe", "--native-probe"] {
             if let Some(i) = args.iter().position(|a| a == flag) {
                 let id = args.get(i + 1).ok_or("Missing connection ID")?;
-                return session::run(spec, id, flag == "--audio-probe");
+                return session::run(spec, id, flag == "--audio-probe", &progress);
             }
         }
         viewer_ui::run(spec)
@@ -88,7 +90,9 @@ fn main() {
         if let Ok(spec) = app::AppSpec::load(&args, None) {
             spec.log(&error);
         }
-        if !args.iter().any(|a| a == "--audio-probe") {
+        if !args.iter().any(|a| a == "--audio-probe")
+            && !progress.send(viewer_launch::Event::Failed(error.clone()))
+        {
             native_ui::message("VNC Viewer", &error);
         }
         std::process::exit(1);

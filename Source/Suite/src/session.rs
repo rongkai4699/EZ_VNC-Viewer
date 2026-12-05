@@ -1,4 +1,5 @@
 use crate::{app::*, audio, book, rfb, security};
+use crate::viewer_launch::{Event, Reporter, Stage};
 use std::{
     io::{Read, Write},
     net::{TcpListener, TcpStream},
@@ -9,19 +10,25 @@ use std::{
     },
     time::Duration,
 };
-pub fn run(spec: AppSpec, id: &str, probe: bool) -> Result<(), String> {
+pub fn run(spec: AppSpec, id: &str, probe: bool, progress: &Reporter) -> Result<(), String> {
     let entry = book::read(&spec.dir)?
         .entries
         .into_iter()
         .find(|e| e.id == id)
         .ok_or("Connection no longer exists")?;
-    run_entry(spec, entry, probe, true)
+    run_entry(spec, entry, probe, true, progress)
 }
-pub fn run_direct(spec: AppSpec, host: &str, port: u16) -> Result<(), String> {
+pub fn run_direct(spec: AppSpec, host: &str, port: u16, progress: &Reporter) -> Result<(), String> {
     let entry = crate::quick_connect::direct_entry(host, port)?;
-    run_entry(spec, entry, false, false)
+    run_entry(spec, entry, false, false, progress)
 }
-fn run_entry(spec: AppSpec, entry: book::Entry, probe: bool, persist: bool) -> Result<(), String> {
+fn run_entry(
+    spec: AppSpec,
+    entry: book::Entry,
+    probe: bool,
+    persist: bool,
+    progress: &Reporter,
+) -> Result<(), String> {
     let native_probe = std::env::args().any(|arg| arg == "--native-probe");
     let upload_probe = native_probe && std::env::args().any(|arg| arg == "--native-upload-probe");
     entry.validate()?;
@@ -38,10 +45,12 @@ fn run_entry(spec: AppSpec, entry: book::Entry, probe: bool, persist: bool) -> R
         };
         let Some(owner) = owner else {
             spec.log("Existing Viewer activated; duplicate session skipped");
+            progress.send(Event::ExistingSession);
             return Ok(());
         };
         Some(owner)
     };
+    progress.send(Event::Step(Stage::PrepareConnection));
     // Authorize before showing the native Viewer, and reuse that exact socket.
     let mut prepared = if is_ad_viewer() && !entry.proxy_host.is_empty() {
         Some(audio::connect(&entry, entry.port)?)
@@ -54,10 +63,13 @@ fn run_entry(spec: AppSpec, entry: book::Entry, probe: bool, persist: bool) -> R
     let stop = Arc::new(AtomicBool::new(false));
     let (tx, rx) = mpsc::channel();
     let (s, e, p) = (stop.clone(), entry.clone(), spec.clone());
+    let bridge_progress = progress.clone();
     let bridge = std::thread::spawn(move || {
         while !s.load(Ordering::Relaxed) {
             match listener.accept() {
                 Ok((local, _)) => {
+                    // The core connects to this private listener when it starts its RFB session.
+                    bridge_progress.send(Event::Connecting);
                     let mut target = e.clone();
                     if let Ok(book) = book::read(&p.dir) {
                         if let Some(saved) = book.entries.iter().find(|item| {
@@ -108,8 +120,9 @@ fn run_entry(spec: AppSpec, entry: book::Entry, probe: bool, persist: bool) -> R
         Some(capture.enable_success_report()?)
     };
     let mut command = std::process::Command::new(spec.dir.join("Core/vncviewer.exe"));
-    // The manager/session pipes carry SSO replies; never inherit them into the VNC core.
-    command.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null());
+    // Keep the manager's SSO and launch-progress pipes out of the native core.
+    let null = std::process::Stdio::null;
+    command.stdin(null()).stdout(null()).stderr(null());
     command.arg("-config").arg(&capture.options);
     command.args([
         "-connect",
@@ -169,6 +182,7 @@ fn run_entry(spec: AppSpec, entry: book::Entry, probe: bool, persist: bool) -> R
     } else {
         "Starting native Viewer; saved password supplied"
     });
+    progress.send(Event::Step(Stage::OpenViewer));
     let mut child = match command.spawn() {
         Ok(child) => child,
         Err(e) => {
@@ -177,6 +191,7 @@ fn run_entry(spec: AppSpec, entry: book::Entry, probe: bool, persist: bool) -> R
             return Err(e.to_string());
         }
     };
+    progress.send(Event::Step(Stage::WaitForViewer));
     if let Some(owner) = instance.as_mut() {
         owner.watch_process(child.id());
     }

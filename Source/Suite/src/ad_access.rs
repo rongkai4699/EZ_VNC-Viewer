@@ -3,7 +3,7 @@ use std::{
     io::{Read, Write},
     net::{TcpListener, TcpStream},
     path::{Path, PathBuf},
-    process::{Command, Stdio},
+    process::{ChildStderr, Command, Stdio},
     sync::{atomic::AtomicBool, Arc, Mutex, OnceLock},
     time::{Duration, Instant},
 };
@@ -101,10 +101,14 @@ pub fn launch(
     command: &mut Command,
     user: Option<&UserInfo>,
     renewal: Option<crate::sso::RenewalHandle>,
-) -> Result<(), String> {
+) -> Result<ChildStderr, String> {
+    command.stderr(Stdio::piped());
     if !is_ad_viewer() {
-        command.spawn().map_err(|e| e.to_string())?;
-        return Ok(());
+        return command
+            .spawn()
+            .map_err(|e| e.to_string())?
+            .stderr
+            .ok_or_else(|| "Missing Viewer progress pipe".into());
     }
     let credentials = user
         .and_then(|user| user.credentials.as_ref())
@@ -117,6 +121,7 @@ pub fn launch(
         .stdin(Stdio::piped())
         .stdout(Stdio::piped());
     let mut child = command.spawn().map_err(|e| e.to_string())?;
+    let progress = child.stderr.take().ok_or("Missing Viewer progress pipe")?;
     let mut input = child.stdin.take().ok_or("建立登入憑證管道失敗")?;
     let outcome = protocol::write_frame(
         &mut input,
@@ -160,7 +165,7 @@ pub fn launch(
         drop(output);
         let _ = child.wait();
     });
-    Ok(())
+    Ok(progress)
 }
 pub fn connect(socket: TcpStream, entry: &Entry, port: u16) -> Result<TcpStream, String> {
     validate_route(entry)?;

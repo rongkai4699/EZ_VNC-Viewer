@@ -6,8 +6,14 @@ use crate::{
     entry_ui, group_ui, language, manager_style as style, native_ui as ui,
     profile_clipboard::Clipboard,
     quick_connect, security, sso, thumbnails, transfer_ui,
+    viewer_launch::{self, Event as LaunchEvent},
 };
-use std::{collections::HashSet, os::windows::process::CommandExt, ptr::null_mut, sync::mpsc};
+use std::{
+    collections::{HashMap, HashSet},
+    os::windows::process::CommandExt,
+    ptr::null_mut,
+    sync::mpsc,
+};
 use windows_sys::Win32::{
     Foundation::*,
     Graphics::Gdi::*,
@@ -73,8 +79,10 @@ struct Form {
     clipboard: Clipboard,
     transfer: Option<transfer_ui::Job>,
     log_window: Option<crate::viewer_log::Window>,
-    launch_error_sender: mpsc::Sender<String>,
-    launch_errors: mpsc::Receiver<String>,
+    launch_sender: mpsc::Sender<(usize, LaunchEvent)>,
+    launch_updates: mpsc::Receiver<(usize, LaunchEvent)>,
+    launches: HashMap<usize, viewer_launch::Window>,
+    next_launch: usize,
 }
 impl Form {
     fn new(spec: AppSpec) -> Box<Self> {
@@ -83,7 +91,7 @@ impl Form {
             spec.log(&format!("Display preferences: {error}"));
             true
         });
-        let (launch_error_sender, launch_errors) = mpsc::channel();
+        let (launch_sender, launch_updates) = mpsc::channel();
         Box::new(Self {
             spec,
             font: null_mut(),
@@ -118,8 +126,10 @@ impl Form {
             clipboard: Clipboard::default(),
             transfer: None,
             log_window: None,
-            launch_error_sender,
-            launch_errors,
+            launch_sender,
+            launch_updates,
+            launches: HashMap::new(),
+            next_launch: 0,
         })
     }
     fn new_entry(&self) -> Entry {
@@ -1186,34 +1196,64 @@ unsafe fn render(f: &mut Form) {
     }
     selection_actions(f);
 }
-fn start_connection(f: &Form, target: quick_connect::Target) -> Result<(), String> {
-    if let quick_connect::Target::Saved(entry) = &target {
-        if is_ad_viewer() {
-            crate::ad_access::validate_route(entry)?;
+unsafe fn start_connection(
+    hwnd: HWND,
+    f: &mut Form,
+    target: quick_connect::Target,
+) -> Result<(), String> {
+    let caption = match &target {
+        quick_connect::Target::Saved(entry) => {
+            if is_ad_viewer() {
+                crate::ad_access::validate_route(entry)?;
+            }
+            format!("{} · {}:{}", entry.name, entry.host, entry.port)
         }
-    }
+        quick_connect::Target::Direct(host) => host.clone(),
+    };
+    let window = viewer_launch::Window::open(hwnd, &caption)?;
     let mut command = launch_command(&f.spec, &target);
+    command.arg("--launch-progress");
     let user = f.login_user.clone();
     let renewal = f.sso.as_ref().map(sso::Client::renewal_handle);
-    spawn_connection(f.launch_error_sender.clone(), move || {
-        crate::ad_access::launch(&mut command, user.as_ref(), renewal)
-    })
-}
-fn spawn_connection(
-    errors: mpsc::Sender<String>,
-    launch: impl FnOnce() -> Result<(), String> + Send + 'static,
-) -> Result<(), String> {
-    // Each launch can spawn its own process or write its own SSO pipe.
-    // Keep both operations off the window thread and avoid queuing behind other launches.
-    std::thread::Builder::new()
-        .name("viewer-launch".into())
-        .spawn(move || {
-            if let Err(error) = launch() {
-                let _ = errors.send(error);
+    let sender = f.launch_sender.clone();
+    let owner = hwnd as isize;
+    let id = f.next_launch;
+    f.next_launch += 1;
+    viewer_launch::spawn(
+        move || crate::ad_access::launch(&mut command, user.as_ref(), renewal),
+        move |event| {
+            if sender.send((id, event)).is_ok() {
+                PostMessageW(owner as HWND, viewer_launch::UPDATE, 0, 0);
             }
-        })
-        .map(|_| ())
-        .map_err(|error| error.to_string())
+        },
+    )?;
+    f.launches.insert(id, window);
+    Ok(())
+}
+unsafe fn poll_launches(f: &mut Form) {
+    while let Ok((id, event)) = f.launch_updates.try_recv() {
+        match event {
+            LaunchEvent::Step(stage) => {
+                if let Some(window) = f.launches.get_mut(&id) {
+                    window.show_stage(stage);
+                }
+            }
+            LaunchEvent::Connecting | LaunchEvent::ExistingSession => {
+                f.launches.remove(&id);
+            }
+            LaunchEvent::Failed(error) => {
+                f.launches.remove(&id);
+                ui::message(
+                    "VNC Viewer",
+                    if error.is_empty() {
+                        t("Viewer 在開始連線前已關閉。", "Viewer closed before starting a connection.")
+                    } else {
+                        &error
+                    },
+                );
+            }
+        }
+    }
 }
 fn launch_command(spec: &AppSpec, target: &quick_connect::Target) -> std::process::Command {
     let mut command = std::process::Command::new(&spec.exe);
@@ -1347,7 +1387,7 @@ unsafe fn command(hwnd: HWND, f: &mut Form, id: usize) {
             }
             CONNECT => {
                 if let Some(entry) = selected(f) {
-                    start_connection(f, quick_connect::Target::Saved(entry))?;
+                    start_connection(hwnd, f, quick_connect::Target::Saved(entry))?;
                 }
             }
             QUICK_CONNECT => {
@@ -1362,7 +1402,7 @@ unsafe fn command(hwnd: HWND, f: &mut Form, id: usize) {
                 if let quick_connect::Target::Saved(entry) = &target {
                     select_ids(f, &[entry.id.clone()]);
                 }
-                start_connection(f, target)?;
+                start_connection(hwnd, f, target)?;
             }
             LOG => {
                 if !f.log_window.as_ref().is_some_and(|window| window.activate()) {
@@ -1625,6 +1665,9 @@ unsafe fn update_language(hwnd: HWND, f: &mut Form) {
     }
     if let Some(ref log_window) = f.log_window {
         log_window.update_language();
+    }
+    for window in f.launches.values() {
+        window.update_language();
     }
     InvalidateRect(f.tree, std::ptr::null(), 0);
     InvalidateRect(hwnd, std::ptr::null(), 1);
@@ -2137,14 +2180,15 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                 poll_transfer(f);
                 poll_sso(f);
                 render(f);
-                if let Ok(error) = f.launch_errors.try_recv() {
-                    ui::message("VNC Viewer", &error);
-                }
             }
             0
         }
         REFRESH => {
             render(f);
+            0
+        }
+        viewer_launch::UPDATE => {
+            poll_launches(f);
             0
         }
         WM_CONTEXTMENU if w as HWND == f.list => {
@@ -2190,6 +2234,7 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
         WM_DESTROY => {
             f.account_panel.take();
             f.log_window.take();
+            f.launches.clear();
             f.sso.take();
             clear_drag(hwnd, f);
             KillTimer(hwnd, 1);
@@ -4082,21 +4127,33 @@ pub(crate) mod tests {
     }
     #[test]
     fn blocked_viewer_launch_does_not_delay_other_connections() {
-        use std::time::Duration;
+        use std::{io::Empty, time::Duration};
 
         let timeout = Duration::from_secs(3);
         let (errors, receive_errors) = mpsc::channel();
         let (started, receive_started) = mpsc::channel();
         let (release, wait_for_release) = mpsc::channel();
 
-        spawn_connection(errors.clone(), move || {
-            started.send(()).unwrap();
-            wait_for_release.recv().map_err(|error| error.to_string())
-        })
+        viewer_launch::spawn(
+            move || -> Result<Empty, String> {
+                started.send(()).unwrap();
+                wait_for_release.recv().map_err(|error| error.to_string())?;
+                Ok(std::io::empty())
+            },
+            |_| {},
+        )
         .unwrap();
         receive_started.recv_timeout(timeout).unwrap();
 
-        spawn_connection(errors, || Err("second Viewer launch failed".into())).unwrap();
+        viewer_launch::spawn(
+            || Err::<Empty, _>("second Viewer launch failed".into()),
+            move |event| {
+                if let LaunchEvent::Failed(error) = event {
+                    errors.send(error).unwrap();
+                }
+            },
+        )
+        .unwrap();
         assert_eq!(
             receive_errors.recv_timeout(timeout).unwrap(),
             "second Viewer launch failed"
